@@ -1,0 +1,164 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3fb"><title>Your profile | KabaLoop</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"><script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js'"></script>
+<style>
+:root{--bg:#f6f3fb;--surface:#fff;--surface2:#f5f1fb;--line:rgba(43,25,70,.11);--text:#21172f;--muted:#766d86;--purple:#7c3aed;--pink:#e83e91;--shadow:0 16px 48px rgba(50,25,85,.08)}body[data-theme=dark]{--bg:#090914;--surface:#11111f;--surface2:#17172a;--line:rgba(255,255,255,.09);--text:#f7f5ff;--muted:#9998b2;--purple:#aa72ff;--pink:#ff4fa3;--shadow:0 16px 48px rgba(0,0,0,.25)}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% -10%,#8d4cff14,transparent 30rem),var(--bg);color:var(--text);font-family:Manrope,sans-serif;min-height:100vh}a{color:inherit;text-decoration:none}button,input{font:inherit}.app{max-width:1440px;margin:auto;padding:0 24px}.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:10px;font:800 21px 'Plus Jakarta Sans';letter-spacing:-.8px}.brand em{font-style:normal;color:var(--pink)}.mark{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;color:white}.search{position:relative;width:min(410px,35vw)}.search input{width:100%;padding:12px 14px 12px 40px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text)}.search i{position:absolute;left:13px;top:11px;color:var(--muted)}.actions{display:flex;align-items:center;gap:9px}.iconbtn{width:39px;height:39px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}.iconbtn svg{width:18px;vertical-align:middle}.join,.primary{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(100deg,var(--purple),#bd4fe5);color:white;border:0;border-radius:11px;padding:11px 15px;font-size:11px;font-weight:800}.layout{display:grid;grid-template-columns:220px minmax(0,1fr) 270px;gap:23px;padding:24px 0 45px}.sidebar,.right{position:sticky;top:96px;align-self:start}.sidebox,.panel,.card{background:var(--surface);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}.sidebox{padding:14px}.label{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:800;margin:10px 10px}.nav-link{display:flex;align-items:center;gap:12px;padding:11px;border-radius:11px;color:var(--muted);font-size:11px;font-weight:700;margin:3px 0;transition:.2s}.nav-link svg{width:17px;height:17px}.nav-link:hover,.nav-link.active{background:#9655ff16;color:var(--purple)}.promo{margin-top:15px;padding:16px;border-radius:15px;color:white;background:linear-gradient(140deg,#51249a,#a23c91 70%,#ed7847)}.promo b{font:800 14px 'Plus Jakarta Sans'}.promo p{font-size:10px;line-height:1.6;color:#f1defe}.promo a{display:inline-block;background:white;color:#51249a;padding:8px 10px;border-radius:9px;font-size:10px;font-weight:800}main{min-width:0}.hero{padding:26px;border-radius:19px;background:linear-gradient(115deg,#28134e,#431766 60%,#28113d);color:white;margin-bottom:16px;overflow:hidden;position:relative}.hero:after{content:'';position:absolute;width:220px;height:220px;border:1px solid #ffffff25;border-radius:50%;right:7%;top:-130px;box-shadow:0 0 0 28px #ffffff08,0 0 0 56px #ffffff05}.eyebrow{font-size:9px;text-transform:uppercase;letter-spacing:1.7px;color:#d8baff;font-weight:800}h1{font:800 clamp(26px,3vw,36px)/1.15 'Plus Jakarta Sans';letter-spacing:-1.3px;margin:10px 0}.hero p{font-size:11px;line-height:1.7;color:#d9c9eb;max-width:570px}h2,h3{font-family:'Plus Jakarta Sans'}.card{padding:18px;margin-bottom:14px}.section{font:800 15px 'Plus Jakarta Sans';margin:0 0 13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{background:var(--surface2);border:1px solid var(--line);border-radius:15px;padding:16px}.tileicon{width:37px;height:37px;border-radius:11px;background:#9255ff18;color:var(--purple);display:grid;place-items:center}.tileicon svg{width:18px}.tile h3{font-size:12px;margin:10px 0 5px}.tile p,.copy{font-size:11px;line-height:1.7;color:var(--muted)}.pill{display:inline-block;padding:6px 9px;border-radius:8px;background:#9255ff17;color:var(--purple);font-size:9px;font-weight:800}.item{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item strong{display:block;font-size:11px}.item small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.avatar{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--pink));color:white;display:grid;place-items:center;font-weight:800;flex-shrink:0}.panel{padding:15px;margin-bottom:13px}.panel h3{font-size:12px;margin:0 0 10px}.panel p{font-size:10px;line-height:1.7;color:var(--muted)}.footnote{font-size:9px;color:var(--muted);line-height:1.7}.mobile{display:none}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,15px);opacity:0;background:#25213a;color:white;padding:11px 16px;border-radius:11px;font-size:11px;transition:.2s;z-index:30}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:1050px){.layout{grid-template-columns:190px minmax(0,1fr)}.right{display:none}}@media(max-width:700px){.app{padding:0 12px}.topbar{height:63px}.search{display:none}.layout{display:block;padding-top:14px}.sidebar{display:none}.hero{padding:21px}.grid{grid-template-columns:1fr}.mobile{display:flex;position:fixed;z-index:10;bottom:0;left:0;right:0;justify-content:space-around;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(15px);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}.mobile a{display:grid;justify-items:center;gap:3px;color:var(--muted);font-size:8px;min-width:45px}.mobile svg{width:18px;height:18px}.mobile a.active{color:var(--purple)}body{padding-bottom:70px}}
+
+/* KabaLoop consistency fixes: predictable icon and text alignment */
+.nav-link{display:flex;align-items:center;gap:11px;line-height:1.35}
+.nav-link .nav-ico{width:20px;min-width:20px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px}
+.nav-link svg,.actions svg,.iconbtn svg,.theme svg,.top-right svg{width:18px;height:18px;display:block;flex:0 0 auto}
+.item,.perk{align-items:center}
+.item>div,.event>div{min-width:0}
+.event{display:flex;align-items:flex-start;gap:12px}
+.event>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.event strong,.event small{display:block;line-height:1.45;margin:0}
+.tileicon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.tileicon svg{width:19px;height:19px;display:block}
+
+/* Shared header and Lucide alignment safeguards */
+.actions,.top-actions{display:flex;align-items:center;gap:10px;min-width:0}
+.iconbtn,.icon-btn{display:grid;place-items:center;flex:0 0 40px;padding:0}
+.iconbtn svg,.icon-btn svg,.nav-link svg,.nav-ico svg,.tileicon svg{width:18px;height:18px;display:block;flex:0 0 auto}
+.nav-link{display:flex;align-items:center;gap:11px;line-height:1.4}
+.nav-ico{display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px}
+.item,.event{align-items:center}
+.item>div,.event>div{min-width:0}
+
+/* v20-v21 settings and profile tools */
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:grid;gap:7px}.field label,.field-label{font-size:10px;font-weight:800;color:var(--muted)}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--surface2);color:var(--text);padding:12px;font:600 11px Manrope,sans-serif;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9255ff18}.field textarea{min-height:105px;resize:vertical}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border:0}.setting-row strong{display:block;font-size:11px}.setting-row small{display:block;color:var(--muted);font-size:9px;line-height:1.6;margin-top:4px}.switch{appearance:none;width:39px;height:23px;border-radius:20px;background:#aaa;position:relative;cursor:pointer;flex:0 0 auto;transition:.2s}.switch:checked{background:var(--purple)}.switch:after{content:'';position:absolute;width:17px;height:17px;border-radius:50%;background:#fff;left:3px;top:3px;transition:.2s}.switch:checked:after{transform:translateX(16px)}.btn-secondary{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--text);padding:10px 13px;font-size:10px;font-weight:800;cursor:pointer}.danger{color:#dc4668;border-color:#dc466844}.profile-cover{height:150px;border-radius:15px;background:linear-gradient(115deg,#291454,#8d3e9c,#f47732);background-size:cover;background-position:center}.profile-avatar{width:84px;height:84px;border:5px solid var(--surface);border-radius:24px;background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;display:grid;place-items:center;font:800 25px 'Plus Jakarta Sans';margin-top:-42px;overflow:hidden}.profile-avatar img{width:100%;height:100%;object-fit:cover}.profile-avatar img,.cover-preview{display:block}.profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tag{display:inline-flex;padding:6px 9px;border-radius:8px;background:#9255ff17;color:var(--purple);font-size:9px;font-weight:800;margin:3px 4px 0 0}.upload-box{border:1px dashed var(--line);background:var(--surface2);border-radius:12px;padding:12px}.upload-box input{font-size:10px;max-width:100%}.helper{font-size:9px;line-height:1.6;color:var(--muted)}@media(max-width:700px){.form-grid{grid-template-columns:1fr}.setting-row{align-items:flex-start}.profile-cover{height:120px}}
+</style>
+<style id="kabaloop-v38-v39-polish">
+:focus-visible{outline:3px solid #9a7af5!important;outline-offset:3px!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+img{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}
+</style>
+
+<style id="kabaloop-mobile-navigation-fix">
+#kl-mobile-nav{display:none}
+@media(max-width:760px){
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+#kl-mobile-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:2px;position:fixed;left:0;right:0;bottom:0;z-index:999;background:color-mix(in srgb,var(--surface,#fff) 94%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line,rgba(30,20,50,.12));padding:7px 5px calc(7px + env(safe-area-inset-bottom));min-height:62px}
+#kl-mobile-nav .kl-mobile-item{min-width:0;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted,#777);font-size:10px;font-weight:650;line-height:1;text-decoration:none;border:0;background:transparent;padding:4px 1px;border-radius:10px;white-space:nowrap}
+#kl-mobile-nav .kl-mobile-item svg{width:20px;height:20px;stroke-width:1.9;flex:none}
+#kl-mobile-nav .kl-mobile-item.is-active{color:var(--purple,var(--brand,#7047eb));background:rgba(124,58,237,.08)}
+}
+@media(min-width:761px){#kl-mobile-nav{display:none!important}}
+</style>
+
+<style id="kabaloop-profile-photo-priority">
+.kl-profile-card{overflow:hidden;padding:0}
+.kl-profile-card .profile-cover{height:clamp(125px,22vw,190px);border-radius:0;background:linear-gradient(115deg,#291454,#8d3e9c,#f47732);background-size:cover;background-position:center}
+.kl-profile-body{padding:0 20px 20px}
+.kl-avatar-row{display:flex;align-items:flex-end;position:relative;margin-top:-49px;min-height:100px}
+.kl-profile-avatar{width:104px;height:104px;border-radius:28px;margin:0;border-width:5px;font-size:29px;box-shadow:0 5px 18px rgba(30,15,50,.12)}
+.kl-profile-avatar img{object-fit:cover}
+.kl-avatar-edit{position:absolute;left:77px;bottom:3px;width:32px;height:32px;border-radius:50%;border:3px solid var(--surface);background:var(--purple);color:#fff;display:grid;place-items:center;cursor:pointer}
+.kl-avatar-edit svg{width:15px;height:15px}
+.kl-profile-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-top:12px}
+.kl-profile-identity{min-width:0;flex:1}
+.kl-profile-identity h2{margin:0 0 5px;overflow-wrap:anywhere}
+.kl-profile-identity p{margin:0 0 7px;overflow-wrap:anywhere}
+.kl-profile-body>#profileBio{margin:14px 0 10px}
+.kl-photo-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.kl-photo-actions .btn-secondary{min-height:38px}
+@media(max-width:700px){
+ .kl-profile-body{padding:0 13px 17px}
+ .kl-avatar-row{margin-top:-43px;min-height:91px}
+ .kl-profile-avatar{width:92px;height:92px;border-radius:25px}
+ .kl-avatar-edit{left:68px;bottom:0}
+ .kl-profile-heading{margin-top:11px;gap:10px}
+ .kl-profile-heading .primary{padding:10px 12px;white-space:nowrap}
+ .kl-photo-actions{display:grid;grid-template-columns:1fr 1fr}
+ .kl-photo-actions .btn-secondary{justify-content:center;text-align:center;padding:9px 7px;font-size:9px}
+}
+.kl-cover-wrap{position:relative}
+.kl-cover-edit{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(20,12,35,.55);color:#fff;font-size:10px;font-weight:800;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.kl-cover-edit svg{width:14px;height:14px}
+.kl-photo-actions #quickCoverRemove{grid-column:1/-1}
+.kl-photo-actions #quickCoverRemove[hidden]{display:none!important}
+@media(max-width:700px){.kl-cover-edit{right:9px;top:9px;bottom:auto;height:30px;padding:0 10px}}
+@media(max-width:380px){.kl-photo-actions{grid-template-columns:1fr}.kl-profile-heading .primary{font-size:9px}}
+</style>
+<style id="kabaloop-compact-topbar">@media(max-width:400px){.topbar .actions{gap:6px}.topbar .iconbtn{width:35px;height:35px;flex:none}.topbar .brand{font-size:19px;gap:8px}}</style>
+<style id="kabaloop-grouped-sidebar">.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);width:17px;height:17px}.kl-sidebox .kl-group{margin:14px 0 5px 4px}.kl-sidebox .kl-group:first-child{margin-top:2px}.kl-sidebox .nav-link{padding-top:8px;padding-bottom:8px}</style>
+</head><body><div class="app"><header class="topbar"><a class="brand" href="index.html"><span class="mark">K</span><span>KABA<em>LOOP</em></span></a><label class="search"><i data-lucide="search"></i><input placeholder="Search people, posts, events..."></label><div class="actions"><a class="iconbtn" href="settings.html" aria-label="Settings" title="Settings" style="display:grid;place-items:center"><i data-lucide="settings-2"></i></a><button class="iconbtn" id="theme" aria-label="Toggle theme"><i data-lucide="moon"></i></button><a class="iconbtn" href="messages.html" aria-label="Messages" style="display:grid;place-items:center"><i data-lucide="mail"></i></a><a class="iconbtn notification-link" href="notifications.html" aria-label="Notifications" title="Notifications"><i data-lucide="bell"></i><span class="nav-notice-dot" aria-hidden="true"></span></a></div></header><div class="layout"><aside class="sidebar"><div class="sidebox kl-sidebox"><div class="label kl-group">Main</div><a class="nav-link" href="index.html"><i data-lucide="house"></i>Home feed</a><a class="nav-link" href="explore.html"><i data-lucide="compass"></i>Explore</a><a class="nav-link" href="messages.html"><i data-lucide="message-circle"></i>Messages</a><a class="nav-link" href="notifications.html"><i data-lucide="bell"></i>Notifications</a><div class="label kl-group">Community</div><a class="nav-link" href="communities.html"><i data-lucide="users-round"></i>Communities</a><a class="nav-link" href="people.html"><i data-lucide="users"></i>People</a><a class="nav-link" href="confessions.html"><i data-lucide="messages-square"></i>Cruise & confessions</a><a class="nav-link" href="events.html"><i data-lucide="calendar-days"></i>Campus events</a><a class="nav-link" href="marketplace.html"><i data-lucide="store"></i>Campus market</a><a class="nav-link" href="polls.html"><i data-lucide="chart-no-axes-column-increasing"></i>Campus polls</a><a class="nav-link" href="questions.html"><i data-lucide="message-circle-question"></i>Campus Q&A</a><div class="label kl-group">Study & growth</div><a class="nav-link" href="study-hub.html"><i data-lucide="graduation-cap"></i>Study hub</a><a class="nav-link" href="planner.html"><i data-lucide="calendar-check"></i>Study planner</a><a class="nav-link" href="opportunities.html"><i data-lucide="briefcase-business"></i>Opportunities</a><a class="nav-link" href="lost-found.html"><i data-lucide="package-search"></i>Lost & found</a><div class="label kl-group">You</div><a class="nav-link active" href="profile.html" aria-current="page"><i data-lucide="user-round"></i>My profile</a><a class="nav-link" href="saved.html"><i data-lucide="bookmark"></i>Saved posts</a><a class="nav-link" href="activity.html"><i data-lucide="chart-no-axes-combined"></i>My activity</a><a class="nav-link" href="creator-studio.html"><i data-lucide="clapperboard"></i>Creator studio</a><a class="nav-link" href="settings.html"><i data-lucide="settings-2"></i>Settings</a><div class="label kl-group">Help & safety</div><a class="nav-link" href="verification.html"><i data-lucide="badge-check"></i>Student verification</a><a class="nav-link" href="safety.html"><i data-lucide="shield-check"></i>Safety centre</a><a class="nav-link" href="help-desk.html"><i data-lucide="life-buoy"></i>Help desk</a><a class="nav-link" href="legal.html"><i data-lucide="scale"></i>Guidelines & legal</a><div class="promo"><b>Your campus. Your community.</b><p>Share ideas, discover activities and connect with people around you.</p><a href="auth.html">Create account</a></div></div></aside><main><section class="hero"><div class="eyebrow">Kogi State University, Kabba · Community</div><h1>Your profile</h1><p>Your place to introduce yourself, share your interests and connect with the KabaLoop community.</p></section><section class="card kl-profile-card">
+<div class="kl-cover-wrap"><div class="profile-cover" id="profileCover" aria-label="Profile cover image"></div><button class="kl-cover-edit" type="button" id="quickCoverButton" aria-label="Change cover photo" title="Change cover photo"><i data-lucide="image-plus"></i><span>Cover</span></button></div>
+<div class="kl-profile-body">
+<div class="kl-avatar-row">
+<div class="profile-avatar kl-profile-avatar" id="profileAvatar" aria-label="Profile picture">K</div>
+<button class="kl-avatar-edit" type="button" id="quickAvatarButton" aria-label="Change profile picture" title="Change profile picture"><i data-lucide="camera"></i></button>
+</div>
+<div class="kl-profile-heading">
+<div class="kl-profile-identity"><h2 class="section" id="profileName">Your KabaLoop profile</h2><p class="copy" id="profileUsername">Set up your public profile</p><span class="pill" id="profileRole">Community member</span></div>
+<a class="primary" href="edit-profile.html"><i data-lucide="user-round-pen"></i> Edit profile</a>
+</div>
+<p class="copy" id="profileBio">Add a short introduction so people around campus can get to know you.</p>
+<div id="profileMeta"></div>
+<div class="kl-photo-actions">
+<button class="btn-secondary" type="button" id="quickAvatarLabel"><i data-lucide="camera"></i> Change profile photo</button>
+<button class="btn-secondary" type="button" id="quickCoverLabel"><i data-lucide="image-plus"></i> Change cover photo</button>
+<button class="btn-secondary danger" type="button" id="quickCoverRemove" hidden><i data-lucide="trash-2"></i> Remove cover</button>
+<input id="quickAvatarUpload" type="file" accept="image/*" hidden>
+<input id="quickCoverUpload" type="file" accept="image/*" hidden>
+</div>
+<p class="helper">Your profile photo is the main picture people see beside your posts and comments. The cover photo is an optional banner across the top of your profile.</p>
+</div></section><section class="card"><h2 class="section">Your KabaLoop space</h2><div class="grid"><div class="tile"><span class="tileicon"><i data-lucide="graduation-cap"></i></span><h3>Campus identity</h3><p>Add your department and level if you are a student.</p></div><div class="tile"><span class="tileicon"><i data-lucide="badge-check"></i></span><h3>Student verification</h3><p>Student badges are issued only after a review process.</p></div></div><div class="profile-actions"><a class="btn-secondary" href="settings.html"><i data-lucide="settings-2"></i> Settings</a><a class="btn-secondary" href="edit-profile.html"><i data-lucide="pencil"></i> Update information</a></div></section></main><aside class="right"><section class="panel"><h3>Campus pulse</h3><div class="item"><span class="tileicon"><i data-lucide="trending-up"></i></span><div><strong>Community conversations</strong><small>Explore topics and shared interests</small></div></div><div class="item"><span class="tileicon"><i data-lucide="calendar-days"></i></span><div><strong>Campus activities</strong><small>Find events and meetups</small></div></div></section><section class="panel"><h3>Community note</h3><p>KabaLoop is an independent community concept and is not an official university platform. Respect others and protect personal information.</p></section><p class="footnote">Community guidelines · Privacy · About KabaLoop</p></aside></div></div><nav id="kl-mobile-nav" aria-label="Main mobile navigation"><a class="kl-mobile-item" href="index.html"><i data-lucide="house"></i><span>Home</span></a><a class="kl-mobile-item" href="explore.html"><i data-lucide="compass"></i><span>Explore</span></a><a class="kl-mobile-item" href="messages.html"><i data-lucide="messages-square"></i><span>Chats</span></a><a class="kl-mobile-item is-active" href="profile.html" aria-current="page"><i data-lucide="user-round"></i><span>Profile</span></a></nav><div class="toast" id="toast"></div><script>if (window.lucide) window.lucide.createIcons();const b=document.getElementById('theme');function setTheme(t){document.body.dataset.theme=t;localStorage.setItem('kabaloop-theme',t);b.innerHTML=t==='dark'?'<i data-lucide="sun"></i>':'<i data-lucide="moon"></i>';if(window.lucide)window.lucide.createIcons()}setTheme(localStorage.getItem('kabaloop-theme')||'light');b.addEventListener('click',()=>setTheme(document.body.dataset.theme==='dark'?'light':'dark'));document.querySelectorAll('[data-toast]').forEach(x=>x.addEventListener('click',()=>{const t=document.getElementById('toast');t.textContent=x.dataset.toast;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}));</script><script>
+(()=>{let d={};try{d=JSON.parse(localStorage.getItem('kabaloop-profile-v21')||'{}')||{}}catch(e){};const $=id=>document.getElementById(id);if(d.displayName){$('profileName').textContent=d.displayName;$('profileRole').textContent=d.role||'Community member'}if(d.username)$('profileUsername').textContent='@'+d.username;if(d.bio)$('profileBio').textContent=d.bio;if(d.avatar)$('profileAvatar').innerHTML=`<img src="${d.avatar}" alt="Profile photo">`;else if(d.displayName)$('profileAvatar').textContent=d.displayName.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();if(d.cover)$('profileCover').style.backgroundImage=`url("${d.cover}")`;const meta=[d.department,d.level,d.location,d.interests].filter(Boolean);$('profileMeta').innerHTML=meta.map(x=>`<span class="tag">${String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</span>`).join('');if(d.website){const a=document.createElement('a');a.href=d.website;a.target='_blank';a.rel='noopener noreferrer';a.className='tag';a.textContent='Website / social link';$('profileMeta').appendChild(a)}})();
+</script>
+<script id="kabaloop-quick-profile-photo">
+(()=>{
+ const key='kabaloop-profile-v21';
+ const input=document.getElementById('quickAvatarUpload');
+ const avatar=document.getElementById('profileAvatar');
+ const open=()=>input.click();
+ document.getElementById('quickAvatarButton').addEventListener('click',open);
+ document.getElementById('quickAvatarLabel').addEventListener('click',open);
+ input.addEventListener('change',()=>{
+   const file=input.files&&input.files[0]; if(!file)return;
+   if(!file.type.startsWith('image/')){alert('Please choose an image file.');input.value='';return;}
+   if(file.size>2*1024*1024){alert('Please choose a profile photo under 2 MB.');input.value='';return;}
+   const reader=new FileReader();
+   reader.onload=()=>{
+     try{
+       const data=JSON.parse(localStorage.getItem(key)||'{}')||{};
+       data.avatar=reader.result;
+       localStorage.setItem(key,JSON.stringify(data));
+       avatar.innerHTML='';
+       const img=document.createElement('img');img.src=reader.result;img.alt='Profile photo';avatar.appendChild(img);
+       const note=document.createElement('p');note.className='helper';note.textContent='Profile photo updated on this device.';note.style.margin='8px 0 0';
+       const old= document.getElementById('kl-avatar-saved-note'); if(old)old.remove();
+       note.id='kl-avatar-saved-note';document.querySelector('.kl-photo-actions').after(note);
+     }catch(err){alert('Could not save this image in browser storage. Try a smaller image.');}
+   };
+   reader.readAsDataURL(file);
+ });
+})();
+</script>
+<script id="kabaloop-quick-cover-photo">
+(()=>{
+ const key='kabaloop-profile-v21';
+ const input=document.getElementById('quickCoverUpload');
+ const cover=document.getElementById('profileCover');
+ const removeBtn=document.getElementById('quickCoverRemove');
+ const read=()=>{try{return JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{return {}}};
+ const note=(msg)=>{const old=document.getElementById('kl-avatar-saved-note');if(old)old.remove();const n=document.createElement('p');n.className='helper';n.id='kl-avatar-saved-note';n.style.margin='8px 0 0';n.textContent=msg;document.querySelector('.kl-photo-actions').after(n);};
+ const sync=()=>{removeBtn.hidden=!read().cover;};
+ const open=()=>input.click();
+ document.getElementById('quickCoverButton').addEventListener('click',open);
+ document.getElementById('quickCoverLabel').addEventListener('click',open);
+ input.addEventListener('change',()=>{
+   const file=input.files&&input.files[0]; if(!file)return;
+   if(!file.type.startsWith('image/')){alert('Please choose an image file.');input.value='';return;}
+   if(file.size>2*1024*1024){alert('Please choose a cover photo under 2 MB.');input.value='';return;}
+   const reader=new FileReader();
+   reader.onload=()=>{
+     try{const data=read();data.cover=reader.result;localStorage.setItem(key,JSON.stringify(data));cover.style.backgroundImage=`url("${reader.result}")`;sync();note('Cover photo updated on this device.');}
+     catch(err){alert('Could not save this image in browser storage. Try a smaller image.');}
+     input.value='';
+   };
+   reader.readAsDataURL(file);
+ });
+ removeBtn.addEventListener('click',()=>{try{const data=read();delete data.cover;localStorage.setItem(key,JSON.stringify(data));}catch{}cover.style.backgroundImage='';sync();note('Cover photo removed. Your profile picture is unchanged.');});
+ sync();
+})();
+</script>
+</body></html>

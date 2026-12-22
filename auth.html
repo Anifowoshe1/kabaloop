@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f3fb">
+  <title>Join KabaLoop — Your Campus. Your People. Your Loop.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light;--bg:#f6f3fb;--surface:#fff;--soft:#f5f1fb;--line:rgba(43,25,70,.12);--text:#21172f;--muted:#766d86;--purple:#7c3aed;--pink:#e83e91;--shadow:0 24px 70px rgba(50,25,85,.12)}
+    body[data-theme=dark]{color-scheme:dark;--bg:#090914;--surface:#11111f;--soft:#1b1a2d;--line:rgba(255,255,255,.1);--text:#f7f5ff;--muted:#9998b2;--purple:#a36aff;--pink:#ff5aa8;--shadow:0 24px 70px rgba(0,0,0,.35)}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 10% 5%,#9b5cff20,transparent 27rem),radial-gradient(circle at 95% 90%,#ff4fa318,transparent 25rem),var(--bg);color:var(--text);font-family:"Manrope",sans-serif}
+    a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
+    .wrap{max-width:1120px;margin:auto;padding:22px 25px 50px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
+    .brand{display:flex;align-items:center;gap:10px;font:700 23px "Plus Jakarta Sans";letter-spacing:-1px}.mark{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#7c3aed,#e83e91);color:#fff;box-shadow:0 8px 24px #9b5cff45}.brand em{font-style:normal;color:var(--pink)}
+    .top-right{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}.theme{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:11px;width:40px;height:40px;display:grid;place-items:center}.theme svg{width:17px;height:17px}
+    .main{display:grid;grid-template-columns:1fr minmax(390px,480px);gap:55px;align-items:center;max-width:990px;margin:35px auto}
+    .intro{padding:10px 0}.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--purple)}
+    h1{font:700 clamp(38px,5vw,58px)/1.02 "Plus Jakarta Sans";letter-spacing:-2.8px;margin:17px 0}.gradient{background:linear-gradient(90deg,#8b4bea,#e83e91,#f47732);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .intro p{color:var(--muted);font-size:14px;line-height:1.8;max-width:430px}.perks{display:grid;gap:13px;margin-top:28px}.perk{display:flex;gap:12px;align-items:center;font-size:12px;font-weight:700}.perk i{font-style:normal;width:34px;height:34px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);border-radius:11px;color:var(--purple);font-size:16px}.perk i svg{width:17px;height:17px}.verify-icon{display:inline-flex;vertical-align:middle;margin-right:5px}.verify-icon svg{width:15px;height:15px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:25px;padding:27px;box-shadow:var(--shadow)}.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);padding:4px;border-radius:13px;margin-bottom:23px}.tab{border:0;background:transparent;color:var(--muted);padding:11px;border-radius:10px;font-size:12px;font-weight:800}.tab.active{background:var(--surface);color:var(--purple);box-shadow:0 3px 12px #27134410}
+    h2{font:700 22px "Plus Jakarta Sans";margin:0 0 6px}.sub{font-size:11px;color:var(--muted);margin:0 0 21px;line-height:1.5}
+    .field{margin:13px 0}.field label{display:block;font-size:11px;font-weight:800;margin-bottom:7px}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--soft);color:var(--text);padding:12px 13px;outline:none;font-size:12px}.field input:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b5cff18}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:11px}.forgot{display:block;text-align:right;color:var(--purple);font-size:10px;font-weight:700;margin:3px 0 18px}.submit{width:100%;border:0;border-radius:12px;padding:13px;color:#fff;font-weight:800;font-size:12px;background:linear-gradient(100deg,#7c3aed,#c34ee9 55%,#e83e91);box-shadow:0 9px 24px #9b5cff35}.terms{font-size:9px;line-height:1.6;color:var(--muted);text-align:center;margin:14px 5px 0}.terms a{color:var(--purple);font-weight:700}.verify{display:none;padding:12px;border:1px solid #16a47745;background:#16a4770c;border-radius:12px;margin:12px 0}.verify.show{display:block}.verify p{font-size:10px;color:var(--muted);line-height:1.55;margin:5px 0 0}.verify strong{font-size:11px;color:var(--text)}.notice{display:none;margin-top:13px;padding:11px 12px;border-radius:11px;background:#16a47712;border:1px solid #16a47740;color:var(--text);font-size:11px;line-height:1.5}.notice.show{display:block}.back{display:inline-block;margin-top:18px;color:var(--muted);font-size:11px;font-weight:700}.fineprint{font-size:9px;color:var(--muted);text-align:center;margin-top:30px}
+    /* KabaLoop motion layer */
+    body{overflow-x:hidden}
+    body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.55}
+    body:before{width:330px;height:330px;left:-120px;top:18%;background:radial-gradient(circle,#a855f755,transparent 68%);animation:driftA 13s ease-in-out infinite alternate}
+    body:after{width:390px;height:390px;right:-160px;bottom:-100px;background:radial-gradient(circle,#ec489955,transparent 68%);animation:driftB 16s ease-in-out infinite alternate}
+    @keyframes statusPulse{50%{box-shadow:0 0 0 7px #20c99708;opacity:.7}}
+    @keyframes driftA{to{transform:translate(110px,90px) scale(1.25)}}
+    @keyframes driftB{to{transform:translate(-100px,-110px) scale(.85)}}
+    .mark{animation:markFloat 3.5s ease-in-out infinite;position:relative;isolation:isolate}
+    .mark:after{content:"";position:absolute;inset:-4px;border:1px solid #a855f766;border-radius:16px;animation:ringPulse 2.4s ease-out infinite;z-index:-1}
+    @keyframes markFloat{50%{transform:translateY(-3px) rotate(-5deg)}}
+    @keyframes ringPulse{0%{transform:scale(.86);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+    .intro{animation:riseIn .8s cubic-bezier(.2,.8,.2,1) both}
+    .card{animation:cardIn .85s .12s cubic-bezier(.2,.8,.2,1) both;position:relative;overflow:hidden}
+    .card:before{content:"";position:absolute;top:0;left:-120%;width:70%;height:2px;background:linear-gradient(90deg,transparent,#a855f7,#ec4899,transparent);animation:shineLine 5s 1s ease-in-out infinite}
+    @keyframes shineLine{0%,55%{left:-120%}85%,100%{left:150%}}
+    @keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes cardIn{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .eyebrow{animation:fadeSlide .7s .25s both}
+    h1{animation:fadeSlide .8s .35s both}
+    .intro p{animation:fadeSlide .8s .48s both}
+    .perks .perk{animation:fadeSlide .65s both;transition:transform .25s ease}
+    .perks .perk:nth-child(1){animation-delay:.55s}.perks .perk:nth-child(2){animation-delay:.68s}.perks .perk:nth-child(3){animation-delay:.81s}
+    @keyframes fadeSlide{from{opacity:0;transform:translateX(-13px)}to{opacity:1;transform:translateX(0)}}
+    .perk:hover{transform:translateX(7px)}
+    .perk i{transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
+    .perk:hover i{transform:rotate(-10deg) scale(1.12);background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;box-shadow:0 7px 18px #9b5cff35}
+    .tab{transition:background .25s ease,color .25s ease,transform .2s ease}
+    .tab:active{transform:scale(.96)}
+    .field input,.field select{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+    .field input:focus,.field select:focus{transform:translateY(-1px)}
+    .submit{position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .25s ease; background-size:180% 100%;background-position:0 0}
+    .submit:before{content:"";position:absolute;top:-60%;left:-45%;width:28%;height:220%;transform:rotate(22deg);background:#ffffff35;transition:left .55s ease}
+    .submit:hover{transform:translateY(-2px);box-shadow:0 14px 30px #9b5cff55;background-position:100% 0}
+    .submit:hover:before{left:130%}
+    .theme{transition:transform .25s ease,border-color .25s ease}.theme:hover{transform:rotate(-12deg) scale(1.08);border-color:var(--purple)}
+    .back{transition:color .2s ease,transform .2s ease}.back:hover{color:var(--purple);transform:translateX(-3px)}
+    .tabs{position:relative}
+    .notice.show{animation:noticePop .3s ease both}
+    @keyframes noticePop{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:800px){.main{grid-template-columns:1fr;max-width:480px;margin:10px auto}.intro{display:none}.wrap{padding:16px 15px 35px}.top{margin-bottom:22px}.card{padding:22px}.top-right .signin-hint{display:none}}
+    @media(max-width:390px){.two{grid-template-columns:1fr;gap:0}.card{padding:18px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  
+/* KabaLoop consistency fixes: predictable icon and text alignment */
+.nav-link{display:flex;align-items:center;gap:11px;line-height:1.35}
+.nav-link .nav-ico{width:20px;min-width:20px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px}
+.nav-link svg,.actions svg,.iconbtn svg,.theme svg,.top-right svg{width:18px;height:18px;display:block;flex:0 0 auto}
+.item,.perk{align-items:center}
+.item>div,.event>div{min-width:0}
+.event{display:flex;align-items:flex-start;gap:12px}
+.event>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.event strong,.event small{display:block;line-height:1.45;margin:0}
+.tileicon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.tileicon svg{width:19px;height:19px;display:block}
+
+/* Shared header and Lucide alignment safeguards */
+.actions,.top-actions{display:flex;align-items:center;gap:10px;min-width:0}
+.iconbtn,.icon-btn{display:grid;place-items:center;flex:0 0 40px;padding:0}
+.iconbtn svg,.icon-btn svg,.nav-link svg,.nav-ico svg,.tileicon svg{width:18px;height:18px;display:block;flex:0 0 auto}
+.nav-link{display:flex;align-items:center;gap:11px;line-height:1.4}
+.nav-ico{display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px}
+.item,.event{align-items:center}
+.item>div,.event>div{min-width:0}
+
+/* v20-v21 settings and profile tools */
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:grid;gap:7px}.field label,.field-label{font-size:10px;font-weight:800;color:var(--muted)}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--surface2);color:var(--text);padding:12px;font:600 11px Manrope,sans-serif;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9255ff18}.field textarea{min-height:105px;resize:vertical}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border:0}.setting-row strong{display:block;font-size:11px}.setting-row small{display:block;color:var(--muted);font-size:9px;line-height:1.6;margin-top:4px}.switch{appearance:none;width:39px;height:23px;border-radius:20px;background:#aaa;position:relative;cursor:pointer;flex:0 0 auto;transition:.2s}.switch:checked{background:var(--purple)}.switch:after{content:'';position:absolute;width:17px;height:17px;border-radius:50%;background:#fff;left:3px;top:3px;transition:.2s}.switch:checked:after{transform:translateX(16px)}.btn-secondary{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--text);padding:10px 13px;font-size:10px;font-weight:800;cursor:pointer}.danger{color:#dc4668;border-color:#dc466844}.profile-cover{height:150px;border-radius:15px;background:linear-gradient(115deg,#291454,#8d3e9c,#f47732);background-size:cover;background-position:center}.profile-avatar{width:84px;height:84px;border:5px solid var(--surface);border-radius:24px;background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;display:grid;place-items:center;font:800 25px 'Plus Jakarta Sans';margin-top:-42px;overflow:hidden}.profile-avatar img{width:100%;height:100%;object-fit:cover}.profile-avatar img,.cover-preview{display:block}.profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tag{display:inline-flex;padding:6px 9px;border-radius:8px;background:#9255ff17;color:var(--purple);font-size:9px;font-weight:800;margin:3px 4px 0 0}.upload-box{border:1px dashed var(--line);background:var(--surface2);border-radius:12px;padding:12px}.upload-box input{font-size:10px;max-width:100%}.helper{font-size:9px;line-height:1.6;color:var(--muted)}@media(max-width:700px){.form-grid{grid-template-columns:1fr}.setting-row{align-items:flex-start}.profile-cover{height:120px}}
+</style>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js'"></script>
+
+<style id="kabaloop-v38-v39-polish">
+:focus-visible{outline:3px solid #9a7af5!important;outline-offset:3px!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+img{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}
+</style>
+
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="index.html"><span class="mark">K</span><span>KABA<em>LOOP</em></span></a>
+      <div class="top-right"><span class="signin-hint">Already part of the loop?</span><button class="theme" id="themeToggle" aria-label="Switch theme"><i data-lucide="moon"></i></button></div>
+    </header>
+    <main class="main">
+      <section class="intro">
+        <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:10px;font-weight:800;margin-bottom:17px;box-shadow:0 8px 24px #7c3aed12"><span style="width:7px;height:7px;border-radius:50%;background:#20c997;box-shadow:0 0 0 4px #20c99722;animation:statusPulse 1.7s infinite"></span> THE CAMPUS IS ONLINE</div>
+        <div class="eyebrow">Your campus is calling</div>
+        <h1>Your people.<br><span class="gradient">Your moments.</span><br>Your KabaLoop.</h1>
+        <p>Meet your campus people, join the conversations, discover events and support student businesses. There’s a place for your voice here.</p>
+        <div class="perks">
+          <div class="perk"><i data-lucide="users"></i> Find your people and coursemates</div>
+          <div class="perk"><i data-lucide="sparkles"></i> Share campus moments and cruise</div>
+          <div class="perk"><i data-lucide="calendar-days"></i> Discover events and campus businesses</div>
+        </div>
+      </section>
+      <section class="card" aria-label="Account access">
+        <div class="tabs"><button class="tab active" id="loginTab" type="button">Log in</button><button class="tab" id="signupTab" type="button">Create account</button></div>
+        <form id="authForm">
+          <h2 id="formTitle">Welcome back 👋</h2>
+          <p class="sub" id="formSub">Log in to catch up with your campus community.</p>
+          <div id="signupFields" hidden>
+            <div class="two">
+              <div class="field"><label for="firstName">First name</label><input id="firstName" name="firstName" autocomplete="given-name" placeholder="First name"></div>
+              <div class="field"><label for="lastName">Last name</label><input id="lastName" name="lastName" autocomplete="family-name" placeholder="Last name"></div>
+            </div>
+            <div class="field"><label for="role">I’m joining as</label><select id="role" name="role"><option value="student">KSU Kabba student</option><option value="lecturer">Lecturer / staff</option><option value="business">Campus business</option><option value="general">General community member</option></select></div>
+            <div class="field"><label for="campus">Department or business name <span style="font-weight:500;color:var(--muted)">(optional)</span></label><input id="campus" name="campus" placeholder="e.g. Computer Science"></div>
+            <div class="verify show" id="verifyBox"><strong><span class="verify-icon"><i data-lucide="graduation-cap"></i></span> Student verification</strong><p>You can create your account first and apply for a verified student badge later. Verification is reviewed separately; it is not automatic.</p></div>
+          </div>
+          <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+          <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required></div>
+          <a class="forgot" href="help-desk.html" id="forgotLink">Forgot password?</a>
+          <button class="submit" id="submitBtn" type="submit">Log in to KabaLoop <i data-lucide="arrow-up-right"></i></button>
+          <div class="notice" id="notice" role="status"></div>
+          <p class="terms">By continuing, you agree to use KabaLoop respectfully and follow our <a href="legal.html" id="guidelines">community guidelines</a>.</p>
+        </form>
+        <a class="back" href="index.html">← Back to the KabaLoop homepage</a>
+      </section>
+    </main>
+    <div class="fineprint">KabaLoop is an independent community concept and is not an official university platform.</div>
+  </div>
+  <script>
+    if (window.lucide) window.lucide.createIcons();
+    const body = document.body, themeToggle = document.getElementById('themeToggle');
+    function setTheme(t){body.dataset.theme=t;localStorage.setItem('kabaloop-theme',t);themeToggle.innerHTML=t==='dark'?'<i data-lucide="sun"></i>':'<i data-lucide="moon"></i>';if(window.lucide)window.lucide.createIcons();document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#090914':'#f6f3fb'}
+    setTheme(localStorage.getItem('kabaloop-theme')||'light');
+    themeToggle.addEventListener('click',()=>setTheme(body.dataset.theme==='dark'?'light':'dark'));
+
+    const loginTab=document.getElementById('loginTab'),signupTab=document.getElementById('signupTab');
+    const signupFields=document.getElementById('signupFields'),verifyBox=document.getElementById('verifyBox');
+    const role=document.getElementById('role'),notice=document.getElementById('notice'),form=document.getElementById('authForm');
+    let mode='login';
+    function setMode(next){
+      mode=next;loginTab.classList.toggle('active',mode==='login');signupTab.classList.toggle('active',mode==='signup');
+      signupFields.hidden=mode!=='signup';
+      document.getElementById('formTitle').textContent=mode==='login'?'Welcome back':'Create your KabaLoop account';
+      document.getElementById('formSub').textContent=mode==='login'?'Log in to catch up with your campus community.':'Choose your community role and get your place in the loop.';
+      document.getElementById('submitBtn').innerHTML=mode==='login'?'Log in to KabaLoop <i data-lucide="arrow-up-right"></i>':'Create my account <i data-lucide="arrow-up-right"></i>';if(window.lucide)window.lucide.createIcons();
+      document.getElementById('forgotLink').style.display=mode==='login'?'block':'none';
+      document.getElementById('password').autocomplete=mode==='login'?'current-password':'new-password';
+      notice.classList.remove('show');
+      document.getElementById('firstName').required=mode==='signup';
+      document.getElementById('lastName').required=mode==='signup';
+    }
+    loginTab.addEventListener('click',()=>setMode('login'));signupTab.addEventListener('click',()=>setMode('signup'));
+    role.addEventListener('change',()=>{verifyBox.classList.toggle('show',role.value==='student');});
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      if(!form.reportValidity())return;
+      notice.textContent=mode==='login'
+        ?'Frontend preview only: login will work once the secure authentication service is connected.'
+        :'Your sign-up form is ready. Account creation and student badge review will be enabled when the backend is connected.';
+      notice.classList.add('show');
+    });
+  </script>
+</body>
+</html>
