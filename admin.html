@@ -57,4 +57,6 @@ const ver=safeRead('kabaloop-verification-v32'),reports=safeRead('kabaloop-safet
 document.getElementById('verifyStat').textContent=ver.length;document.getElementById('reportStat').textContent=reports.length;
 const list=document.getElementById('reviewList');const entries=[...ver.map(x=>({kind:'Verification draft',title:(x.name||x.email||'Student application'),detail:(x.department||'Department not supplied')+' · '+(x.level||'Level not supplied')})),...reports.map(x=>({kind:'Safety report draft',title:x.category||'Safety concern',detail:x.location||'Location not supplied'}))];
 list.innerHTML=entries.length?entries.slice(0,12).map(x=>`<div class="item"><i data-lucide="clipboard-list"></i><div><strong>${String(x.title).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}</strong><p>${String(x.kind+' · '+x.detail).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}</p></div><span class="tag">Local only</span></div>`).join(''):'<p class="muted small">No local demo submissions were found in this browser.</p>';icons();
-</script></body></html>
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+<script src="js/kl-supabase.js"></script>
+</body></html>

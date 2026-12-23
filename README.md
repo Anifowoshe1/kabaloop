@@ -242,3 +242,10 @@ This ZIP is a consolidated frontend prototype. Browser-local data is not shared 
 - Login page: app bottom navigation removed; "Forgot password?" opens the Help Desk and "community guidelines" opens the Legal page.
 - Desktop sidebar is grouped into Main, Community, Study & growth, You, and Help & safety.
 - Fixed the search icon position in the top bar search box on desktop.
+
+## Accounts (Supabase)
+- Sign-up, login, log out and password reset use Supabase Auth (project `bzeirednjrrfocgrjhpq`, West EU).
+- `js/kl-supabase.js` creates the client (`window.kl`) with the public publishable key and swaps "Join KabaLoop" / "Create account" links for "My profile" when signed in.
+- `supabase/001_profiles.sql` creates `public.profiles` (one row per account, filled by a trigger from sign-up details) with row-level security: anyone can read profiles, users can edit only their own, and nobody can set `is_verified` / `is_admin` from the browser.
+- Email confirmation is currently off so students can join immediately. Supabase's built-in email sender only delivers a few emails per hour, so password-reset emails need a custom SMTP provider before launch.
+- Posts, chats and the rest of the site still use browser storage; moving them to the database is the next step.

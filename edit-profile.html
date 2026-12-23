@@ -74,4 +74,6 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
 function readImage(file,done){if(!file)return;if(file.size>2*1024*1024){alert('Please choose an image under 2 MB.');return}const r=new FileReader();r.onload=()=>done(r.result);r.readAsDataURL(file)}$('avatarUpload').addEventListener('change',e=>readImage(e.target.files[0],src=>{data.avatar=src;showAvatar()}));$('coverUpload').addEventListener('change',e=>readImage(e.target.files[0],src=>{data.cover=src;showCover()}));$('removeAvatar').addEventListener('click',()=>{delete data.avatar;showAvatar();$('avatarUpload').value=''});$('removeCover').addEventListener('click',()=>{delete data.cover;$('coverPreview').style.backgroundImage='';$('coverUpload').value=''});
 $('profileForm').addEventListener('submit',e=>{e.preventDefault();const next={...data};['displayName','username','role','location','bio','department','level','interests','website'].forEach(id=>next[id]=$(id).value.trim());if(!next.displayName){alert('Please enter a display name.');return}if(next.username&&!/^[a-zA-Z0-9_.]{3,24}$/.test(next.username)){alert('Username must be 3–24 characters and use letters, numbers, dots or underscores.');return}try{localStorage.setItem(KEY,JSON.stringify(next));location.href='profile.html'}catch(err){alert('Your profile could not be saved. Try using smaller images or removing one photo.')}});
 })();
-</script></body></html>
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+<script src="js/kl-supabase.js"></script>
+</body></html>

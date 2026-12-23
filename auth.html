@@ -98,6 +98,7 @@
 :focus-visible{outline:3px solid #9a7af5!important;outline-offset:3px!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 img{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}
+.notice[data-tone=error]{border-color:#e5484d55;color:#e5484d}.notice[data-tone=ok]{border-color:#20c99755;color:#119a73}
 </style>
 
 </head>
@@ -122,7 +123,7 @@ img{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}
       <section class="card" aria-label="Account access">
         <div class="tabs"><button class="tab active" id="loginTab" type="button">Log in</button><button class="tab" id="signupTab" type="button">Create account</button></div>
         <form id="authForm">
-          <h2 id="formTitle">Welcome back 👋</h2>
+          <h2 id="formTitle">Welcome back</h2>
           <p class="sub" id="formSub">Log in to catch up with your campus community.</p>
           <div id="signupFields" hidden>
             <div class="two">
@@ -135,7 +136,7 @@ img{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}
           </div>
           <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
           <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required></div>
-          <a class="forgot" href="help-desk.html" id="forgotLink">Forgot password?</a>
+          <a class="forgot" href="#" id="forgotLink" role="button">Forgot password?</a>
           <button class="submit" id="submitBtn" type="submit">Log in to KabaLoop <i data-lucide="arrow-up-right"></i></button>
           <div class="notice" id="notice" role="status"></div>
           <p class="terms">By continuing, you agree to use KabaLoop respectfully and follow our <a href="legal.html" id="guidelines">community guidelines</a>.</p>
@@ -145,6 +146,8 @@ img{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}
     </main>
     <div class="fineprint">KabaLoop is an independent community concept and is not an official university platform.</div>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+  <script src="js/kl-supabase.js"></script>
   <script>
     if (window.lucide) window.lucide.createIcons();
     const body = document.body, themeToggle = document.getElementById('themeToggle');
@@ -170,13 +173,53 @@ img{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}
     }
     loginTab.addEventListener('click',()=>setMode('login'));signupTab.addEventListener('click',()=>setMode('signup'));
     role.addEventListener('change',()=>{verifyBox.classList.toggle('show',role.value==='student');});
-    form.addEventListener('submit',e=>{
+    const submitBtn=document.getElementById('submitBtn');
+    function say(msg,ok){notice.textContent=msg;notice.classList.add('show');notice.dataset.tone=ok?'ok':'error'}
+    function friendly(err){
+      const m=(err&&err.message)||'';
+      if(/invalid login credentials/i.test(m))return 'That email and password don’t match. Check them and try again.';
+      if(/email not confirmed/i.test(m))return 'Please confirm your email first. Check your inbox for the KabaLoop link.';
+      if(/already registered|already been registered/i.test(m))return 'An account with this email already exists. Log in instead.';
+      if(/rate limit|too many/i.test(m))return 'Too many attempts. Please wait a few minutes and try again.';
+      if(/password/i.test(m))return 'Choose a stronger password: at least 8 characters.';
+      return m||'Something went wrong. Check your connection and try again.';
+    }
+    const params=new URLSearchParams(location.search);
+    if(params.get('mode')==='signup')setMode('signup');
+    const next=(params.get('next')||'index.html').replace(/[^a-z0-9._?=&-]/gi,'');
+    if(window.kl)kl.auth.getSession().then(r=>{if(r.data.session)location.replace(next)});
+    form.addEventListener('submit',async e=>{
       e.preventDefault();
       if(!form.reportValidity())return;
-      notice.textContent=mode==='login'
-        ?'Frontend preview only: login will work once the secure authentication service is connected.'
-        :'Your sign-up form is ready. Account creation and student badge review will be enabled when the backend is connected.';
-      notice.classList.add('show');
+      if(!window.kl){say('Can’t reach KabaLoop right now. Check your internet connection and refresh.');return}
+      const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
+      submitBtn.disabled=true;
+      try{
+        if(mode==='login'){
+          const {error}=await kl.auth.signInWithPassword({email,password});
+          if(error)throw error;
+          location.href=next;
+        }else{
+          const {data,error}=await kl.auth.signUp({email,password,options:{emailRedirectTo:kl.siteBase+'index.html',data:{
+            first_name:document.getElementById('firstName').value.trim(),
+            last_name:document.getElementById('lastName').value.trim(),
+            role:role.value,
+            department:document.getElementById('campus').value.trim()}}});
+          if(error)throw error;
+          if(data.session){location.href='edit-profile.html';return}
+          say('Account created! We sent a confirmation link to '+email+'. Open it to finish joining KabaLoop.',true);
+        }
+      }catch(err){say(friendly(err))}
+      finally{submitBtn.disabled=false}
+    });
+    document.getElementById('forgotLink').addEventListener('click',async e=>{
+      e.preventDefault();
+      const email=document.getElementById('email').value.trim();
+      if(!email||!document.getElementById('email').checkValidity()){say('Type your email address above, then tap “Forgot password?” again.');document.getElementById('email').focus();return}
+      if(!window.kl){say('Can’t reach KabaLoop right now. Check your internet connection and refresh.');return}
+      const {error}=await kl.auth.resetPasswordForEmail(email,{redirectTo:kl.siteBase+'reset-password.html'});
+      if(error){say(friendly(error));return}
+      say('If an account exists for '+email+', a password reset link is on its way. Check your inbox and spam folder.',true);
     });
   </script>
 </body>
