@@ -76,4 +76,27 @@ $('profileForm').addEventListener('submit',e=>{e.preventDefault();const next={..
 })();
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
 <script src="js/kl-supabase.js"></script>
+<script src="js/kl-profile-sync.js"></script>
+<script id="kabaloop-edit-profile-account">
+document.addEventListener('submit',async e=>{
+ if(e.target.id!=='profileForm'||!window.klProfile)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ const {user,read,write}=window.klProfile,$=id=>document.getElementById(id);
+ const v={};['displayName','username','role','location','bio','department','level','interests','website'].forEach(id=>v[id]=$(id).value.trim());
+ if(!v.displayName){alert('Please enter a display name.');return}
+ if(v.username&&!/^[a-zA-Z0-9_.]{3,24}$/.test(v.username)){alert('Username must be 3–24 characters and use letters, numbers, dots or underscores.');return}
+ const img=$('avatarPreview').querySelector('img'),coverM=($('coverPreview').style.backgroundImage||'').match(/url\("?(.*?)"?\)$/);
+ const btn=e.target.querySelector('[type=submit]')||document.querySelector('button[form=profileForm]');if(btn)btn.disabled=true;
+ try{
+  let avatar=img?img.getAttribute('src'):null,cover=coverM?coverM[1]:null;
+  if(avatar&&avatar.startsWith('data:'))avatar=await kl.uploadImage('avatars',avatar);
+  if(cover&&cover.startsWith('data:'))cover=await kl.uploadImage('covers',cover);
+  const {error}=await kl.from('profiles').update({display_name:v.displayName,username:v.username||null,location:v.location,bio:v.bio,department:v.department,level:v.level,interests:v.interests,website:v.website,avatar_url:avatar,cover_url:cover}).eq('id',user.id);
+  if(error){if(error.code==='23505'){alert('That username is already taken. Please choose another.');return}throw error}
+  const d=Object.assign(read(),v);if(avatar)d.avatar=avatar;else delete d.avatar;if(cover)d.cover=cover;else delete d.cover;write(d);
+  location.href='profile.html';
+ }catch(err){alert('Your profile could not be saved: '+(err.message||'please try again'))}
+ finally{if(btn)btn.disabled=false}
+},true);
+</script>
 </body></html>

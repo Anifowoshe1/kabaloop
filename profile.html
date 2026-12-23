@@ -124,7 +124,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
        localStorage.setItem(key,JSON.stringify(data));
        avatar.innerHTML='';
        const img=document.createElement('img');img.src=reader.result;img.alt='Profile photo';avatar.appendChild(img);
-       const note=document.createElement('p');note.className='helper';note.textContent='Profile photo updated on this device.';note.style.margin='8px 0 0';
+       const note=document.createElement('p');note.className='helper';note.textContent='Profile photo updated.';note.style.margin='8px 0 0';
        const old= document.getElementById('kl-avatar-saved-note'); if(old)old.remove();
        note.id='kl-avatar-saved-note';document.querySelector('.kl-photo-actions').after(note);
      }catch(err){alert('Could not save this image in browser storage. Try a smaller image.');}
@@ -151,7 +151,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
    if(file.size>2*1024*1024){alert('Please choose a cover photo under 2 MB.');input.value='';return;}
    const reader=new FileReader();
    reader.onload=()=>{
-     try{const data=read();data.cover=reader.result;localStorage.setItem(key,JSON.stringify(data));cover.style.backgroundImage=`url("${reader.result}")`;sync();note('Cover photo updated on this device.');}
+     try{const data=read();data.cover=reader.result;localStorage.setItem(key,JSON.stringify(data));cover.style.backgroundImage=`url("${reader.result}")`;sync();note('Cover photo updated.');}
      catch(err){alert('Could not save this image in browser storage. Try a smaller image.');}
      input.value='';
    };
@@ -163,4 +163,18 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
 <script src="js/kl-supabase.js"></script>
+<script src="js/kl-profile-sync.js"></script>
+<script id="kabaloop-profile-account">
+(()=>{
+ const ready=new Promise(r=>window.klProfile?r():document.addEventListener('kl-profile-ready',r,{once:true}));
+ const up=async(input,bucket,field,label)=>{const f=input.files&&input.files[0];if(!f||!f.type.startsWith('image/')||f.size>2*1024*1024)return;
+  await ready;const {user,read,write}=window.klProfile;
+  try{const url=await kl.uploadImage(bucket,f);const {error}=await kl.from('profiles').update({[field]:url}).eq('id',user.id);if(error)throw error;const d=read();d[field==='avatar_url'?'avatar':'cover']=url;write(d);}
+  catch(e){alert('Could not save your '+label+' to your account: '+(e.message||'try again'))}};
+ const qa=document.getElementById('quickAvatarUpload'),qc=document.getElementById('quickCoverUpload'),rm=document.getElementById('quickCoverRemove');
+ qa&&qa.addEventListener('change',()=>up(qa,'avatars','avatar_url','profile photo'));
+ qc&&qc.addEventListener('change',()=>up(qc,'covers','cover_url','cover photo'));
+ rm&&rm.addEventListener('click',async()=>{await ready;await kl.from('profiles').update({cover_url:null}).eq('id',window.klProfile.user.id)});
+})();
+</script>
 </body></html>

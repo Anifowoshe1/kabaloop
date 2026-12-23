@@ -248,4 +248,5 @@ This ZIP is a consolidated frontend prototype. Browser-local data is not shared 
 - `js/kl-supabase.js` creates the client (`window.kl`) with the public publishable key and swaps "Join KabaLoop" / "Create account" links for "My profile" when signed in.
 - `supabase/001_profiles.sql` creates `public.profiles` (one row per account, filled by a trigger from sign-up details) with row-level security: anyone can read profiles, users can edit only their own, and nobody can set `is_verified` / `is_admin` from the browser.
 - Email confirmation is currently off so students can join immediately. Supabase's built-in email sender only delivers a few emails per hour, so password-reset emails need a custom SMTP provider before launch.
-- Posts, chats and the rest of the site still use browser storage; moving them to the database is the next step.
+- Posts, likes, comments, profile details and profile/cover photos are shared through Supabase (`supabase/002_posts_storage.sql`). Homepage posts made while logged in appear for everyone; liking, commenting and posting ask visitors to log in first. Photos go to the `avatars`, `covers` and `post-images` storage buckets (2 MB max).
+- The built-in sample posts are still static, and chats, notifications, communities, events and the marketplace still use browser storage.

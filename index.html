@@ -664,5 +664,94 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
   </script>
 <script id="kabaloop-compose-query-handler">if(new URLSearchParams(location.search).get('compose')==='1'){window.addEventListener('DOMContentLoaded',()=>{const trigger=document.querySelector('[data-open-compose]');if(trigger)trigger.click();});}</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
 <script src="js/kl-supabase.js"></script>
+<script id="kabaloop-live-feed">
+(()=>{
+if(!window.kl)return;
+const feed=$('#feed');let me=null;const liked=new Set();
+const SEL='id,body,image_url,created_at,author_id,author:profiles!posts_author_id_fkey(display_name,first_name,last_name,avatar_url,department),post_likes(count),comments(count)';
+const ago=t=>{const s=(Date.now()-new Date(t))/1000;if(s<60)return 'Just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';if(s<604800)return Math.floor(s/86400)+' d ago';return new Date(t).toLocaleDateString()};
+function avatarEl(p){const a=document.createElement('div');a.className='post-avatar';if(p&&p.avatar_url){const i=document.createElement('img');i.src=p.avatar_url;i.alt='';i.style.cssText='width:100%;height:100%;border-radius:50%;object-fit:cover';a.append(i)}else{a.style.cssText='background:linear-gradient(135deg,#9b5cff,#ff4fa3);color:white';a.textContent=kl.initials(kl.displayName(p))}return a}
+function needLogin(msg){showToast(msg||'Log in to join the conversation.');setTimeout(()=>location.href='auth.html?next=index.html',1100)}
+function paintLike(b,on){b.classList.toggle('liked',on);b.innerHTML=on?'<i data-lucide="heart" fill="currentColor"></i> Liked':'<i data-lucide="heart"></i> Like';refreshIcons()}
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+function card(post){
+ const c=document.createElement('article');c.className='post-card';c.dataset.category='following';c.dataset.postId='live-'+post.id;c.dataset.live=post.id;
+ const head=document.createElement('div');head.className='post-head';
+ const who=document.createElement('div');const nm=document.createElement('div');nm.className='post-name';nm.textContent=kl.displayName(post.author);
+ const mt=document.createElement('div');mt.className='post-meta';mt.textContent=ago(post.created_at)+(post.author&&post.author.department?' · '+post.author.department:'');who.append(nm,mt);
+ head.append(avatarEl(post.author),who);
+ if(me&&post.author_id===me.id){const d=document.createElement('button');d.className='delete-post-btn';d.type='button';d.setAttribute('aria-label','Delete your post');d.innerHTML='<i data-lucide="trash-2"></i><span>Delete</span>';d.onclick=()=>del(post,c);head.append(d)}
+ c.append(head);
+ if(post.body){const p=document.createElement('p');p.className='post-copy';p.textContent=post.body;c.append(p)}
+ if(post.image_url){const i=document.createElement('img');i.className='post-media';i.src=post.image_url;i.alt='Image attached to the post';i.loading='lazy';c.append(i)}
+ const likes=post.post_likes?.[0]?.count||0,comments=post.comments?.[0]?.count||0;
+ const stats=document.createElement('div');stats.className='post-stats';stats.innerHTML='<span><i data-lucide="heart"></i> <b class="like-count"></b> reactions</span><span class="comment-count"></span>';
+ stats.querySelector('.like-count').textContent=likes;stats.querySelector('.comment-count').textContent=plural(comments,'comment');
+ const actions=document.createElement('div');actions.className='post-actions';actions.innerHTML='<button class="post-action like-btn"></button><button class="post-action" data-comment><i data-lucide="message-circle"></i> Comment</button><button class="post-action" data-share><i data-lucide="share-2"></i> Share</button><button class="post-action save-post-btn" data-save><i data-lucide="bookmark"></i> Save</button>';
+ c.append(stats,actions);
+ const lb=actions.querySelector('.like-btn');paintLike(lb,liked.has(post.id));lb.onclick=()=>like(post,c,lb);
+ actions.querySelector('[data-comment]').onclick=()=>openLive(post,c);
+ actions.querySelector('[data-share]').onclick=()=>sharePost(c);
+ const sv=actions.querySelector('[data-save]');syncSaveButton(sv,c);sv.onclick=()=>toggleSaved(sv,c);
+ return c;
+}
+async function like(post,c,b){
+ if(!me)return needLogin('Log in to like posts.');
+ const on=!liked.has(post.id),cnt=c.querySelector('.like-count'),bump=d=>cnt.textContent=Math.max(0,(+cnt.textContent||0)+d);
+ on?liked.add(post.id):liked.delete(post.id);paintLike(b,on);bump(on?1:-1);
+ const r=on?await kl.from('post_likes').insert({post_id:post.id}):await kl.from('post_likes').delete().eq('post_id',post.id).eq('user_id',me.id);
+ if(r.error&&r.error.code!=='23505'){on?liked.delete(post.id):liked.add(post.id);paintLike(b,!on);bump(on?-1:1);showToast('Could not update your like. Try again.')}
+}
+async function del(post,c){
+ if(!confirm('Delete this post? This cannot be undone.'))return;
+ const {error}=await kl.from('posts').delete().eq('id',post.id);if(error)return showToast('Could not delete the post.');
+ c.remove();const path=post.image_url&&post.image_url.split('/post-images/')[1];if(path)kl.storage.from('post-images').remove([decodeURIComponent(path)]);
+ showToast('Your post was deleted.');
+}
+let livePost=null,liveCard=null;
+async function openLive(post,c){
+ livePost=post;liveCard=c;activePostId='live:'+post.id;commentList.replaceChildren();
+ const msg=t=>{const e=document.createElement('div');e.className='post-empty';e.textContent=t;commentList.append(e)};
+ msg('Loading comments…');commentsModal.classList.add('open');
+ const {data,error}=await kl.from('comments').select('id,body,created_at,author:profiles!comments_author_id_fkey(display_name,first_name,last_name)').eq('post_id',post.id).order('created_at');
+ if(activePostId!=='live:'+post.id)return;
+ commentList.replaceChildren();
+ if(error||!data.length)msg(error?'Could not load comments.':'No comments yet. Start the conversation.');
+ (data||[]).forEach(cm=>{const row=document.createElement('div');row.className='comment-item';const n=document.createElement('strong');n.textContent=kl.displayName(cm.author);const b=document.createElement('span');b.textContent=cm.body;row.append(n,b);commentList.append(row)});
+ const cc=c.querySelector('.comment-count');if(data&&cc)cc.textContent=plural(data.length,'comment');
+ if(me)setTimeout(()=>commentInput.focus(),80);
+}
+document.addEventListener('submit',async e=>{
+ if(e.target.id!=='commentForm'||!String(activePostId).startsWith('live:'))return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(!me)return needLogin('Log in to comment.');
+ const text=commentInput.value.trim();if(!text)return;
+ const {error}=await kl.from('comments').insert({post_id:livePost.id,body:text.slice(0,1000)});
+ if(error)return showToast('Could not post your comment.');
+ commentInput.value='';openLive(livePost,liveCard);
+},true);
+const oldBtn=$('#publishBtn'),btn=oldBtn.cloneNode(true);oldBtn.replaceWith(btn);
+btn.addEventListener('click',async()=>{
+ if(!me){closeCompose();return needLogin('Log in to share a post with campus.')}
+ const content=postText.value.trim();if(!content&&!selectedImage){showToast('Write something or add a photo first.');postText.focus();return}
+ btn.disabled=true;
+ try{
+  const image_url=selectedImage?await kl.uploadImage('post-images',selectedImage):null;
+  const {data,error}=await kl.from('posts').insert({body:content.slice(0,2000),image_url}).select(SEL).single();
+  if(error)throw error;
+  const c=card(data);feed.prepend(c);refreshIcons();
+  postText.value='';postImage.value='';selectedImage='';mediaPreview.removeAttribute('src');mediaPreview.style.display='none';closeCompose();showToast('Your post is live on KabaLoop.');c.scrollIntoView({behavior:'smooth',block:'center'});
+ }catch(err){showToast('Could not publish: '+(err.message||'please try again'))}
+ finally{btn.disabled=false}
+});
+(async()=>{
+ me=await kl.user();
+ if(me){const {data}=await kl.from('post_likes').select('post_id').eq('user_id',me.id);(data||[]).forEach(r=>liked.add(r.post_id))}
+ const {data,error}=await kl.from('posts').select(SEL).order('created_at',{ascending:false}).limit(50);
+ if(error){console.warn('KabaLoop feed:',error.message);return}
+ data.slice().reverse().forEach(p=>feed.prepend(card(p)));refreshIcons();
+})();
+})();
+</script>
 </body>
 </html>
