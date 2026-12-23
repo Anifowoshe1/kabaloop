@@ -37,6 +37,38 @@
   kl.auth.getSession().then(function (r) { applySession(r.data.session); });
   kl.auth.onAuthStateChange(function (_e, session) { applySession(session); });
 
+  var badgeUser = null;
+  function setBadge(link, count) {
+    var b = link.querySelector('.kl-badge');
+    if (!count) { if (b) b.remove(); return; }
+    if (!b) {
+      b = document.createElement('span');
+      b.className = 'kl-badge';
+      b.setAttribute('aria-hidden', 'true');
+      b.style.cssText = 'position:absolute;top:2px;right:4px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:#ff4fa3;color:#fff;font-size:10px;font-weight:800;line-height:16px;text-align:center;pointer-events:none;box-sizing:border-box';
+      if (getComputedStyle(link).position === 'static') link.style.position = 'relative';
+      link.appendChild(b);
+    }
+    b.textContent = count > 9 ? '9+' : count;
+  }
+  kl.refreshBadges = async function () {
+    if (!badgeUser) return;
+    var q = function (type) { return kl.from('notifications').select('id', { count: 'exact', head: true }).eq('user_id', badgeUser.id).eq('read', false).eq('type', type); };
+    var r = await Promise.all([q('like'), q('comment'), q('message')]);
+    var bell = (r[0].count || 0) + (r[1].count || 0), chats = r[2].count || 0;
+    document.querySelectorAll('a[href="notifications.html"] .dot, a[href="notifications.html"] .nav-notice-dot').forEach(function (d) { d.style.display = bell ? '' : 'none'; });
+    document.querySelectorAll('.kl-mobile-item[href="messages.html"], .icon-btn[href="messages.html"], .iconbtn[href="messages.html"]').forEach(function (a) { setBadge(a, chats); });
+  };
+  kl.auth.getSession().then(function (r) {
+    var s = r.data.session;
+    if (!s) return;
+    badgeUser = s.user;
+    kl.refreshBadges();
+    kl.channel('kl-badges-' + s.user.id)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'notifications', filter: 'user_id=eq.' + s.user.id }, function () { kl.refreshBadges(); })
+      .subscribe();
+  });
+
   window.klSignOut = function () {
     return kl.auth.signOut().then(function () { location.href = 'auth.html'; });
   };

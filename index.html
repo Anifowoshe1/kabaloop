@@ -677,7 +677,7 @@ const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 function card(post){
  const c=document.createElement('article');c.className='post-card';c.dataset.category='following';c.dataset.postId='live-'+post.id;c.dataset.live=post.id;
  const head=document.createElement('div');head.className='post-head';
- const who=document.createElement('div');const nm=document.createElement('div');nm.className='post-name';nm.textContent=kl.displayName(post.author);
+ const who=document.createElement('div');const mine=me&&post.author_id===me.id;const nm=document.createElement(mine?'div':'a');nm.className='post-name';nm.textContent=kl.displayName(post.author);if(!mine){nm.href='messages.html?to='+post.author_id;nm.title='Message '+nm.textContent;nm.style.cssText='display:block;color:inherit;text-decoration:none'}
  const mt=document.createElement('div');mt.className='post-meta';mt.textContent=ago(post.created_at)+(post.author&&post.author.department?' · '+post.author.department:'');who.append(nm,mt);
  head.append(avatarEl(post.author),who);
  if(me&&post.author_id===me.id){const d=document.createElement('button');d.className='delete-post-btn';d.type='button';d.setAttribute('aria-label','Delete your post');d.innerHTML='<i data-lucide="trash-2"></i><span>Delete</span>';d.onclick=()=>del(post,c);head.append(d)}

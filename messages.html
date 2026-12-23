@@ -96,4 +96,79 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
 <script src="js/kl-supabase.js"></script>
+<script id="kabaloop-live-chats">
+(async()=>{
+ if(!window.kl)return;
+ const $=id=>document.getElementById(id);
+ const params=new URLSearchParams(location.search);
+ const me=await kl.user();
+ if(!me){if(params.get('to'))location.href='auth.html?next='+encodeURIComponent('messages.html'+location.search);return}
+ ['messageForm','chatSearch','deleteChat','searchInChat'].forEach(id=>{const n=$(id);n.replaceWith(n.cloneNode(true))});
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const toast=msg=>{let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.append(t)}t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1900)};
+ const icons=()=>{if(window.lucide)window.lucide.createIcons()};
+ const name=p=>kl.displayName(p);
+ const fmt=t=>{const d=new Date(t);return d.toDateString()===new Date().toDateString()?d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString([],{month:'short',day:'numeric'})};
+ const avatarHTML=p=>p&&p.avatar_url?`<img src="${esc(p.avatar_url)}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:esc(kl.initials(name(p)));
+ const PF='id,display_name,first_name,last_name,avatar_url,department';
+ let convos=[],people=[],activeId=null,msgs=[];
+ async function loadConvos(){
+  const {data,error}=await kl.from('conversations').select(`id,user_a,last_message_at,a:profiles!conversations_user_a_fkey(${PF}),b:profiles!conversations_user_b_fkey(${PF}),messages(body,created_at,sender_id)`).order('last_message_at',{ascending:false}).order('created_at',{referencedTable:'messages',ascending:false}).limit(1,{referencedTable:'messages'});
+  if(error){toast('Could not load your chats.');return}
+  const {data:un}=await kl.from('notifications').select('conversation_id').eq('user_id',me.id).eq('type','message').eq('read',false);
+  const counts={};(un||[]).forEach(r=>counts[r.conversation_id]=(counts[r.conversation_id]||0)+1);
+  convos=data.map(c=>({id:c.id,other:c.user_a===me.id?c.b:c.a,last:c.messages[0]||null,unread:c.id===activeId?0:(counts[c.id]||0)}));
+ }
+ function renderList(){
+  const q=$('chatSearch').value.trim().toLowerCase();
+  const list=convos.filter(c=>(name(c.other)+' '+(c.last?.body||'')).toLowerCase().includes(q));
+  let html=list.map(c=>`<button class="conversation ${c.id===activeId?'active':''}" data-id="${c.id}"><span class="avatar">${avatarHTML(c.other)}</span><span class="convo-meta"><span class="convo-top"><strong>${esc(name(c.other))}</strong><time>${c.last?esc(fmt(c.last.created_at)):''}</time></span><span class="convo-bottom"><span>${esc(c.last?(c.last.sender_id===me.id?'You: ':'')+c.last.body:'No messages yet')}</span>${c.unread?`<b class="unread">${c.unread}</b>`:''}</span></span></button>`).join('');
+  const ppl=q?people.filter(p=>!convos.some(c=>c.other&&c.other.id===p.id)):[];
+  if(ppl.length)html+='<p class="copy" style="padding:10px 14px 4px;font-weight:800">Start a new chat</p>'+ppl.map(p=>`<button class="conversation" data-person="${p.id}"><span class="avatar">${avatarHTML(p)}</span><span class="convo-meta"><span class="convo-top"><strong>${esc(name(p))}</strong></span><span class="convo-bottom"><span>${esc(p.department||'KabaLoop member')}</span></span></span></button>`).join('');
+  if(!html)html=`<p class="copy" style="padding:14px">${q?'No one matches your search yet.':'No chats yet. Search for someone by name above to start one.'}</p>`;
+  $('conversationList').innerHTML=html;
+  $('chatCount').textContent=convos.length+' chat'+(convos.length===1?'':'s');
+ }
+ function renderEmpty(){$('activeName').textContent='Choose a conversation';$('activeStatus').textContent='Your campus connections';$('activeAvatar').textContent='KL';$('messagesArea').innerHTML='<div class="empty-chat"><i data-lucide="messages-square"></i><strong>Your conversations live here</strong><p>Pick a chat, or search for someone by name to start a new one.</p></div>';$('messageInput').disabled=true;$('deleteChat').disabled=true;icons()}
+ const bubble=m=>`<div class="bubble-row ${m.sender_id===me.id?'mine':''}" data-mid="${m.id}"><div class="bubble">${esc(m.body).replace(/\n/g,'<br>')}</div><time class="bubble-time">${esc(fmt(m.created_at))}</time></div>`;
+ function renderMessages(){const a=$('messagesArea');a.innerHTML=msgs.length?'<div class="day-label">Messages</div>'+msgs.map(bubble).join(''):'<div class="empty-chat"><i data-lucide="hand"></i><strong>Say hello</strong><p>Send the first message to start this chat.</p></div>';a.scrollTop=a.scrollHeight;icons()}
+ async function markRead(id){
+  await kl.from('messages').update({read_at:new Date().toISOString()}).eq('conversation_id',id).neq('sender_id',me.id).is('read_at',null);
+  await kl.from('notifications').update({read:true}).eq('user_id',me.id).eq('conversation_id',id).eq('read',false);
+  kl.refreshBadges&&kl.refreshBadges();
+ }
+ async function openChat(id){
+  activeId=id;const c=convos.find(x=>x.id===id);if(!c)return;c.unread=0;
+  $('chatShell').classList.add('chat-open');renderList();
+  $('activeName').textContent=name(c.other);$('activeStatus').textContent=c.other?.department||'KabaLoop member';$('activeAvatar').innerHTML=avatarHTML(c.other);
+  $('messageInput').disabled=false;$('deleteChat').disabled=false;$('messagesArea').innerHTML='<div class="day-label">Loading messages…</div>';
+  const {data,error}=await kl.from('messages').select('id,body,created_at,sender_id').eq('conversation_id',id).order('created_at',{ascending:false}).limit(200);
+  if(activeId!==id)return;if(error){toast('Could not load messages.');return}
+  msgs=data.reverse();renderMessages();markRead(id);
+ }
+ async function startWith(pid){
+  const {data:cid,error}=await kl.rpc('start_conversation',{other:pid});
+  if(error){toast(error.message||'Could not start the chat.');return}
+  $('chatSearch').value='';people=[];await loadConvos();await openChat(cid);setTimeout(()=>$('messageInput').focus(),50);
+ }
+ $('conversationList').addEventListener('click',e=>{const b=e.target.closest('.conversation');if(!b)return;b.dataset.person?startWith(b.dataset.person):openChat(b.dataset.id)});
+ let st;$('chatSearch').addEventListener('input',()=>{renderList();clearTimeout(st);st=setTimeout(async()=>{const q=$('chatSearch').value.trim().replace(/[,()%*\\]/g,'');if(q.length<2){people=[];renderList();return}
+  const {data}=await kl.from('profiles').select(PF).neq('id',me.id).or(`display_name.ilike.%${q}%,first_name.ilike.%${q}%,last_name.ilike.%${q}%,username.ilike.%${q}%`).limit(8);people=data||[];renderList()},250)});
+ $('messageForm').addEventListener('submit',async e=>{e.preventDefault();const input=$('messageInput'),body=input.value.trim();if(!activeId||!body)return;input.value='';
+  const {data,error}=await kl.from('messages').insert({conversation_id:activeId,body:body.slice(0,2000)}).select('id,body,created_at,sender_id').single();
+  if(error){input.value=body;toast('Message not sent. Check your connection and try again.');return}
+  if(!msgs.some(m=>m.id===data.id)){msgs.push(data);renderMessages()}await loadConvos();renderList()});
+ $('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('messageForm').requestSubmit()}});
+ $('deleteChat').addEventListener('click',async()=>{const c=convos.find(x=>x.id===activeId);if(!c)return;if(!confirm('Delete your conversation with '+name(c.other)+'? It will be removed for both of you.'))return;
+  const {error}=await kl.from('conversations').delete().eq('id',c.id);if(error){toast('Could not delete the chat.');return}
+  activeId=null;msgs=[];$('chatShell').classList.remove('chat-open');await loadConvos();renderList();renderEmpty();toast('Conversation deleted');kl.refreshBadges&&kl.refreshBadges()});
+ $('searchInChat').addEventListener('click',()=>{const term=prompt('Search for a word or phrase in this conversation:');if(term===null||!term.trim())return;const hits=msgs.filter(m=>m.body.toLowerCase().includes(term.trim().toLowerCase())).length;toast(hits?`${hits} matching message${hits===1?'':'s'} found`:'No matching messages found')});
+ kl.channel('kl-chat-'+me.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},async p=>{const m=p.new;
+  if(m.conversation_id===activeId&&!msgs.some(x=>x.id===m.id)){msgs.push(m);renderMessages();if(m.sender_id!==me.id)markRead(activeId)}
+  await loadConvos();renderList()}).subscribe();
+ $('chatShell').classList.remove('chat-open');activeId=null;renderEmpty();const foot=document.querySelector('.chat-foot');if(foot)foot.textContent='Private chat · Only you and this person can read these messages';
+ await loadConvos();renderList();
+ if(params.get('to'))startWith(params.get('to'));
+})();
+</script>
 </body></html>
