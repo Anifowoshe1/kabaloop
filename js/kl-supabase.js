@@ -8,6 +8,13 @@
   kl.user = function () { return kl.auth.getSession().then(function (r) { return r.data.session && r.data.session.user; }); };
   kl.displayName = function (p) { return (p && ((p.display_name || '').trim() || ((p.first_name || '') + ' ' + (p.last_name || '')).trim())) || 'KabaLoop member'; };
   kl.initials = function (n) { return (n || 'K').trim().split(/\s+/).slice(0, 2).map(function (x) { return x[0]; }).join('').toUpperCase() || 'K'; };
+  kl.safeUrl = function (url, allowDataImage) {
+    if (!url || typeof url !== 'string') return '';
+    var v = url.trim();
+    if (allowDataImage && /^data:image\/(png|jpe?g|webp|gif);base64,/i.test(v)) return v;
+    if (/^https?:\/\//i.test(v)) return v;
+    return '';
+  };
   kl.uploadImage = async function (bucket, fileOrDataUrl) {
     var u = await kl.user();
     if (!u) throw new Error('Please log in first.');
@@ -19,6 +26,81 @@
     var res = await kl.storage.from(bucket).upload(path, blob, { contentType: type, upsert: false });
     if (res.error) throw res.error;
     return kl.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+  };
+
+  // --- Moderation & safety helpers (V45) ---
+  kl.REPORT_REASONS = [
+    { value: 'harassment', label: 'Harassment or bullying' },
+    { value: 'threats', label: 'Threats or intimidation' },
+    { value: 'spam_scam', label: 'Spam or scam' },
+    { value: 'impersonation', label: 'Impersonation' },
+    { value: 'inappropriate_content', label: 'Inappropriate content' },
+    { value: 'privacy_violation', label: 'Privacy violation' },
+    { value: 'other', label: 'Other safety concern' }
+  ];
+
+  kl.getMyProfile = async function () {
+    var u = await kl.user();
+    if (!u) return null;
+    var res = await kl.from('profiles').select('*').eq('id', u.id).single();
+    return res.error ? null : res.data;
+  };
+
+  kl.isAdmin = async function () {
+    var u = await kl.user();
+    if (!u) return false;
+    var res = await kl.rpc('is_admin');
+    if (res.error) return false;
+    return !!res.data;
+  };
+
+  kl.getBlocks = async function () {
+    var u = await kl.user();
+    if (!u) return [];
+    var res = await kl.from('user_blocks')
+      .select('blocked_id,created_at,blocked:profiles!user_blocks_blocked_id_fkey(id,display_name,first_name,last_name,username,avatar_url)')
+      .eq('blocker_id', u.id)
+      .order('created_at', { ascending: false });
+    if (res.error) throw res.error;
+    return res.data || [];
+  };
+
+  kl.blockUser = async function (targetId) {
+    var u = await kl.user();
+    if (!u) throw new Error('Please log in first.');
+    if (!targetId || targetId === u.id) throw new Error('Invalid user.');
+    var res = await kl.from('user_blocks').insert({ blocked_id: targetId });
+    if (res.error && res.error.code !== '23505') throw res.error;
+    return true;
+  };
+
+  kl.unblockUser = async function (targetId) {
+    var u = await kl.user();
+    if (!u) throw new Error('Please log in first.');
+    var res = await kl.from('user_blocks').delete().eq('blocker_id', u.id).eq('blocked_id', targetId);
+    if (res.error) throw res.error;
+    return true;
+  };
+
+  kl.submitReport = async function (payload) {
+    var u = await kl.user();
+    if (!u) throw new Error('Please log in first.');
+    var targetType = payload && payload.targetType;
+    var targetId = payload && payload.targetId;
+    var reason = payload && payload.reason;
+    var details = ((payload && payload.details) || '').trim().slice(0, 1000);
+    if (!targetType || !targetId || !reason) throw new Error('Please select a reason.');
+    var res = await kl.from('reports').insert({
+      target_type: targetType,
+      target_id: targetId,
+      reason: reason,
+      details: details
+    });
+    if (res.error) {
+      if (res.error.code === '23505') throw new Error('You already have an open report for this item.');
+      throw res.error;
+    }
+    return true;
   };
 
   function applySession(session) {
