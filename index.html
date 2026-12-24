@@ -341,12 +341,14 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
 @media(min-width:761px){#kl-mobile-nav{display:none!important}}
 </style>
 <style id="kabaloop-home-light-contrast">body:not([data-theme="dark"]) .brand span:last-child{color:var(--text)}.hero h1{color:#fff}a.follow{display:inline-flex;align-items:center;text-decoration:none}</style>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="index.html" aria-label="KabaLoop home">
-        <span class="brand-mark">K</span><span>KABA<em>LOOP</em></span>
+        <span class="brand-mark" style="background:transparent!important;padding:0!important;box-shadow:none!important;overflow:hidden"><img src="assets/kabaloop-logo.png" alt="KabaLoop" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit"></span><span>KABA<em>LOOP</em></span>
       </a>
       <label class="top-search"><span class="search-icon"><i data-lucide="search"></i></span><input type="search" placeholder="Search people, posts, events..." aria-label="Search KabaLoop"></label>
       <div class="top-actions">
@@ -705,10 +707,17 @@ async function like(post,c,b){
  const r=on?await kl.from('post_likes').insert({post_id:post.id}):await kl.from('post_likes').delete().eq('post_id',post.id).eq('user_id',me.id);
  if(r.error&&r.error.code!=='23505'){on?liked.delete(post.id):liked.add(post.id);paintLike(b,!on);bump(on?-1:1);showToast('Could not update your like. Try again.')}
 }
+function syncSamplePosts(){
+ const liveCount=feed.querySelectorAll('.post-card:not([data-post-id^="sample-"])').length;
+ feed.querySelectorAll('.post-card[data-post-id^="sample-"]').forEach(el=>{
+  el.hidden=liveCount>0;
+  el.style.display=liveCount>0?'none':'';
+ });
+}
 async function del(post,c){
  if(!confirm('Delete this post? This cannot be undone.'))return;
  const {error}=await kl.from('posts').delete().eq('id',post.id);if(error)return showToast('Could not delete the post.');
- c.remove();const path=post.image_url&&post.image_url.split('/post-images/')[1];if(path)kl.storage.from('post-images').remove([decodeURIComponent(path)]);
+ c.remove();syncSamplePosts();const path=post.image_url&&post.image_url.split('/post-images/')[1];if(path)kl.storage.from('post-images').remove([decodeURIComponent(path)]);
  showToast('Your post was deleted.');
 }
 let livePost=null,liveCard=null;
@@ -743,7 +752,7 @@ btn.addEventListener('click',async()=>{
   const image_url=selectedImage?await kl.uploadImage('post-images',selectedImage):null;
   const {data,error}=await kl.from('posts').insert({body:content.slice(0,2000),image_url}).select(SEL).single();
   if(error)throw error;
-  const c=card(data);feed.prepend(c);refreshIcons();
+  const c=card(data);feed.prepend(c);syncSamplePosts();refreshIcons();
   postText.value='';postImage.value='';selectedImage='';mediaPreview.removeAttribute('src');mediaPreview.style.display='none';closeCompose();showToast('Your post is live on KabaLoop.');c.scrollIntoView({behavior:'smooth',block:'center'});
  }catch(err){showToast('Could not publish: '+(err.message||'please try again'))}
  finally{btn.disabled=false}
@@ -753,7 +762,7 @@ btn.addEventListener('click',async()=>{
  if(me){myProfile=await kl.getMyProfile();const {data}=await kl.from('post_likes').select('post_id').eq('user_id',me.id);(data||[]).forEach(r=>liked.add(r.post_id));if(myProfile&&myProfile.is_suspended){showToast('Your account is currently suspended. Posting, commenting and messaging are paused.')}}
  const {data,error}=await kl.from('posts').select(SEL).order('created_at',{ascending:false}).limit(50);
  if(error){console.warn('KabaLoop feed:',error.message);return}
- data.slice().reverse().forEach(p=>feed.prepend(card(p)));refreshIcons();
+ data.slice().reverse().forEach(p=>feed.prepend(card(p)));syncSamplePosts();refreshIcons();
 })();
 })();
 </script>
