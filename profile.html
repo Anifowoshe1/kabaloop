@@ -93,6 +93,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
 </div>
 <p class="copy" id="profileBio">Add a short introduction so people around campus can get to know you.</p>
 <div id="profileMeta"></div>
+<div class="kl-profile-stats" id="klProfileStats" hidden></div>
 <div class="kl-photo-actions">
 <button class="btn-secondary" type="button" id="quickAvatarLabel"><i data-lucide="camera"></i> Change profile photo</button>
 <button class="btn-secondary" type="button" id="quickCoverLabel"><i data-lucide="image-plus"></i> Change cover photo</button>
@@ -101,7 +102,46 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
 <input id="quickCoverUpload" type="file" accept="image/*" hidden>
 </div>
 <p class="helper">Your profile photo is the main picture people see beside your posts and comments. The cover photo is an optional banner across the top of your profile.</p>
-</div></section><section class="card"><h2 class="section">Your KabaLoop space</h2><div class="grid"><div class="tile"><span class="tileicon"><i data-lucide="graduation-cap"></i></span><h3>Campus identity</h3><p>Add your department and level if you are a student.</p></div><div class="tile"><span class="tileicon"><i data-lucide="badge-check"></i></span><h3>Student verification</h3><p>Student badges are issued only after a review process.</p></div></div><div class="profile-actions"><a class="btn-secondary" href="settings.html"><i data-lucide="settings-2"></i> Settings</a><a class="btn-secondary" href="edit-profile.html"><i data-lucide="pencil"></i> Update information</a></div></section></main><aside class="right"><section class="panel"><h3>Campus pulse</h3><div class="item"><span class="tileicon"><i data-lucide="trending-up"></i></span><div><strong>Community conversations</strong><small>Explore topics and shared interests</small></div></div><div class="item"><span class="tileicon"><i data-lucide="calendar-days"></i></span><div><strong>Campus activities</strong><small>Find events and meetups</small></div></div></section><section class="panel"><h3>Community note</h3><p>KabaLoop is an independent community concept and is not an official university platform. Respect others and protect personal information.</p></section><p class="footnote">Community guidelines · Privacy · About KabaLoop</p></aside></div></div><nav id="kl-mobile-nav" aria-label="Main mobile navigation"><a class="kl-mobile-item" href="index.html"><i data-lucide="house"></i><span>Home</span></a><a class="kl-mobile-item" href="explore.html"><i data-lucide="compass"></i><span>Explore</span></a><a class="kl-mobile-item" href="messages.html"><i data-lucide="messages-square"></i><span>Chats</span></a><a class="kl-mobile-item is-active" href="profile.html" aria-current="page"><i data-lucide="user-round"></i><span>Profile</span></a></nav><div class="toast" id="toast"></div><script>if (window.lucide) window.lucide.createIcons();const b=document.getElementById('theme');function setTheme(t){document.body.dataset.theme=t;localStorage.setItem('kabaloop-theme',t);b.innerHTML=t==='dark'?'<i data-lucide="sun"></i>':'<i data-lucide="moon"></i>';if(window.lucide)window.lucide.createIcons()}setTheme(localStorage.getItem('kabaloop-theme')||'light');b.addEventListener('click',()=>setTheme(document.body.dataset.theme==='dark'?'light':'dark'));document.querySelectorAll('[data-toast]').forEach(x=>x.addEventListener('click',()=>{const t=document.getElementById('toast');t.textContent=x.dataset.toast;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}));</script><script>
+</div></section>
+<style id="kl-profile-v47">
+.kl-verified-badge{display:inline-flex;align-items:center;justify-content:center;color:var(--purple);vertical-align:middle;margin-left:5px}
+.kl-verified-badge svg{width:18px;height:18px}
+.kl-profile-stats{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0 0;font-size:11px;color:var(--muted)}
+.kl-profile-stats strong{color:var(--text);font-weight:800}
+.kl-profile-composer{display:grid;gap:10px}
+.kl-profile-composer textarea{width:100%;min-height:86px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--text);padding:12px;font:600 12px Manrope,sans-serif;outline:none}
+.kl-profile-composer textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,.14)}
+.kl-profile-post{border:1px solid var(--line);background:var(--surface2);border-radius:14px;padding:14px;display:grid;gap:8px}
+.kl-profile-post img{max-height:300px;border-radius:11px;width:auto;max-width:100%;display:block}
+.kl-profile-post-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted)}
+.kl-profile-post-body{margin:0;font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.kl-visitor-actions{display:flex;gap:8px;flex-wrap:wrap}
+.kl-profile-post-foot{display:flex;align-items:center;gap:14px;font-size:11px;color:var(--muted)}
+.kl-profile-post-foot span{display:inline-flex;align-items:center;gap:4px}
+.kl-profile-post-foot svg{width:14px;height:14px}
+</style>
+<section class="card" id="klProfileComposeCard" hidden>
+  <h2 class="section" style="margin-bottom:8px">Share a post</h2>
+  <form id="klProfilePostForm" class="kl-profile-composer">
+    <textarea id="klProfilePostText" maxlength="2000" placeholder="What's happening on campus?"></textarea>
+    <img id="klProfilePostPreview" alt="Selected post image preview" style="display:none;max-height:220px;border-radius:12px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <label class="btn-secondary" style="cursor:pointer"><i data-lucide="image-plus"></i> Add photo<input id="klProfilePostImg" type="file" accept="image/*" hidden></label>
+        <button class="btn-secondary" id="klProfilePostClearImg" type="button" hidden><i data-lucide="x"></i> Remove photo</button>
+      </div>
+      <button class="primary" id="klProfilePostBtn" type="submit"><i data-lucide="send"></i> Post</button>
+    </div>
+  </form>
+</section>
+<section class="card" id="klProfilePostsCard" hidden>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+    <h2 class="section" id="klProfilePostsTitle" style="margin:0">Posts</h2>
+    <span class="pill" id="klProfilePostsCount">0 posts</span>
+  </div>
+  <div id="klProfilePostsList" style="display:grid;gap:11px"></div>
+</section>
+<section class="card" id="klOwnSpaceCard"><h2 class="section">Your KabaLoop space</h2><div class="grid"><div class="tile"><span class="tileicon"><i data-lucide="graduation-cap"></i></span><h3>Campus identity</h3><p>Add your department and level if you are a student.</p></div><div class="tile"><span class="tileicon"><i data-lucide="badge-check"></i></span><h3>Student verification</h3><p>Student badges are issued only after a review process.</p></div></div><div class="profile-actions"><a class="btn-secondary" href="settings.html"><i data-lucide="settings-2"></i> Settings</a><a class="btn-secondary" href="edit-profile.html"><i data-lucide="pencil"></i> Update information</a></div></section></main><aside class="right"><section class="panel"><h3>Campus pulse</h3><div class="item"><span class="tileicon"><i data-lucide="trending-up"></i></span><div><strong>Community conversations</strong><small>Explore topics and shared interests</small></div></div><div class="item"><span class="tileicon"><i data-lucide="calendar-days"></i></span><div><strong>Campus activities</strong><small>Find events and meetups</small></div></div></section><section class="panel"><h3>Community note</h3><p>KabaLoop is an independent community concept and is not an official university platform. Respect others and protect personal information.</p></section><p class="footnote">Community guidelines · Privacy · About KabaLoop</p></aside></div></div><nav id="kl-mobile-nav" aria-label="Main mobile navigation"><a class="kl-mobile-item" href="index.html"><i data-lucide="house"></i><span>Home</span></a><a class="kl-mobile-item" href="explore.html"><i data-lucide="compass"></i><span>Explore</span></a><a class="kl-mobile-item" href="messages.html"><i data-lucide="messages-square"></i><span>Chats</span></a><a class="kl-mobile-item is-active" href="profile.html" aria-current="page"><i data-lucide="user-round"></i><span>Profile</span></a></nav><div class="toast" id="toast"></div><script>if (window.lucide) window.lucide.createIcons();const b=document.getElementById('theme');function setTheme(t){document.body.dataset.theme=t;localStorage.setItem('kabaloop-theme',t);b.innerHTML=t==='dark'?'<i data-lucide="sun"></i>':'<i data-lucide="moon"></i>';if(window.lucide)window.lucide.createIcons()}setTheme(localStorage.getItem('kabaloop-theme')||'light');b.addEventListener('click',()=>setTheme(document.body.dataset.theme==='dark'?'light':'dark'));document.querySelectorAll('[data-toast]').forEach(x=>x.addEventListener('click',()=>{const t=document.getElementById('toast');t.textContent=x.dataset.toast;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}));</script><script>
 (()=>{let d={};try{d=JSON.parse(localStorage.getItem('kabaloop-profile-v21')||'{}')||{}}catch(e){};const $=id=>document.getElementById(id);if(d.displayName){$('profileName').textContent=d.displayName;$('profileRole').textContent=d.role||'Community member'}if(d.username)$('profileUsername').textContent='@'+d.username;if(d.bio)$('profileBio').textContent=d.bio;const safeU=(u,di)=>typeof u==='string'&&((di&&/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(u.trim()))||/^https?:\/\//i.test(u.trim()))?u.trim():'';const av=safeU(d.avatar,true),cv=safeU(d.cover,true),ws=safeU(d.website,false);if(av){const im=document.createElement('img');im.src=av;im.alt='Profile photo';$('profileAvatar').innerHTML='';$('profileAvatar').appendChild(im)}else if(d.displayName)$('profileAvatar').textContent=d.displayName.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();if(cv)$('profileCover').style.backgroundImage=`url("${cv.replace(/["\\]/g,'')}")`;const meta=[d.department,d.level,d.location,d.interests].filter(Boolean);$('profileMeta').innerHTML=meta.map(x=>`<span class="tag">${String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</span>`).join('');if(ws){const a=document.createElement('a');a.href=ws;a.target='_blank';a.rel='noopener noreferrer';a.className='tag';a.textContent='Website / social link';$('profileMeta').appendChild(a)}})();
 </script>
 <script id="kabaloop-quick-profile-photo">
@@ -163,6 +203,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
 <script src="js/kl-supabase.js"></script>
+<script src="js/kl-moderation.js"></script>
 <script src="js/kl-profile-sync.js"></script>
 <script id="kabaloop-profile-account">
 (()=>{
@@ -176,6 +217,207 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
  qa&&qa.addEventListener('change',()=>up(qa,'avatars','avatar_url','profile photo'));
  qc&&qc.addEventListener('change',()=>up(qc,'covers','cover_url','cover photo'));
  rm&&rm.addEventListener('click',async()=>{await ready;await kl.from('profiles').update({cover_url:null}).eq('id',window.klProfile.user.id)});
+})();
+</script>
+<script id="kabaloop-profile-v47-live">
+(async()=>{
+ if(!window.kl)return;
+ const $=id=>document.getElementById(id);
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const icons=()=>{if(window.lucide)window.lucide.createIcons()};
+ const ago=t=>{const s=(Date.now()-new Date(t))/1000;if(s<60)return 'Just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';if(s<604800)return Math.floor(s/86400)+' d ago';return new Date(t).toLocaleDateString()};
+ const roleLabel={student:'KSU Kabba student',lecturer:'Lecturer / staff',business:'Campus business',general:'Community member'};
+ const params=new URLSearchParams(location.search);
+ const me=await kl.user();
+ const paramId=params.get('id');
+ const UUID_RE=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+ const viewingOther=!!(paramId&&UUID_RE.test(paramId)&&(!me||paramId!==me.id));
+ const targetId=viewingOther?paramId:(me?me.id:null);
+ if(!targetId)return;
+
+ const {data:prof,error:perr}=await kl.from('profiles').select('*').eq('id',targetId).maybeSingle();
+ if(perr||!prof){
+  if(viewingOther){
+   $('profileName').textContent='Profile not found';
+   $('profileUsername').textContent='';
+   $('profileBio').textContent='This account does not exist or may be unavailable.';
+   const pa=document.querySelector('.kl-photo-actions');if(pa)pa.hidden=true;
+  }
+  return;
+ }
+
+ const nm=kl.displayName(prof);
+ function renderName(){
+  const el=$('profileName');
+  el.textContent=nm;
+  if(prof.is_verified){
+   const sp=document.createElement('span');
+   sp.className='kl-verified-badge';
+   sp.title='Verified KabaLoop student';
+   sp.setAttribute('aria-label','Verified student');
+   sp.innerHTML='<i data-lucide="badge-check"></i>';
+   el.appendChild(sp);
+  }
+ }
+ renderName();
+ $('profileUsername').textContent=prof.username?'@'+prof.username:(viewingOther?'KabaLoop member':'Set a username in Edit profile');
+ $('profileRole').textContent=roleLabel[prof.role]||'Community member';
+ $('profileBio').textContent=prof.bio||(viewingOther?'No bio added yet.':'Add a short introduction so people around campus can get to know you.');
+
+ const safeAv=prof.avatar_url&&typeof kl.safeUrl==='function'?kl.safeUrl(prof.avatar_url,false):'';
+ if(safeAv){$('profileAvatar').innerHTML='';const im=document.createElement('img');im.src=safeAv;im.alt=nm+"'s profile photo";$('profileAvatar').appendChild(im)}
+ else{$('profileAvatar').textContent=kl.initials(nm)}
+ const safeCv=prof.cover_url&&typeof kl.safeUrl==='function'?kl.safeUrl(prof.cover_url,false):'';
+ $('profileCover').style.backgroundImage=safeCv?`url("${safeCv.replace(/["\\]/g,'')}")`:'';
+
+ const meta=[prof.department,prof.level,prof.location,prof.interests].filter(Boolean);
+ $('profileMeta').innerHTML=meta.map(x=>`<span class="tag">${esc(x)}</span>`).join('');
+ const safeWs=prof.website&&typeof kl.safeUrl==='function'?kl.safeUrl(prof.website,false):'';
+ if(safeWs){const a=document.createElement('a');a.href=safeWs;a.target='_blank';a.rel='noopener noreferrer';a.className='tag';a.textContent='Website / social link';$('profileMeta').appendChild(a)}
+
+ // Live stats: posts, followers, following
+ async function loadStats(){
+  const [pr,fr,fg]=await Promise.all([
+   kl.from('posts').select('id',{count:'exact',head:true}).eq('author_id',targetId).is('removed_at',null),
+   kl.from('follows').select('follower_id',{count:'exact',head:true}).eq('following_id',targetId),
+   kl.from('follows').select('following_id',{count:'exact',head:true}).eq('follower_id',targetId)
+  ]);
+  const st=$('klProfileStats');
+  st.hidden=false;
+  st.innerHTML=`<span><strong>${pr.count||0}</strong> post${(pr.count||0)===1?'':'s'}</span><span><strong>${fr.count||0}</strong> follower${(fr.count||0)===1?'':'s'}</span><span><strong>${fg.count||0}</strong> following</span>`;
+ }
+
+ // Read-only mode when viewing another member's profile
+ const heading=document.querySelector('.kl-profile-heading');
+ const editLink=heading?heading.querySelector('a[href="edit-profile.html"]'):null;
+ const photoActions=document.querySelector('.kl-photo-actions');
+ const avatarEdit=$('quickAvatarButton');
+ const coverEdit=$('quickCoverButton');
+ const helper=document.querySelector('.kl-profile-body > .helper');
+ const ownSpace=$('klOwnSpaceCard');
+
+ if(viewingOther){
+  document.title=nm+' | KabaLoop';
+  if(editLink)editLink.remove();
+  if(photoActions)photoActions.hidden=true;
+  if(avatarEdit)avatarEdit.hidden=true;
+  if(coverEdit)coverEdit.hidden=true;
+  if(helper)helper.hidden=true;
+  if(ownSpace)ownSpace.hidden=true;
+  const heroTitle=document.querySelector('.hero h1');if(heroTitle)heroTitle.textContent=nm;
+  const heroP=document.querySelector('.hero p');if(heroP)heroP.textContent='Public profile on KabaLoop.';
+
+  const actions=document.createElement('div');
+  actions.className='kl-visitor-actions';
+  let isFollowing=false,isBlocked=false;
+  if(me){
+   const [fr,br]=await Promise.all([
+    kl.from('follows').select('following_id').eq('follower_id',me.id).eq('following_id',targetId).maybeSingle(),
+    kl.from('user_blocks').select('blocked_id').eq('blocker_id',me.id).eq('blocked_id',targetId).maybeSingle()
+   ]);
+   isFollowing=!!(fr&&fr.data);
+   isBlocked=!!(br&&br.data);
+  }
+  const fBtn=document.createElement('button');fBtn.type='button';fBtn.className='primary';
+  const syncFollow=()=>{fBtn.innerHTML=isFollowing?'<i data-lucide="user-check"></i> Following':'<i data-lucide="user-plus"></i> Follow';icons()};
+  syncFollow();
+  fBtn.addEventListener('click',async()=>{
+   if(!me){location.href='auth.html?next='+encodeURIComponent('profile.html?id='+targetId);return}
+   fBtn.disabled=true;
+   try{
+    const r=isFollowing?await kl.from('follows').delete().eq('follower_id',me.id).eq('following_id',targetId):await kl.from('follows').insert({following_id:targetId});
+    if(r.error&&r.error.code!=='23505')throw r.error;
+    isFollowing=!isFollowing;syncFollow();loadStats();
+   }catch(err){alert(err.message||'Could not update follow status.')}
+   finally{fBtn.disabled=false}
+  });
+
+  const mBtn=document.createElement('a');mBtn.className='btn-secondary';mBtn.href='messages.html?to='+encodeURIComponent(targetId);mBtn.innerHTML='<i data-lucide="message-circle"></i> Message';
+  const rBtn=document.createElement('button');rBtn.type='button';rBtn.className='btn-secondary';rBtn.innerHTML='<i data-lucide="flag"></i> Report';
+  rBtn.addEventListener('click',()=>{if(kl.openReportModal)kl.openReportModal({targetType:'profile',targetId,label:nm,onSuccess:()=>{const t=$('toast');if(t){t.textContent='Report submitted.';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}}})});
+  const bBtn=document.createElement('button');bBtn.type='button';bBtn.className='btn-secondary danger';
+  const syncBlock=()=>{bBtn.innerHTML=isBlocked?'<i data-lucide="user-round-check"></i> Unblock':'<i data-lucide="user-round-x"></i> Block';icons()};
+  syncBlock();
+  bBtn.addEventListener('click',async()=>{
+   if(!me){location.href='auth.html?next='+encodeURIComponent('profile.html?id='+targetId);return}
+   try{
+    if(isBlocked){await kl.unblockUser(targetId);isBlocked=false;syncBlock();loadPosts()}
+    else{await kl.confirmBlock(targetId,nm,{onSuccess:()=>{isBlocked=true;syncBlock();loadPosts()}})}
+   }catch(err){alert(err.message||'Could not update block status.')}
+  });
+  actions.append(fBtn,mBtn,rBtn,bBtn);
+  if(heading)heading.appendChild(actions);
+ }else{
+  // Own profile: show inline post composer
+  const cc=$('klProfileComposeCard');
+  if(cc)cc.hidden=false;
+  const imgInput=$('klProfilePostImg'),preview=$('klProfilePostPreview'),clearBtn=$('klProfilePostClearImg');
+  let selectedFile=null;
+  imgInput.addEventListener('change',()=>{
+   const f=imgInput.files&&imgInput.files[0];if(!f)return;
+   if(!f.type.startsWith('image/')||f.size>2*1024*1024){alert('Please choose an image under 2 MB.');imgInput.value='';return}
+   selectedFile=f;preview.src=URL.createObjectURL(f);preview.style.display='block';clearBtn.hidden=false;
+  });
+  clearBtn.addEventListener('click',()=>{selectedFile=null;imgInput.value='';preview.style.display='none';preview.removeAttribute('src');clearBtn.hidden=true});
+  $('klProfilePostForm').addEventListener('submit',async e=>{
+   e.preventDefault();
+   if(prof.is_suspended){alert('Your account is currently suspended and cannot create posts.');return}
+   const body=$('klProfilePostText').value.trim();
+   if(!body&&!selectedFile){$('klProfilePostText').focus();return}
+   const btn=$('klProfilePostBtn');btn.disabled=true;
+   try{
+    const image_url=selectedFile?await kl.uploadImage('post-images',selectedFile):null;
+    const {error}=await kl.from('posts').insert({body:body.slice(0,2000),image_url});
+    if(error)throw error;
+    $('klProfilePostText').value='';selectedFile=null;imgInput.value='';preview.style.display='none';preview.removeAttribute('src');clearBtn.hidden=true;
+    const t=$('toast');if(t){t.textContent='Your post is live!';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
+    await loadStats();await loadPosts();
+   }catch(err){alert('Could not publish post: '+(err.message||'try again'))}
+   finally{btn.disabled=false}
+  });
+ }
+
+ // Live posts list for this profile
+ async function loadPosts(){
+  const card=$('klProfilePostsCard'),list=$('klProfilePostsList');
+  card.hidden=false;
+  $('klProfilePostsTitle').textContent=viewingOther?(nm+"'s posts"):'Your posts';
+  const {data,error}=await kl.from('posts').select('id,author_id,body,image_url,created_at,post_likes(count),comments(count)').eq('author_id',targetId).is('removed_at',null).order('created_at',{ascending:false}).limit(30);
+  if(error){list.innerHTML='<p class="helper">Could not load posts.</p>';return}
+  const rows=data||[];
+  $('klProfilePostsCount').textContent=rows.length+' post'+(rows.length===1?'':'s');
+  if(!rows.length){
+   list.innerHTML='<p class="helper">'+(viewingOther?'No posts shared yet.':'You have not posted yet. Share your first update above!')+'</p>';
+   return;
+  }
+  list.innerHTML=rows.map(post=>{
+   const safeImg=post.image_url&&typeof kl.safeUrl==='function'?kl.safeUrl(post.image_url,false):'';
+   const likes=post.post_likes?.[0]?.count||0,cmts=post.comments?.[0]?.count||0;
+   const mine=me&&post.author_id===me.id;
+   return `<article class="kl-profile-post" data-pid="${esc(post.id)}"><div class="kl-profile-post-head"><span>${esc(ago(post.created_at))}</span>${mine?`<button class="kl-mini-mod-btn danger" data-prof-del="${esc(post.id)}" data-prof-img="${esc(post.image_url||'')}" type="button"><i data-lucide="trash-2"></i> Delete</button>`:`<button class="kl-mini-mod-btn" data-prof-rep="${esc(post.id)}" type="button"><i data-lucide="flag"></i> Report</button>`}</div>${post.body?`<p class="kl-profile-post-body">${esc(post.body)}</p>`:''}${safeImg?`<img src="${esc(safeImg)}" alt="Post image" loading="lazy">`:''}<div class="kl-profile-post-foot"><span><i data-lucide="heart"></i> ${likes}</span><span><i data-lucide="message-circle"></i> ${cmts}</span></div></article>`;
+  }).join('');
+  icons();
+ }
+
+ $('klProfilePostsList').addEventListener('click',async e=>{
+  const del=e.target.closest('[data-prof-del]');
+  const rep=e.target.closest('[data-prof-rep]');
+  if(del){
+   if(!confirm('Delete this post? This cannot be undone.'))return;
+   const {error}=await kl.from('posts').delete().eq('id',del.dataset.profDel);
+   if(error){alert('Could not delete post.');return}
+   const img=del.dataset.profImg;const path=img&&img.split('/post-images/')[1];
+   if(path)kl.storage.from('post-images').remove([decodeURIComponent(path)]);
+   await loadStats();await loadPosts();
+  }
+  if(rep&&kl.openReportModal){
+   kl.openReportModal({targetType:'post',targetId:rep.dataset.profRep,label:'post by '+nm,onSuccess:()=>{const t=$('toast');if(t){t.textContent='Report submitted.';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}}});
+  }
+ });
+
+ icons();
+ await loadStats();
+ await loadPosts();
 })();
 </script>
 </body></html>

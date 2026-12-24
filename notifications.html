@@ -109,13 +109,13 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
  const toast=msg=>{const el=$('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1900)};
  const ago=t=>{const s=(Date.now()-new Date(t))/1000;if(s<60)return 'Just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';if(s<604800)return Math.floor(s/86400)+' d ago';return new Date(t).toLocaleDateString()};
  const icons={like:'heart',comment:'message-circle',message:'mail',follow:'user-plus',verification:'badge-check'};
- const words={like:'liked your post',comment:'commented on your post',message:'sent you a message',follow:'started following you',verification:'updated your student verification'};
+ const words={like:'liked your post',comment:'commented on your post',message:'sent you a message',follow:'started following you',verification:'updated your verification status'};
  let prefs={posts:true,follows:true,messages:true,events:true};try{prefs={...prefs,...JSON.parse(localStorage.getItem('kabaloop-notification-preferences-v19')||'{}')}}catch(e){}
  let items=[],filter='all';
  async function load(){
-  const {data,error}=await kl.from('notifications').select('id,type,read,created_at,detail,actor:profiles!notifications_actor_id_fkey(display_name,first_name,last_name)').eq('user_id',me.id).order('created_at',{ascending:false}).limit(100);
+  const {data,error}=await kl.from('notifications').select('id,type,actor_id,read,created_at,detail,actor:profiles!notifications_actor_id_fkey(display_name,first_name,last_name)').eq('user_id',me.id).order('created_at',{ascending:false}).limit(100);
   if(error){toast('Could not load notifications.');return}
-  items=data.map(n=>({id:n.id,type:n.type,category:n.type==='message'?'messages':n.type==='follow'?'follows':'posts',name:kl.displayName(n.actor),text:words[n.type]||'',detail:n.type==='like'?n.detail:(n.detail?'“'+n.detail+'”':''),created:n.created_at,href:n.type==='message'?'messages.html':n.type==='verification'?'verification.html':n.type==='follow'?'people.html':'index.html',read:n.read}));
+  items=data.map(n=>({id:n.id,type:n.type,category:n.type==='message'?'messages':n.type==='follow'?'follows':'posts',name:n.type==='verification'?'KabaLoop':kl.displayName(n.actor),text:n.type==='verification'?(n.detail||'Your verification status has been updated.'):(words[n.type]||''),detail:n.type==='verification'?'':(n.type==='like'?n.detail:(n.detail?'“'+n.detail+'”':'')),created:n.created_at,href:n.type==='message'?'messages.html':n.type==='verification'?'profile.html':n.type==='follow'?(n.actor_id?'profile.html?id='+n.actor_id:'people.html'):'index.html',read:n.read}));
   render();
  }
  function render(){
