@@ -103,6 +103,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
     <button class="kl-admin-tab active" data-tab="reports" type="button"><i data-lucide="flag"></i> Reports queue</button>
     <button class="kl-admin-tab" data-tab="suspended" type="button"><i data-lucide="user-round-x"></i> Suspended accounts</button>
     <button class="kl-admin-tab" data-tab="removed" type="button"><i data-lucide="trash-2"></i> Removed content</button>
+    <button class="kl-admin-tab" data-tab="verifications" type="button"><i data-lucide="badge-check"></i> Verifications</button>
     <button class="kl-admin-tab" data-tab="audit" type="button"><i data-lucide="history"></i> Audit log</button>
     <button class="kl-admin-tab" id="adminRefreshBtn" type="button" style="margin-left:auto"><i data-lucide="refresh-cw"></i> Refresh</button>
   </div>
@@ -133,6 +134,15 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
     <div id="removedList" class="stack"></div>
   </section>
 
+  <section class="card" id="tab-verifications" hidden>
+    <div class="row" style="flex-wrap:wrap;margin-bottom:12px">
+      <h2 style="margin:0">Student verification requests</h2>
+      <span class="pill" id="pendingVerPill">0 pending</span>
+    </div>
+    <p class="muted small">Approving grants the verified student badge on the member's profile and records an audit log entry.</p>
+    <div id="verificationsList" class="stack"></div>
+  </section>
+
   <section class="card" id="tab-audit" hidden>
     <h2>Moderation audit log</h2>
     <p class="muted small">Read-only, append-only record of all moderation and review actions.</p>
@@ -150,7 +160,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
  const icons=()=>{if(window.lucide)window.lucide.createIcons()};
  const fmtDate=t=>t?new Date(t).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
  const REASON_LABEL={harassment:'Harassment / bullying',threats:'Threats / intimidation',spam_scam:'Spam or scam',impersonation:'Impersonation',inappropriate_content:'Inappropriate content',privacy_violation:'Privacy violation',other:'Other concern'};
- const ACTION_LABEL={report_review:'Reviewed report',post_remove:'Removed post',post_restore:'Restored post',comment_remove:'Removed comment',comment_restore:'Restored comment',user_suspend:'Suspended account',user_restore:'Restored account'};
+ const ACTION_LABEL={report_review:'Reviewed report',post_remove:'Removed post',post_restore:'Restored post',comment_remove:'Removed comment',comment_restore:'Restored comment',user_suspend:'Suspended account',user_restore:'Restored account',verification_approve:'Approved verification',verification_reject:'Rejected verification',community_remove:'Removed community',event_remove:'Removed event',listing_remove:'Removed listing'};
 
  function deny(msg,showLogin){
   $('adminLoading').hidden=true;
@@ -161,13 +171,25 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
   icons();
  }
 
- if(!window.kl){deny('Could not connect to Supabase. Check your internet connection.',false);return}
- const user=await kl.user();
- if(!user){deny('Please sign in with an authorised administrator account to continue.',true);return}
+ let user=null;
+ try{
+  if(!window.kl){deny('Could not connect to Supabase. Check your internet connection.',false);return}
+  user=await kl.user();
+  if(!user){deny('Please sign in with an authorised administrator account to continue.',true);return}
 
- const allowed=await kl.isAdmin();
- if(!allowed){
-  deny('Your account ('+(user.email||'signed in')+') does not have administrator permissions. Access is enforced by the database.',false);
+  let allowed=false;
+  if(typeof kl.isAdmin==='function'){
+   allowed=await kl.isAdmin();
+  }else{
+   const r=await kl.rpc('is_admin');
+   allowed=!r.error&&!!r.data;
+  }
+  if(!allowed){
+   deny('Your account ('+(user.email||'signed in')+') does not have administrator permissions. Access is enforced by the database.',false);
+   return;
+  }
+ }catch(err){
+  deny('Could not verify administrator access: '+(err&&err.message?err.message:'Please hard refresh (Ctrl+Shift+R) and try again.'),false);
   return;
  }
 
@@ -186,6 +208,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
   $('statOpen').textContent=data.open_reports??'0';
   $('statReviewing').textContent=data.reviewing_reports??'0';
   $('statSuspended').textContent=data.suspended_users??'0';
+  const pv=$('pendingVerPill');if(pv)pv.textContent=(data.pending_verifications??0)+' pending';
  }
 
  async function loadReports(){
@@ -198,7 +221,8 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
    icons();return;
   }
   $('reportsList').innerHTML=rows.map(r=>{
-   const safeImg=r.target_image_url?kl.safeUrl(r.target_image_url,false):'';
+   const safeUrl=(u)=>typeof kl.safeUrl==='function'?kl.safeUrl(u,false):(/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'');
+   const safeImg=r.target_image_url?safeUrl(r.target_image_url):'';
    const targetMeta=r.target_type==='post'?'Post':r.target_type==='comment'?'Comment':'Profile';
    const canModerateContent=r.target_type==='post'||r.target_type==='comment';
    const canSuspend=r.target_author_id&&r.target_author_id!==user.id&&!r.target_author_is_admin;
@@ -268,6 +292,33 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
   icons();
  }
 
+ async function loadVerifications(){
+  $('verificationsList').innerHTML='<p class="muted small">Loading verification requests…</p>';
+  const {data,error}=await kl.rpc('admin_list_verifications',{p_status:'all',p_limit:100});
+  if(error){$('verificationsList').innerHTML='<p class="muted small">Could not load verifications: '+esc(error.message)+'</p>';return}
+  const rows=data||[];
+  if(!rows.length){$('verificationsList').innerHTML='<div class="empty"><i data-lucide="badge-check"></i><h3>No verification requests yet</h3><p>Student verification submissions will appear here.</p></div>';icons();return}
+  $('verificationsList').innerHTML=rows.map(v=>`<article class="kl-report-card">
+    <div class="kl-report-top">
+      <div class="kl-report-badges">
+        <span class="kl-badge-pill ${v.status==='approved'?'resolved':v.status==='rejected'?'danger':'open'}">${esc(v.status.toUpperCase())}</span>
+        <strong>${esc(v.full_name)}</strong>
+        ${v.user_username?'<span class="small">@'+esc(v.user_username)+'</span>':''}
+      </div>
+      <span class="small">${esc(fmtDate(v.created_at))}</span>
+    </div>
+    <div class="small">${esc(v.department)}${v.level?' · '+esc(v.level):''}${v.method?' · '+esc(v.method):''}</div>
+    ${v.school_email?`<div class="small">School email: ${esc(v.school_email)}</div>`:''}
+    ${v.note?`<div class="kl-preview-box">${esc(v.note)}</div>`:''}
+    ${v.admin_note?`<div class="small"><strong>Reviewer note:</strong> ${esc(v.admin_note)}</div>`:''}
+    ${v.status==='pending'?`<div class="kl-admin-actions">
+      <button class="btn success" data-verify-id="${esc(v.id)}" data-verify-decision="approved" type="button"><i data-lucide="check-circle-2"></i> Approve badge</button>
+      <button class="btn danger" data-verify-id="${esc(v.id)}" data-verify-decision="rejected" type="button"><i data-lucide="x-circle"></i> Reject</button>
+    </div>`:''}
+  </article>`).join('');
+  icons();
+ }
+
  async function loadAudit(){
   $('auditList').innerHTML='<p class="muted small">Loading audit log…</p>';
   const {data,error}=await kl.from('moderation_audit_log').select('id,action,target_type,target_id,reason,metadata,created_at,admin:profiles!moderation_audit_log_admin_id_fkey(display_name,first_name,last_name)').order('created_at',{ascending:false}).limit(100);
@@ -282,13 +333,14 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
   if(activeTab==='reports')await loadReports();
   else if(activeTab==='suspended')await loadSuspended();
   else if(activeTab==='removed')await loadRemoved();
-  else if(activeTab==='audit')await loadAudit();
+  else if(activeTab==='verifications')await loadVerifications();
+ else if(activeTab==='audit')await loadAudit();
  }
 
  document.querySelectorAll('.kl-admin-tab[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{
   activeTab=btn.dataset.tab;
   document.querySelectorAll('.kl-admin-tab[data-tab]').forEach(b=>b.classList.toggle('active',b===btn));
-  ['reports','suspended','removed','audit'].forEach(t=>$('tab-'+t).hidden=(t!==activeTab));
+  ['reports','suspended','removed','verifications','audit'].forEach(t=>$('tab-'+t).hidden=(t!==activeTab));
   refreshAll();
  }));
  $('adminRefreshBtn').addEventListener('click',()=>{refreshAll();toast('Refreshed')});
@@ -304,6 +356,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
   const rem=e.target.closest('[data-remove-content]');
   const res=e.target.closest('[data-restore-content]');
   const sus=e.target.closest('[data-suspend-user]');
+  const ver=e.target.closest('[data-verify-id]');
   try{
    if(rev){
     const note=prompt('Optional note for status "'+rev.dataset.newStatus+'" (logged in audit trail):','');
@@ -337,6 +390,14 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
     const {error}=await kl.rpc('admin_set_suspension',{p_target_user_id:sus.dataset.suspendUser,p_suspend:doSuspend,p_reason:reason});
     if(error)throw error;
     toast(doSuspend?'Account suspended.':'Account restored.');
+    await refreshAll();
+   }else if(ver){
+    const dec=ver.dataset.verifyDecision;
+    const note=prompt(dec==='approved'?'Optional approval note (logged in audit trail):':'Reason for rejecting this verification request:','');
+    if(note===null)return;
+    const {error}=await kl.rpc('admin_review_verification',{p_request_id:ver.dataset.verifyId,p_decision:dec,p_note:note});
+    if(error)throw error;
+    toast(dec==='approved'?'Student badge approved!':'Verification request rejected.');
     await refreshAll();
    }
   }catch(err){

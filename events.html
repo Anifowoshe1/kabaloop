@@ -85,4 +85,65 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
 <script src="js/kl-supabase.js"></script>
+<script id="kabaloop-live-events">
+(async()=>{
+ if(!window.kl)return;
+ const $=id=>document.getElementById(id);
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const icons=()=>{if(window.lucide)window.lucide.createIcons()};
+ const me=await kl.user();
+ let rsvps=new Set(),items=[];
+ async function load(){
+  const {data,error}=await kl.from('events').select('id,creator_id,title,category,event_date,event_time,location,description,event_rsvps(count)').is('removed_at',null).order('event_date',{ascending:true}).limit(100);
+  if(error)return;
+  if(me){const {data:r}=await kl.from('event_rsvps').select('event_id').eq('user_id',me.id);rsvps=new Set((r||[]).map(x=>x.event_id))}
+  items=data||[];
+  if(!items.length)return;
+  const g=$('eventGrid');if(!g)return;
+  if($('eventCount'))$('eventCount').textContent=items.length+' event'+(items.length===1?'':'s');
+  if($('emptyState'))$('emptyState').hidden=true;
+  g.innerHTML=items.map(ev=>{
+   const cnt=ev.event_rsvps?.[0]?.count||0,going=rsvps.has(ev.id),mine=me&&ev.creator_id===me.id;
+   return `<article class="card event-card" style="display:grid;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="pill">${esc(ev.category)}</span><span class="meta">${esc(ev.event_date)}${ev.event_time?' · '+esc(ev.event_time):''}</span></div><h3 style="margin:0;font-size:15px">${esc(ev.title)}</h3><p class="copy" style="margin:0">${esc(ev.description||'Campus event.')}</p><div class="meta"><i data-lucide="map-pin" style="width:13px;height:13px;vertical-align:middle"></i> ${esc(ev.location||'KSU Kabba')}</div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px"><span class="meta">${cnt} going</span><div style="display:flex;gap:6px"><button class="outline ${going?'joined':''}" data-live-rsvp="${esc(ev.id)}" type="button">${going?'Going ✓':'RSVP'}</button>${mine?`<button class="outline" data-live-del-ev="${esc(ev.id)}" type="button" title="Delete event"><i data-lucide="trash-2" style="width:13px;height:13px"></i></button>`:''}</div></div></article>`;
+  }).join('');
+  icons();
+ }
+ document.addEventListener('click',async e=>{
+  const rb=e.target.closest('[data-live-rsvp]');
+  const db=e.target.closest('[data-live-del-ev]');
+  if(rb){
+   if(!me){location.href='auth.html?next=events.html';return}
+   const eid=rb.dataset.liveRsvp,going=rsvps.has(eid);rb.disabled=true;
+   try{
+    const r=going?await kl.from('event_rsvps').delete().eq('event_id',eid).eq('user_id',me.id):await kl.from('event_rsvps').insert({event_id:eid});
+    if(r.error&&r.error.code!=='23505')throw r.error;
+    toast(going?'RSVP removed.':'You are going!');load();
+   }catch(err){toast(err.message||'Could not update RSVP.');rb.disabled=false}
+  }
+  if(db){
+   if(!confirm('Delete this event?'))return;
+   const {error}=await kl.from('events').delete().eq('id',db.dataset.liveDelEv);
+   if(error){toast(error.message||'Could not delete event.');return}
+   toast('Event deleted.');load();
+  }
+ });
+ const oc=$('openCreate');
+ if(oc){
+  oc.replaceWith(oc.cloneNode(true));
+  $('openCreate').addEventListener('click',async()=>{
+   if(!me){location.href='auth.html?next=events.html';return}
+   const title=prompt('Event title:');if(!title||!title.trim())return;
+   const event_date=prompt('Date (YYYY-MM-DD):',new Date(Date.now()+86400000*7).toISOString().slice(0,10));if(!event_date)return;
+   const event_time=prompt('Time (e.g. 2:00 PM):','2:00 PM')||'';
+   const location_txt=prompt('Location on campus:','Main Auditorium')||'';
+   const category=prompt('Category (Academic, Social, Sports, Tech, Music):','Campus')||'Campus';
+   const description=prompt('Short description:','')||'';
+   const {error}=await kl.from('events').insert({title:title.trim().slice(0,120),event_date,event_time:event_time.slice(0,40),location:location_txt.slice(0,140),category:category.slice(0,40),description:description.slice(0,600)});
+   if(error){toast(error.message||'Could not create event.');return}
+   toast('Event published!');load();
+  });
+ }
+ load();
+})();
+</script>
 </body></html>

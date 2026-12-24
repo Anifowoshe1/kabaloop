@@ -85,4 +85,61 @@ document.getElementById('closeProduct').onclick=()=>detail.close();render();
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
 <script src="js/kl-supabase.js"></script>
+<script id="kabaloop-live-marketplace">
+(async()=>{
+ if(!window.kl)return;
+ const $=id=>document.getElementById(id);
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const icons=()=>{if(window.lucide)window.lucide.createIcons()};
+ const me=await kl.user();
+ async function load(){
+  const {data,error}=await kl.from('marketplace_listings').select('id,seller_id,title,category,price_ngn,condition,location,description,is_sold,created_at,seller:profiles!marketplace_listings_seller_id_fkey(display_name,first_name,last_name)').is('removed_at',null).order('created_at',{ascending:false}).limit(100);
+  if(error||!data||!data.length)return;
+  const g=$('productGrid');if(!g)return;
+  if($('resultCount'))$('resultCount').textContent=data.length+' listing'+(data.length===1?'':'s');
+  if($('marketEmpty'))$('marketEmpty').hidden=true;
+  g.innerHTML=data.map(l=>{
+   const mine=me&&l.seller_id===me.id,sellerName=kl.displayName(l.seller);
+   const price=l.price_ngn?('₦'+Number(l.price_ngn).toLocaleString()):'Negotiable';
+   return `<article class="card" style="display:grid;gap:8px;opacity:${l.is_sold?.65:1}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="pill">${esc(l.category)}</span><span class="meta">${l.is_sold?'SOLD':esc(l.condition)}</span></div><h3 style="margin:0;font-size:15px">${esc(l.title)}</h3><div style="font:800 17px 'Plus Jakarta Sans';color:var(--purple)">${esc(price)}</div><p class="copy" style="margin:0">${esc(l.description||'Contact seller for details.')}</p><div class="meta">${esc(sellerName)}${l.location?' · '+esc(l.location):''}</div><div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:4px">${mine?`<button class="outline" data-live-sold="${esc(l.id)}" data-sold="${l.is_sold}" type="button">${l.is_sold?'Mark available':'Mark sold'}</button><button class="outline" data-live-del-item="${esc(l.id)}" type="button">Delete</button>`:`<a class="primary" href="messages.html?to=${esc(l.seller_id)}" style="padding:8px 12px"><i data-lucide="message-circle" style="width:14px;height:14px"></i> Message seller</a>`}</div></article>`;
+  }).join('');
+  icons();
+ }
+ document.addEventListener('click',async e=>{
+  const sb=e.target.closest('[data-live-sold]');
+  const db=e.target.closest('[data-live-del-item]');
+  if(sb){
+   const cur=sb.dataset.sold==='true';
+   const {error}=await kl.from('marketplace_listings').update({is_sold:!cur}).eq('id',sb.dataset.liveSold);
+   if(error){toast(error.message||'Could not update listing.');return}
+   toast(!cur?'Marked as sold.':'Marked as available.');load();
+  }
+  if(db){
+   if(!confirm('Delete this listing?'))return;
+   const {error}=await kl.from('marketplace_listings').delete().eq('id',db.dataset.liveDelItem);
+   if(error){toast(error.message||'Could not delete listing.');return}
+   toast('Listing deleted.');load();
+  }
+ });
+ ['openSeller','openSeller2'].forEach(id=>{
+  const b=$(id);if(!b)return;
+  b.replaceWith(b.cloneNode(true));
+  $(id).addEventListener('click',async()=>{
+   if(!me){location.href='auth.html?next=marketplace.html';return}
+   const title=prompt('Item or service title:');if(!title||!title.trim())return;
+   const priceRaw=prompt('Price in NGN (0 for negotiable):','0')||'0';
+   const price_ngn=Math.max(0,parseInt(priceRaw.replace(/[^0-9]/g,''),10)||0);
+   const category=prompt('Category (Electronics, Books, Fashion, Food, Services, Other):','Other')||'Other';
+   const condition=prompt('Condition (New, Like new, Used, Service):','Used')||'Used';
+   const validCond=['New','Like new','Used','Service'].includes(condition)?condition:'Used';
+   const location_txt=prompt('Campus pickup spot:','KSU Kabba')||'';
+   const description=prompt('Short description:','')||'';
+   const {error}=await kl.from('marketplace_listings').insert({title:title.trim().slice(0,120),price_ngn,category:category.trim().slice(0,40),condition:validCond,location:location_txt.slice(0,120),description:description.slice(0,800)});
+   if(error){toast(error.message||'Could not post listing.');return}
+   toast('Listing posted!');load();
+  });
+ });
+ load();
+})();
+</script>
 </body></html>
