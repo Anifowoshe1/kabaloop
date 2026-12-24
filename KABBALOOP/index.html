@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090914" />
+  <title>KabaLoop — Your Campus. Your People. Your Loop.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f3fb;
+      --surface: #ffffff;
+      --surface-2: #f5f1fb;
+      --surface-3: #eee8f8;
+      --line: rgba(43,25,70,.11);
+      --text: #21172f;
+      --muted: #766d86;
+      --purple: #7c3aed;
+      --purple-2: #6427c7;
+      --pink: #e83e91;
+      --orange: #f47732;
+      --cyan: #079bb0;
+      --green: #159b69;
+      --shadow: 0 20px 60px rgba(50,25,85,.10);
+      --radius: 20px;
+    }
+    body[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #090914;
+      --surface: #11111f;
+      --surface-2: #17172a;
+      --surface-3: #202039;
+      --line: rgba(255,255,255,.085);
+      --text: #f7f5ff;
+      --muted: #9998b2;
+      --purple: #9b5cff;
+      --purple-2: #7137e8;
+      --pink: #ff4fa3;
+      --orange: #ff8a3d;
+      --cyan: #37d9e8;
+      --green: #57e6a2;
+      --shadow: 0 20px 60px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(circle at 18% -10%, rgba(127,69,255,.10), transparent 28rem),
+        radial-gradient(circle at 100% 20%, rgba(255,79,163,.07), transparent 25rem),
+        var(--bg);
+      font-family: "Manrope", sans-serif; min-height: 100vh;
+    }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .app-shell { max-width: 1440px; margin: auto; padding: 0 24px; }
+    .topbar {
+      height: 76px; display: grid; grid-template-columns: minmax(190px,1fr) minmax(280px,420px) minmax(260px,1fr); align-items: center; column-gap: 20px;
+      border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(18px);
+    }
+    .brand { display:flex; align-items:center; gap:11px; font:700 23px "Plus Jakarta Sans",sans-serif; letter-spacing:-1.1px; }
+    .brand-mark {
+      width:38px;height:38px;border-radius:13px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--purple),var(--pink)); box-shadow:0 8px 25px #8d4cff45;
+      font-size:20px;font-weight:700;
+    }
+    .brand span:last-child { color:#fff; }
+    .brand em { color:var(--pink); font-style:normal; }
+    .top-search { width:100%; max-width:420px; justify-self:center; position:relative; min-width:0; }
+    .top-search input {
+      width:100%; background:var(--surface); border:1px solid var(--line); color:var(--text);
+      padding:12px 16px 12px 42px; border-radius:14px; outline:none;
+    }
+    .top-search input:focus { border-color:#9b5cff99; box-shadow:0 0 0 3px #9b5cff20; }
+    .search-icon { position:absolute; left:15px; top:10px; color:var(--muted); font-size:18px; }
+    .top-actions { display:flex; align-items:center; justify-self:end; gap:10px; min-width:0; white-space:nowrap; }
+    .icon-btn { display:grid; place-items:center; flex:0 0 40px; border:1px solid var(--line); background:var(--surface); color:var(--muted); width:40px;height:40px;border-radius:13px; position:relative; padding:0; }
+    .icon-btn svg { width:18px;height:18px;display:block;stroke-width:1.9; }
+    .top-actions .primary-btn { white-space:nowrap; }
+    .icon-btn:hover { border-color:#9b5cff88; color:#fff; }
+    .dot { width:7px;height:7px;border-radius:50%;background:var(--pink);position:absolute;right:9px;top:8px; }
+    .avatar { width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ff8a3d,#ff4fa3);font-weight:800;color:#160b1a; }
+    .layout { display:grid; grid-template-columns:220px minmax(0,1fr) 285px; gap:24px; padding:25px 0 50px; }
+    .sidebar { position:sticky; top:100px; align-self:start; }
+    .side-card,.panel,.post-card,.composer,.story-card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 8px 28px rgba(42,20,70,.035); }
+    .hero { border:1px solid var(--line); border-radius:var(--radius); }
+    .side-card { padding:15px; }
+    .nav-label { color:var(--muted); text-transform:uppercase; letter-spacing:1.5px; font-size:10px; font-weight:800; margin:8px 10px 12px; }
+    .nav-link { display:flex; align-items:center; gap:12px; color:var(--muted); padding:11px 12px; border-radius:12px; margin:3px 0; font-weight:600; font-size:13px; transition:.2s; }
+    .nav-link .nav-ico { width:20px; display:grid; place-items:center; } .nav-link .nav-ico svg { width:17px;height:17px;stroke-width:1.9; }
+    .nav-link:hover,.nav-link.active { color:var(--purple); background:linear-gradient(90deg,#8d4cff18,#ff4fa30a); }
+    .nav-link.active { box-shadow:inset 2px 0 var(--purple); }
+    .side-promo { margin-top:15px; padding:17px; border-radius:18px; background:linear-gradient(145deg,#5422a6,#a33a91 72%,#ef7845); overflow:hidden; position:relative; }
+    .side-promo:after { content:""; position:absolute; right:14px; top:4px; font-size:65px; color:#ffffff22; }
+    .side-promo strong { display:block; font:700 17px "Plus Jakarta Sans"; max-width:145px; line-height:1.2; }
+    .side-promo p { color:#f2dfff; font-size:11px; line-height:1.5; margin:9px 0 13px; }
+    .small-btn { background:#fff; color:#52208e; border:0; padding:9px 12px; border-radius:10px; font-size:11px; font-weight:800; }
+    .main { min-width:0; }
+    .hero {
+      min-height:190px; padding:25px 27px; overflow:hidden; position:relative;
+      background:radial-gradient(circle at 85% 20%,#ff4fa344,transparent 13rem),linear-gradient(115deg,#291454,#35135c 45%,#25113c);
+      margin-bottom:18px;
+    }
+    .hero:before { content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff18;border-radius:50%;right:50px;top:-90px;box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff05; }
+    .hero-content { position:relative; z-index:1; max-width:470px; }
+    .eyebrow { color:#d8baff; text-transform:uppercase; letter-spacing:2px; font-size:10px; font-weight:800; }
+    h1 { font:700 clamp(26px,3vw,37px)/1.08 "Plus Jakarta Sans"; letter-spacing:-1.5px; margin:11px 0 9px; }
+    h1 span { background:linear-gradient(90deg,#d7a8ff,#ff8ab9,#ffb36f);-webkit-background-clip:text;background-clip:text;color:transparent; }
+    .hero p { color:#d0c0e8; font-size:12px; line-height:1.6; max-width:390px; margin:0 0 17px; }
+    .primary-btn { border:0; color:white; font-weight:800; font-size:12px; padding:11px 16px; border-radius:12px; background:linear-gradient(100deg,var(--purple),#c34ee9); box-shadow:0 8px 24px #9b5cff40; }
+    .primary-btn:hover { transform:translateY(-1px); filter:brightness(1.1); }
+    .hero-orbit { position:absolute;right:8%;top:32px;width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,#9b5cff,#ff4fa3);opacity:.2;filter:blur(1px); }
+    .hero-orbit:after { content:"K"; position:absolute;inset:0;display:grid;place-items:center;font:700 85px "Plus Jakarta Sans";color:#fff;opacity:.65; }
+    .section-head { display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px; }
+    .section-head h2 { font:700 16px "Plus Jakarta Sans"; margin:0; letter-spacing:-.3px; }
+    .section-head a { color:#bd8bff;font-size:11px;font-weight:700; }
+    .stories { display:flex;gap:11px;overflow:auto;padding:2px 1px 8px; scrollbar-width:none; }
+    .stories::-webkit-scrollbar { display:none; }
+    .story { min-width:76px;text-align:center; }
+    .story-ring { width:62px;height:62px;padding:3px;border-radius:50%;margin:0 auto 7px;background:linear-gradient(135deg,var(--orange),var(--pink),var(--purple)); }
+    .story-inner { width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);border:3px solid var(--surface);font-size:23px; }
+    .story-inner svg { width:23px;height:23px;stroke-width:1.9; }
+    .biz-icon svg { width:19px;height:19px;stroke-width:1.9; }
+    .search-icon svg { width:17px;height:17px; }
+    .story small { color:var(--muted);font-size:10px;font-weight:600; }
+    .composer { padding:15px; margin:13px 0 15px; }
+    .compose-top { display:flex;gap:11px;align-items:center; }
+    .compose-input { flex:1; background:var(--surface-2);border:1px solid transparent;border-radius:13px;padding:13px 14px;color:var(--muted);text-align:left;font-size:12px; }
+    .compose-input:hover { border-color:#9b5cff66;color:#fff; }
+    .compose-actions { display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:13px; }
+    .compose-action { flex:1;border:0;background:transparent;color:#aaa8c0;font-size:11px;font-weight:700;padding:7px;border-radius:9px; }
+    .compose-action:hover { background:#ffffff0b;color:white; }
+    .compose-action span { margin-right:5px; }
+    .feed-tabs { display:flex;gap:5px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;width:max-content;margin:4px 0 13px; }
+    .feed-tab { background:transparent;border:0;color:var(--muted);padding:8px 13px;border-radius:9px;font-size:11px;font-weight:700; }
+    .feed-tab.active { background:#eee4ff;color:#6427c7; }
+    body[data-theme="dark"] .feed-tab.active { background:#33204f;color:#e5caff; }
+    .post-card { padding:16px;margin-bottom:13px; }
+    .post-head { display:flex;align-items:center;gap:10px; }
+    .post-avatar { width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0; }
+    .post-name { font-size:12px;font-weight:800; }
+    .verified{display:inline-flex;align-items:center;justify-content:center;color:#168fe5;vertical-align:-2px;margin-left:4px;width:15px;height:15px;flex:none}.verified svg{width:15px;height:15px;stroke-width:2.6;fill:#168fe5;stroke:#fff}
+    .post-meta { color:var(--muted);font-size:10px;margin-top:3px; }
+    .more { margin-left:auto;background:none;border:0;color:#8d89a5;font-size:20px; }
+    .post-copy { color:var(--text);font-size:12px;line-height:1.65;margin:13px 0; }
+    .post-art { min-height:155px;border-radius:15px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden; }
+    .post-art:before { content:"";position:absolute;inset:0;background:linear-gradient(0deg,#090914b8,transparent 80%); }
+    .post-art > * { position:relative;z-index:1; }
+    .art-campus { background:linear-gradient(135deg,#2b1d5b,#a23f8a 55%,#ff8a3d); }
+    .art-campus:after { content:"CAMPUS\\A ENERGY";white-space:pre;position:absolute;right:17px;top:18px;text-align:right;font:700 35px/.9 "Plus Jakarta Sans";color:#ffffffa8;transform:rotate(-7deg); }
+    .art-confess { background:radial-gradient(circle at 80% 15%,#ff8a3d,#9b3e92 32%,#26134e 75%); }
+    .art-confess:after { content:"";position:absolute;right:28px;top:20px;width:62px;height:62px;border:2px solid #ffffff75;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff35,transparent 60%);box-shadow:0 8px 20px #0005; }
+    .art-tag { font-size:9px;text-transform:uppercase;letter-spacing:1.6px;color:#f6c9ff;font-weight:800; }
+    .art-title { font:700 22px "Plus Jakarta Sans";max-width:250px; }
+    .post-stats { display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:10px;padding:11px 1px;border-bottom:1px solid var(--line); }
+    .post-actions { display:flex;gap:4px;padding-top:10px; }
+    .post-action { flex:1;background:transparent;border:0;color:var(--muted);font-size:11px;font-weight:700;padding:7px 4px;border-radius:9px; }
+    .post-action:hover,.post-action.liked { color:#ff70b2;background:#ff4fa310; }
+    .right-col { position:sticky;top:100px;align-self:start; }
+    .panel { padding:16px;margin-bottom:14px; }
+    .panel-title { font:700 14px "Plus Jakarta Sans";margin:0 0 14px; }
+    .trend { display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line); }
+    .trend:last-child { border:0;padding-bottom:0; }
+    .trend-num { color:var(--muted);font-size:10px;font-weight:800;width:15px;padding-top:2px; }
+    .trend strong { display:block;font-size:11px; }
+    .trend small { color:var(--muted);font-size:9px;display:block;margin-top:4px; }
+    .event { display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;margin:14px 0;min-width:0; }
+    .date-box { background:var(--surface-2);border:1px solid #9b5cff35;border-radius:11px;width:48px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex-shrink:0;gap:2px; }
+    .date-box b { color:var(--purple);font:700 15px "Plus Jakarta Sans"; }
+    .date-box small { color:var(--muted);font-size:8px;text-transform:uppercase; }
+    .event strong { font-size:11px;display:block;line-height:1.35;margin:0;overflow-wrap:anywhere; }
+    .event small { color:var(--muted);font-size:9px;display:block;line-height:1.45;margin:4px 0 0;overflow-wrap:anywhere; }
+    .business { display:flex;align-items:center;gap:9px;margin:11px 0; }
+    .biz-icon { width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#24203a;font-size:16px; }
+    .business strong { font-size:10px;display:block; }
+    .business small { font-size:9px;color:var(--muted); }
+    .follow { margin-left:auto;border:1px solid #9b5cff66;color:#c69cff;background:#9b5cff12;border-radius:8px;padding:6px 8px;font-size:9px;font-weight:800; }
+    .footer-note { color:var(--muted);font-size:9px;line-height:1.7;padding:3px 5px; }
+    .toast { position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#25213a;border:1px solid #9b5cff66;color:white;padding:12px 17px;border-radius:12px;font-size:12px;box-shadow:var(--shadow);transition:.25s;z-index:50; }
+    .toast.show { opacity:1;transform:translate(-50%,0); }
+    .mobile-nav { display:none; }
+    .modal-backdrop { position:fixed;inset:0;background:#03030ac9;backdrop-filter:blur(8px);z-index:60;display:none;place-items:center;padding:20px; }
+    .modal-backdrop.open { display:grid; }
+    .modal { width:min(480px,100%);background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow); }
+    .modal-head { display:flex;align-items:center;justify-content:space-between;margin-bottom:15px; }
+    .modal-head h3 { margin:0;font:700 18px "Plus Jakarta Sans"; }
+    .close { border:0;background:#ffffff10;color:#fff;width:32px;height:32px;border-radius:10px;font-size:18px; }
+    .modal textarea { width:100%;min-height:125px;resize:vertical;background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:13px;color:var(--text);outline:none; }
+    .modal textarea:focus { border-color:var(--purple); }
+    .modal-bottom { display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px; }
+    .modal-bottom small { color:var(--muted);font-size:10px; }
+    body[data-theme="dark"] .post-art { color:#fff; }
+    body[data-theme="dark"] .mobile-nav { background:rgba(14,13,27,.94); }
+    body[data-theme="dark"] .modal-backdrop { background:#03030ac9; }
+    body[data-theme="dark"] .compose-input { background:#1a1a2d; }
+    body[data-theme="dark"] .feed-tab.active { background:#33204f;color:#e5caff; }
+    body[data-theme="dark"] .post-card .post-copy { color:#e8e5f3; }
+    body[data-theme="dark"] .post-action { color:#aaa7bf; }
+    body[data-theme="dark"] .story-inner { background:#24213a;border-color:#171526; }
+    body[data-theme="dark"] .date-box { background:#2a1b42; }
+    body[data-theme="dark"] .date-box b { color:#d9baff; }
+    body[data-theme="dark"] .date-box small { color:#a38bc4; }
+    body[data-theme="dark"] .modal textarea { background:#0d0d1a;color:white; }
+    @media (max-width:1100px) {
+      .topbar { grid-template-columns:180px minmax(180px,1fr) auto; column-gap:12px; }
+      .top-search { max-width:360px; }
+      .layout { grid-template-columns:190px minmax(0,1fr); }
+      .right-col { display:none; }
+    }
+    @media (max-width:720px) {
+      .app-shell { padding:0 13px; }
+      .topbar { height:64px; display:flex; justify-content:space-between; gap:10px; }
+      .brand { font-size:20px; }
+      .top-search { display:none; }
+      .top-actions .icon-btn:first-child { display:none; }
+      .top-actions { gap:7px; }
+      .top-actions .icon-btn { width:36px;height:36px;flex-basis:36px; }
+      .top-actions .primary-btn { padding:9px 11px !important;font-size:10px; }
+      .layout { display:block;padding-top:15px; }
+      .sidebar { display:none; }
+      .hero { min-height:180px;padding:22px 19px; }
+      .hero-orbit { right:-15px;opacity:.15; }
+      .hero-content { max-width:290px; }
+      h1 { font-size:29px; }
+      .section-head { margin-top:19px; }
+      .post-card { padding:13px; }
+      .post-art { min-height:135px; }
+      .post-actions { gap:0; }
+      .post-action { font-size:10px; }
+      .mobile-nav { display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(14,13,27,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom));justify-content:space-around; }
+      .mobile-nav button { border:0;background:transparent;color:#88849f;display:grid;gap:3px;justify-items:center;font-size:9px;min-width:48px; }
+      .mobile-nav svg { width:19px;height:19px;stroke-width:1.9; }
+      .mobile-nav button.active { color:#c89aff; }
+      body { padding-bottom:75px; }
+    }
+    @media (max-width:390px) {
+      .compose-action { font-size:9px; }
+      .hero p { font-size:11px; }
+      .feed-tab { padding:8px 10px; }
+    }
+
+    /* Subtle motion: lively, but never distracting */
+    .brand-mark { transition: transform .22s ease, box-shadow .22s ease; }
+    .brand:hover .brand-mark { transform: translateY(-2px) rotate(-4deg); box-shadow: 0 10px 28px #8d4cff55; }
+    .hero { animation: hero-arrive .55s ease-out both; }
+    .hero-orbit { animation: orbit-breathe 7s ease-in-out infinite alternate; }
+    .side-card, .panel, .composer, .post-card, .story-card {
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .side-card:hover, .panel:hover, .composer:hover, .post-card:hover {
+      border-color: color-mix(in srgb, var(--purple) 24%, var(--line));
+      box-shadow: 0 12px 32px rgba(72,35,110,.07);
+    }
+    .story-ring { transition: transform .22s ease, filter .22s ease; }
+    .story:hover .story-ring { transform: translateY(-3px) scale(1.04); filter: saturate(1.12); }
+    .primary-btn, .small-btn, .icon-btn, .nav-link, .feed-tab, .post-action, .compose-action {
+      transition: transform .18s ease, background-color .18s ease, color .18s ease, box-shadow .18s ease;
+    }
+    .primary-btn:hover, .small-btn:hover { transform: translateY(-2px); }
+    .icon-btn:hover, .post-action:hover, .compose-action:hover { transform: translateY(-1px); }
+    .feed-tab:active, .post-action:active, .compose-action:active { transform: scale(.97); }
+    .top-search input { transition: border-color .2s ease, box-shadow .2s ease; }
+    @keyframes hero-arrive { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes orbit-breathe { from { transform: scale(.96) rotate(-4deg); opacity: .16; } to { transform: scale(1.05) rotate(5deg); opacity: .25; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  
+/* KabaLoop consistency fixes: predictable icon and text alignment */
+.nav-link{display:flex;align-items:center;gap:11px;line-height:1.35}
+.nav-link .nav-ico{width:20px;min-width:20px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px}
+.nav-link svg,.actions svg,.iconbtn svg,.theme svg,.top-right svg{width:18px;height:18px;display:block;flex:0 0 auto}
+.item,.perk{align-items:center}
+.item>div,.event>div{min-width:0}
+.event{display:flex;align-items:flex-start;gap:12px}
+.event>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.event strong,.event small{display:block;line-height:1.45;margin:0}
+.tileicon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.tileicon svg{width:19px;height:19px;display:block}
+
+    /* V12 feed interactions */
+    .post-card { position:relative; }
+    .delete-post-btn { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); border-radius:9px; padding:7px 9px; font-size:10px; font-weight:800; }
+    .delete-post-btn svg { width:14px; height:14px; }
+    .delete-post-btn:hover { color:#e34b72; border-color:#e34b7266; background:#e34b7210; }
+    .post-actions { border-top:1px solid var(--line); margin-top:2px; }
+    .post-action { display:flex;align-items:center;justify-content:center;gap:7px; }
+    .post-action svg { width:16px;height:16px; }
+    .post-action.liked { color:#e83e91; }
+    .post-media { width:100%;max-height:360px;object-fit:cover;border-radius:14px;margin:4px 0 10px;display:block; }
+    .comment-list { display:grid;gap:10px;max-height:260px;overflow:auto;margin:12px 0; }
+    .comment-item { background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.5; }
+    .comment-item strong { display:block;font-size:10px;margin-bottom:3px; }
+    .comment-form { display:flex;gap:8px;align-items:center; }
+    .comment-form input { min-width:0;flex:1;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--text);outline:none; }
+    .comment-form button { flex:0 0 auto; }
+    .media-preview { display:none;width:100%;max-height:190px;object-fit:cover;border-radius:12px;margin-top:10px; }
+    .modal textarea { display:block; }
+    .story { cursor:pointer; }
+    .story:focus-visible,.post-action:focus-visible,.feed-tab:focus-visible { outline:2px solid var(--purple);outline-offset:3px; }
+    .post-empty { text-align:center;color:var(--muted);padding:25px 12px;font-size:12px; }
+    @media(max-width:720px){ .post-action { gap:4px; } .post-action svg { width:15px;height:15px; } }
+
+/* v20-v21 settings and profile tools */
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:grid;gap:7px}.field label,.field-label{font-size:10px;font-weight:800;color:var(--muted)}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--surface2);color:var(--text);padding:12px;font:600 11px Manrope,sans-serif;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9255ff18}.field textarea{min-height:105px;resize:vertical}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border:0}.setting-row strong{display:block;font-size:11px}.setting-row small{display:block;color:var(--muted);font-size:9px;line-height:1.6;margin-top:4px}.switch{appearance:none;width:39px;height:23px;border-radius:20px;background:#aaa;position:relative;cursor:pointer;flex:0 0 auto;transition:.2s}.switch:checked{background:var(--purple)}.switch:after{content:'';position:absolute;width:17px;height:17px;border-radius:50%;background:#fff;left:3px;top:3px;transition:.2s}.switch:checked:after{transform:translateX(16px)}.btn-secondary{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--text);padding:10px 13px;font-size:10px;font-weight:800;cursor:pointer}.danger{color:#dc4668;border-color:#dc466844}.profile-cover{height:150px;border-radius:15px;background:linear-gradient(115deg,#291454,#8d3e9c,#f47732);background-size:cover;background-position:center}.profile-avatar{width:84px;height:84px;border:5px solid var(--surface);border-radius:24px;background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;display:grid;place-items:center;font:800 25px 'Plus Jakarta Sans';margin-top:-42px;overflow:hidden}.profile-avatar img{width:100%;height:100%;object-fit:cover}.profile-avatar img,.cover-preview{display:block}.profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tag{display:inline-flex;padding:6px 9px;border-radius:8px;background:#9255ff17;color:var(--purple);font-size:9px;font-weight:800;margin:3px 4px 0 0}.upload-box{border:1px dashed var(--line);background:var(--surface2);border-radius:12px;padding:12px}.upload-box input{font-size:10px;max-width:100%}.helper{font-size:9px;line-height:1.6;color:var(--muted)}@media(max-width:700px){.form-grid{grid-template-columns:1fr}.setting-row{align-items:flex-start}.profile-cover{height:120px}}
+
+/* Clear, intentional feed artwork: no oversized overlapping headline graphics. */
+.post-visual{min-height:128px;border-radius:14px;margin:8px 0 11px;padding:17px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;overflow:hidden;position:relative;border:1px solid rgba(112,71,235,.12)}
+.post-visual-campus{background:linear-gradient(115deg,#f0eaff 0%,#f8f2ff 58%,#fcecf5 100%);color:#38245d}
+.post-visual-confess{background:linear-gradient(115deg,#eee9ff 0%,#f8effa 60%,#fcecf2 100%);color:#49245f}
+.post-visual-copy{display:grid;gap:7px;position:relative;z-index:1}
+.post-visual-copy span{font-size:8px;letter-spacing:1.5px;font-weight:850;color:#8050c5}
+.post-visual-copy strong{font-size:clamp(17px,3vw,23px);line-height:1.12;letter-spacing:-.7px;font-weight:850}
+.post-visual-copy small{font-size:9px;color:#78658e;font-weight:650}
+.post-visual>svg{width:54px;height:54px;stroke-width:1.2;color:#9b70cf;opacity:.72;flex:none;margin-right:8px}
+@media(max-width:480px){.post-visual{min-height:112px;padding:14px}.post-visual>svg{width:42px;height:42px;margin-right:2px}.post-visual-copy strong{font-size:19px}}
+</style>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js'"></script>
+
+<style id="kabaloop-v38-v39-polish">
+:focus-visible{outline:3px solid #9a7af5!important;outline-offset:3px!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+img{max-width:100%}button:disabled{opacity:.55;cursor:not-allowed}
+</style>
+
+<style id="kabaloop-mobile-navigation-fix">
+#kl-mobile-nav{display:none}
+@media(max-width:760px){
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+#kl-mobile-nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:2px;position:fixed;left:0;right:0;bottom:0;z-index:999;background:color-mix(in srgb,var(--surface,#fff) 94%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line,rgba(30,20,50,.12));padding:7px 5px calc(7px + env(safe-area-inset-bottom));min-height:62px}
+#kl-mobile-nav .kl-mobile-item{min-width:0;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted,#777);font-size:10px;font-weight:650;line-height:1;text-decoration:none;border:0;background:transparent;padding:4px 1px;border-radius:10px;white-space:nowrap}
+#kl-mobile-nav .kl-mobile-item svg{width:20px;height:20px;stroke-width:1.9;flex:none}
+#kl-mobile-nav .kl-mobile-item.is-active{color:var(--purple,var(--brand,#7047eb));background:rgba(124,58,237,.08)}
+#kl-mobile-nav .kl-create{color:#fff;background:linear-gradient(135deg,#7047eb,#b34fe3);border-radius:13px;margin:0 5px;min-height:43px;font:inherit;font-size:10px;font-weight:650;cursor:pointer}
+#kl-mobile-nav .kl-create svg{width:19px;height:19px}
+}
+@media(min-width:761px){#kl-mobile-nav{display:none!important}}
+</style>
+<style id="kabaloop-home-light-contrast">body:not([data-theme="dark"]) .brand span:last-child{color:var(--text)}.hero h1{color:#fff}a.follow{display:inline-flex;align-items:center;text-decoration:none}</style>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="KabaLoop home">
+        <span class="brand-mark" style="background:transparent!important;padding:0!important;box-shadow:none!important;overflow:hidden"><img src="assets/kabaloop-logo.png" alt="KabaLoop" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit"></span><span>KABA<em>LOOP</em></span>
+      </a>
+      <label class="top-search"><span class="search-icon"><i data-lucide="search"></i></span><input type="search" placeholder="Search people, posts, events..." aria-label="Search KabaLoop"></label>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Switch to dark mode" title="Switch theme"><i data-lucide="moon"></i></button>
+        <a class="icon-btn" href="messages.html" aria-label="Messages"><i data-lucide="mail"></i></a>
+        <a class="icon-btn" href="notifications.html" aria-label="Notifications"><span class="dot"></span><i data-lucide="bell"></i></a>
+        <a class="primary-btn" href="auth.html" style="padding:10px 14px">Join KabaLoop</a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="side-card">
+          <div class="nav-label">Your space</div>
+          <a class="nav-link active" href="index.html"><span class="nav-ico"><i data-lucide="house"></i></span> Home feed</a>
+          <a class="nav-link" href="explore.html"><span class="nav-ico"><i data-lucide="compass"></i></span> Explore</a><a class="nav-link" href="communities.html"><span class="nav-ico"><i data-lucide="users-round"></i></span>Communities</a><a class="nav-link" href="people.html"><span class="nav-ico"><i data-lucide="users"></i></span> People</a><a class="nav-link" href="polls.html"><span class="nav-ico"><i data-lucide="chart-no-axes-column-increasing"></i></span> Campus polls</a><a class="nav-link" href="saved.html"><span class="nav-ico"><i data-lucide="bookmark"></i></span>Saved posts</a>
+          <a class="nav-link" href="confessions.html"><span class="nav-ico"><i data-lucide="messages-square"></i></span> Cruise & confessions</a>
+          <a class="nav-link" href="events.html"><span class="nav-ico"><i data-lucide="calendar-days"></i></span> Campus events</a>
+          <a class="nav-link" href="marketplace.html"><span class="nav-ico"><i data-lucide="store"></i></span> Campus market</a>
+          <a class="nav-link" href="messages.html"><span class="nav-ico"><i data-lucide="mail"></i></span> Messages</a>
+          <div class="nav-label" style="margin-top:22px">Your account</div>
+          <a class="nav-link" href="profile.html"><span class="nav-ico"><i data-lucide="user-round"></i></span> My profile</a>
+          <a class="nav-link" href="saved.html"><span class="nav-ico"><i data-lucide="heart"></i></span> Saved posts</a>
+          <div class="side-promo">
+            <strong>Your campus has a voice.</strong>
+            <p>Share a moment, start a conversation or discover your people.</p>
+            <button class="small-btn" data-open-compose>Make a post <i data-lucide="arrow-up-right"></i></button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main" id="home">
+        <section class="hero">
+          <div class="hero-orbit"></div>
+          <div class="hero-content">
+            <div class="eyebrow">Kogi State University, Kabba · Community</div>
+            <h1>Your campus.<br><span>Your people. Your loop.</span></h1>
+            <p>The conversations, creativity, events and everyday moments that make campus life yours — all in one place.</p>
+            <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+              <button class="primary-btn" data-scroll-feed>Explore the loop&nbsp; <i data-lucide="arrow-up-right"></i></button>
+              <a class="small-btn" href="auth.html" style="padding:11px 14px">Create account</a>
+            </div>
+          </div>
+        </section>
+
+        <div class="section-head"><h2>Catch the campus vibe</h2><a href="explore.html">See all stories <i data-lucide="arrow-up-right"></i></a></div>
+        <div class="stories" aria-label="Campus stories">
+          <div class="story"><div class="story-ring"><div class="story-inner"><i data-lucide="plus"></i></div></div><small>Your story</small></div>
+          <div class="story"><div class="story-ring"><div class="story-inner"><i data-lucide="graduation-cap"></i></div></div><small>Campus gist</small></div>
+          <div class="story"><div class="story-ring"><div class="story-inner"><i data-lucide="messages-square"></i></div></div><small>Cruise</small></div>
+          <div class="story"><div class="story-ring"><div class="story-inner"><i data-lucide="mic-2"></i></div></div><small>Creators</small></div>
+          <div class="story"><div class="story-ring"><div class="story-inner"><i data-lucide="calendar-days"></i></div></div><small>Events</small></div>
+          <div class="story"><div class="story-ring"><div class="story-inner"><i data-lucide="shopping-bag"></i></div></div><small>Vendors</small></div>
+        </div>
+
+        <section class="composer">
+          <div class="compose-top">
+            <div class="avatar">H</div>
+            <button class="compose-input" data-open-compose>What's happening on campus?</button>
+          </div>
+          <div class="compose-actions">
+            <button class="compose-action" data-open-compose><span style="color:#57e6a2"><i data-lucide="image"></i></span> Photo / video</button>
+            <button class="compose-action" data-open-compose><span style="color:#ff8a3d"><i data-lucide="smile"></i></span> Feeling</button>
+            <button class="compose-action" data-open-compose><span style="color:#37d9e8"><i data-lucide="circle-help"></i></span> Ask a question</button>
+          </div>
+        </section>
+
+        <div class="feed-tabs" role="tablist" aria-label="Feed filters">
+          <button class="feed-tab active" data-filter="all">For you</button>
+          <button class="feed-tab" data-filter="trending">Trending</button>
+          <button class="feed-tab" data-filter="following">Following</button>
+        </div>
+
+        <section id="feed">
+          <article class="post-card" data-category="trending">
+            <div class="post-head">
+              <div class="post-avatar" style="background:linear-gradient(135deg,#ff9b55,#f34c98);color:#251020">SK</div>
+              <div><div class="post-name">Kabba Campus Updates <span class="verified" role="img" aria-label="Verified account"><i data-lucide="badge-check"></i></span></div><div class="post-meta">Campus community · 18 min ago</div></div>
+              <button class="more" aria-label="More options">···</button>
+            </div>
+            <p class="post-copy">The best part of campus life isn't always the timetable. Sometimes it's the random people, unexpected laughs and memories you make along the way. What's your favourite campus memory so far?</p>
+            <div class="post-visual post-visual-campus" role="img" aria-label="Campus community post artwork"><div class="post-visual-copy"><span>THE KABALOOP FEELING</span><strong>Good people.<br>Great memories.</strong><small>Campus life · Community</small></div><i data-lucide="users-round" aria-hidden="true"></i></div>
+            <div class="post-stats"><span><i data-lucide="heart"></i> <b class="like-count">248</b> reactions</span><span>42 comments · 16 shares</span></div>
+            <div class="post-actions">
+              <button class="post-action like-btn"><i data-lucide="heart"></i> Like</button><button class="post-action" data-comment><i data-lucide="message-circle"></i> Comment</button><button class="post-action" data-share><i data-lucide="arrow-up-right"></i> Share</button><button class="post-action save-post-btn" data-save><i data-lucide="bookmark"></i> Save</button>
+            </div>
+          </article>
+
+          <article class="post-card" data-category="trending">
+            <div class="post-head">
+              <div class="post-avatar" style="background:linear-gradient(135deg,#7c5cff,#37d9e8);color:#111">?</div>
+              <div><div class="post-name">The Anonymous Loop <span class="verified" role="img" aria-label="Verified account"><i data-lucide="badge-check"></i></span></div><div class="post-meta">Anonymous confession · 1 hr ago</div></div>
+              <button class="more" aria-label="More options">···</button>
+            </div>
+            <p class="post-copy">“I came to school to focus on my future, but campus cruise keeps testing my self-control.”</p>
+            <div class="post-visual post-visual-confess" role="img" aria-label="Anonymous confessions artwork"><div class="post-visual-copy"><span>CONFESSIONS & CRUISE</span><strong>Say it<br>without the name.</strong><small>Anonymous campus stories</small></div><i data-lucide="messages-square" aria-hidden="true"></i></div>
+            <div class="post-stats"><span><i data-lucide="heart"></i> <b class="like-count">186</b> reactions</span><span>57 comments · 21 shares</span></div>
+            <div class="post-actions">
+              <button class="post-action like-btn"><i data-lucide="heart"></i> Like</button><button class="post-action" data-comment><i data-lucide="message-circle"></i> Comment</button><button class="post-action" data-share><i data-lucide="arrow-up-right"></i> Share</button><button class="post-action save-post-btn" data-save><i data-lucide="bookmark"></i> Save</button>
+            </div>
+          </article>
+
+          <article class="post-card" data-category="following">
+            <div class="post-head">
+              <div class="post-avatar" style="background:linear-gradient(135deg,#37d9e8,#57e6a2);color:#092022">AM</div>
+              <div><div class="post-name">Amina M. <span class="verified" role="img" aria-label="Verified account"><i data-lucide="badge-check"></i></span></div><div class="post-meta">Student creator · 3 hrs ago</div></div>
+              <button class="more" aria-label="More options">···</button>
+            </div>
+            <p class="post-copy">Small reminder: your pace is still progress. Keep showing up for yourself.</p>
+            <div class="post-stats"><span><i data-lucide="heart"></i> <b class="like-count">93</b> reactions</span><span>18 comments · 7 shares</span></div>
+            <div class="post-actions">
+              <button class="post-action like-btn"><i data-lucide="heart"></i> Like</button><button class="post-action" data-comment><i data-lucide="message-circle"></i> Comment</button><button class="post-action" data-share><i data-lucide="arrow-up-right"></i> Share</button><button class="post-action save-post-btn" data-save><i data-lucide="bookmark"></i> Save</button>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <aside class="right-col">
+        <section class="panel" id="explore">
+          <h3 class="panel-title">What's buzzing?</h3>
+          <div class="trend"><span class="trend-num">01</span><div><strong>#KabbaCampusLife</strong><small>2.4k people talking</small></div></div>
+          <div class="trend"><span class="trend-num">02</span><div><strong>Campus cruise</strong><small>890 conversations</small></div></div>
+          <div class="trend"><span class="trend-num">03</span><div><strong>Student creators</strong><small>620 conversations</small></div></div>
+          <div class="trend"><span class="trend-num">04</span><div><strong>Weekend plans</strong><small>Trending today</small></div></div>
+        </section>
+        <section class="panel" id="events">
+          <h3 class="panel-title">Coming up</h3>
+          <div class="event"><div class="date-box"><b>FRI</b><small>Campus</small></div><div><strong>Student hangout</strong><small>Community event · Details soon</small></div></div>
+          <div class="event"><div class="date-box"><b>SAT</b><small>Campus</small></div><div><strong>Creative meet-up</strong><small>Creators & makers</small></div></div>
+          <a class="small-btn" href="events.html" style="background:#2b1d43;color:#d7b8ff;width:100%;display:flex;justify-content:center;align-items:center;gap:6px">Explore events <i data-lucide="arrow-up-right"></i></a>
+        </section>
+        <section class="panel" id="market">
+          <h3 class="panel-title">Campus plug</h3>
+          <div class="business"><div class="biz-icon"><i data-lucide="utensils"></i></div><div><strong>Food & bites</strong><small>Campus food vendors</small></div><a class="follow" href="marketplace.html">View</a></div>
+          <div class="business"><div class="biz-icon"><i data-lucide="shirt"></i></div><div><strong>Style corner</strong><small>Fashion & accessories</small></div><a class="follow" href="marketplace.html">View</a></div>
+          <div class="business"><div class="biz-icon"><i data-lucide="laptop"></i></div><div><strong>Digital services</strong><small>Student creatives</small></div><a class="follow" href="marketplace.html">View</a></div>
+        </section>
+        <p class="footer-note">KabaLoop is an independent community concept and is not an official university platform. Be kind, stay safe and respect each other.<br><br>About · Community guidelines · Privacy</p>
+      </aside>
+    </div>
+  </div>
+
+  <nav id="kl-mobile-nav" aria-label="Main mobile navigation"><a class="kl-mobile-item is-active" href="index.html" aria-current="page"><i data-lucide="house"></i><span>Home</span></a><a class="kl-mobile-item" href="explore.html"><i data-lucide="compass"></i><span>Explore</span></a><button class="kl-mobile-item kl-create" type="button" data-open-compose aria-label="Create a post"><i data-lucide="plus"></i><span>Create</span></button><a class="kl-mobile-item" href="messages.html"><i data-lucide="messages-square"></i><span>Chats</span></a><a class="kl-mobile-item" href="profile.html"><i data-lucide="user-round"></i><span>Profile</span></a></nav>
+
+  <div class="modal-backdrop" id="composeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head"><h3 id="modalTitle">Create a loop post</h3><button class="close" id="closeModal" aria-label="Close">×</button></div>
+      <textarea id="postText" placeholder="What's happening on campus? Share something positive..."></textarea>
+      <input type="file" id="postImage" accept="image/*" hidden>
+      <img class="media-preview" id="mediaPreview" alt="Selected post media preview">
+      <div class="modal-bottom"><button class="compose-action" type="button" id="chooseMedia"><i data-lucide="image"></i> Add photo</button><button class="primary-btn" id="publishBtn">Publish preview <i data-lucide="arrow-up-right"></i></button></div>
+      <small style="display:block;color:var(--muted);font-size:10px;margin-top:10px">Posts are saved in this browser only. A backend is needed for public posting.</small>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="commentsModal" role="dialog" aria-modal="true" aria-labelledby="commentsTitle">
+    <div class="modal">
+      <div class="modal-head"><h3 id="commentsTitle">Comments</h3><button class="close" id="closeComments" aria-label="Close comments">×</button></div>
+      <div class="comment-list" id="commentList"></div>
+      <form class="comment-form" id="commentForm"><input id="commentInput" maxlength="300" placeholder="Write a comment..." aria-label="Write a comment"><button class="primary-btn" type="submit">Send</button></form>
+      <small style="display:block;color:var(--muted);font-size:10px;margin-top:9px">Comments are local previews on this device.</small>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const $ = (selector, root=document) => root.querySelector(selector);
+    const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
+    const storage = {
+      read(key, fallback) { try { const value=localStorage.getItem(key); return value ? JSON.parse(value) : fallback; } catch { return fallback; } },
+      write(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { showToast('Browser storage is full. Remove a large photo and try again.'); } }
+    };
+    const toast = $('#toast');
+    let toastTimer;
+    function showToast(message) { toast.textContent=message; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.remove('show'),2400); }
+    function refreshIcons() { if (window.lucide) window.lucide.createIcons(); }
+
+    // Theme is shared with the rest of the KabaLoop prototype.
+    const themeToggle=$('#themeToggle');
+    function applyTheme(theme) {
+      document.body.dataset.theme=theme;
+      try { localStorage.setItem('kabaloop-theme',theme); } catch {}
+      const dark=theme==='dark';
+      themeToggle.innerHTML=dark?'<i data-lucide="sun"></i>':'<i data-lucide="moon"></i>';
+      themeToggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+      themeToggle.title=dark?'Switch to light mode':'Switch to dark mode';
+      $('meta[name="theme-color"]').content=dark?'#090914':'#f6f3fb';
+      refreshIcons();
+    }
+    let savedTheme='light'; try { savedTheme=localStorage.getItem('kabaloop-theme')||'light'; } catch {}
+    applyTheme(savedTheme);
+    themeToggle.addEventListener('click',()=>applyTheme(document.body.dataset.theme==='dark'?'light':'dark'));
+
+    // Existing sample posts get stable IDs and working local interactions.
+    $$('#feed .post-card').forEach((card,index)=>{
+      if(!card.dataset.postId) card.dataset.postId='sample-'+(index+1);
+      const stats=card.querySelector('.post-stats span:last-child');
+      if(stats && !stats.classList.contains('comment-count')) { stats.classList.add('comment-count'); const match=stats.textContent.match(/(\d+)/); stats.dataset.baseCount=match?match[1]:'0'; }
+    });
+    const userPosts=storage.read('kabaloop-user-posts',[]);
+    const savedPostsKey='kabaloop-saved-posts';
+    function getSavedPosts(){return storage.read(savedPostsKey,[]);}
+    function syncSaveButton(button,card){const saved=getSavedPosts().some(item=>item.id===card.dataset.postId);button.classList.toggle('liked',saved);button.innerHTML=saved?'<i data-lucide="bookmark-check"></i> Saved':'<i data-lucide="bookmark"></i> Save';refreshIcons();}
+    function toggleSaved(button,card){const id=card.dataset.postId;if(!id)return;let items=getSavedPosts();const existing=items.some(item=>item.id===id);if(existing){items=items.filter(item=>item.id!==id);showToast('Removed from saved posts.');}else{const name=card.querySelector('.post-name')?.textContent?.trim()||'KabaLoop community';const text=card.querySelector('.post-copy')?.textContent?.trim()||'Saved post';items.push({id,author:name,authorInitials:name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase(),meta:card.querySelector('.post-meta')?.textContent?.trim()||'Community post',text});showToast('Post saved for later.');}storage.write(savedPostsKey,items);syncSaveButton(button,card);}
+    function attachPostActions(card) {
+      const like= $('.like-btn',card);
+      if(like) like.addEventListener('click',()=>toggleLike(like,card));
+      const comment=$('[data-comment]',card);
+      if(comment) comment.addEventListener('click',()=>openComments(card));
+      const share=$('[data-share]',card);
+      if(share) share.addEventListener('click',()=>sharePost(card));
+      const save=$('[data-save]',card);
+      if(save) { syncSaveButton(save,card); save.addEventListener('click',()=>toggleSaved(save,card)); }
+      const deleteButton=$('[data-delete-post]',card);
+      if(deleteButton && card.dataset.ownPost==='true') {
+        deleteButton.addEventListener('click',()=>deleteOwnPost(card));
+      }
+    }
+    function deleteOwnPost(card) {
+      const postId=card.dataset.postId;
+      if(!postId || card.dataset.ownPost!=='true') return;
+      if(!window.confirm('Delete this post? This cannot be undone.')) return;
+      const posts=storage.read('kabaloop-user-posts',[]).filter(post=>post.id!==postId);
+      storage.write('kabaloop-user-posts',posts);
+      const allComments=getComments();
+      if(Object.prototype.hasOwnProperty.call(allComments,postId)) {
+        delete allComments[postId];
+        storage.write('kabaloop-comments',allComments);
+      }
+      if(activePostId===postId) closeComments();
+      card.remove();
+      showToast('Your post has been deleted from this device.');
+    }
+    function toggleLike(button,card) {
+      const liked=button.classList.toggle('liked');
+      button.innerHTML=liked?'<i data-lucide="heart" fill="currentColor"></i> Liked':'<i data-lucide="heart"></i> Like';
+      const count=$('.like-count',card);
+      if(count){ const current=Number(count.textContent)||0; count.textContent=liked?current+1:Math.max(0,current-1); }
+      refreshIcons();
+    }
+    function postMarkup(post) {
+      const card=document.createElement('article'); card.className='post-card'; card.dataset.category='following'; card.dataset.postId=post.id; card.dataset.ownPost='true';
+      const head=document.createElement('div'); head.className='post-head';
+      head.innerHTML='<div class="post-avatar" style="background:linear-gradient(135deg,#9b5cff,#ff4fa3);color:white">H</div><div><div class="post-name">Your post</div><div class="post-meta">Just now · Saved on this device</div></div><button class="delete-post-btn" type="button" data-delete-post aria-label="Delete your post"><i data-lucide="trash-2"></i><span>Delete</span></button>';
+      const copy=document.createElement('p'); copy.className='post-copy'; copy.textContent=post.text;
+      card.append(head,copy);
+      if(post.image){const img=document.createElement('img');img.className='post-media';img.src=post.image;img.alt='Image attached to your post';card.append(img);}
+      const stats=document.createElement('div');stats.className='post-stats';stats.innerHTML='<span><i data-lucide="heart"></i> <b class="like-count">0</b> reactions</span><span class="comment-count">0 comments</span>';
+      const actions=document.createElement('div');actions.className='post-actions';actions.innerHTML='<button class="post-action like-btn"><i data-lucide="heart"></i> Like</button><button class="post-action" data-comment><i data-lucide="message-circle"></i> Comment</button><button class="post-action" data-share><i data-lucide="share-2"></i> Share</button><button class="post-action save-post-btn" data-save><i data-lucide="bookmark"></i> Save</button>';
+      card.append(stats,actions); return card;
+    }
+    userPosts.slice().reverse().forEach(post=>{const card=postMarkup(post);$('#feed').prepend(card);attachPostActions(card);});
+
+    // Toasts for prototype-only links and controls.
+    $$('[data-toast]').forEach(button=>button.addEventListener('click',()=>showToast(button.dataset.toast)));
+    const modal=$('#composeModal'),postText=$('#postText'),postImage=$('#postImage'),mediaPreview=$('#mediaPreview');
+    let selectedImage='';
+    function openCompose(){modal.classList.add('open');setTimeout(()=>postText.focus(),80);}
+    function closeCompose(){modal.classList.remove('open');}
+    $$('[data-open-compose]').forEach(button=>button.addEventListener('click',openCompose));
+    $('#closeModal').addEventListener('click',closeCompose);
+    modal.addEventListener('click',event=>{if(event.target===modal)closeCompose();});
+    $('#chooseMedia').addEventListener('click',()=>postImage.click());
+    postImage.addEventListener('change',()=>{
+      const file=postImage.files&&postImage.files[0]; if(!file)return;
+      if(!file.type.startsWith('image/')){showToast('Please choose an image file.');return;}
+      if(file.size>2*1024*1024){showToast('Choose an image under 2 MB for this local preview.');postImage.value='';return;}
+      const reader=new FileReader(); reader.onload=()=>{selectedImage=String(reader.result);mediaPreview.src=selectedImage;mediaPreview.style.display='block';}; reader.readAsDataURL(file);
+    });
+    $('#publishBtn').addEventListener('click',()=>{
+      const content=postText.value.trim(); if(!content&&!selectedImage){showToast('Write something or add a photo first.');postText.focus();return;}
+      const posts=storage.read('kabaloop-user-posts',[]);
+      const post={id:'user-'+Date.now(),text:content,image:selectedImage||'',createdAt:new Date().toISOString()};
+      posts.push(post);storage.write('kabaloop-user-posts',posts);
+      const card=postMarkup(post);$('#feed').prepend(card);attachPostActions(card);refreshIcons();
+      postText.value='';postImage.value='';selectedImage='';mediaPreview.removeAttribute('src');mediaPreview.style.display='none';closeCompose();showToast('Your post has been added to this device.');card.scrollIntoView({behavior:'smooth',block:'center'});
+    });
+
+    // Local comments: available on sample and newly-created posts.
+    const commentsModal=$('#commentsModal'),commentList=$('#commentList'),commentInput=$('#commentInput');
+    let activePostId='';
+    function getComments(){return storage.read('kabaloop-comments',{});}
+    function openComments(card){
+      activePostId=card.dataset.postId;const comments=getComments()[activePostId]||[];commentList.replaceChildren();
+      if(!comments.length){const empty=document.createElement('div');empty.className='post-empty';empty.textContent='No comments yet. Start the conversation.';commentList.append(empty);}
+      comments.forEach(item=>{const row=document.createElement('div');row.className='comment-item';const name=document.createElement('strong');name.textContent=item.name||'You';const body=document.createElement('span');body.textContent=item.text;row.append(name,body);commentList.append(row);});
+      commentsModal.classList.add('open');setTimeout(()=>commentInput.focus(),80);
+    }
+    function closeComments(){commentsModal.classList.remove('open');activePostId='';}
+    $('#closeComments').addEventListener('click',closeComments);
+    commentsModal.addEventListener('click',event=>{if(event.target===commentsModal)closeComments();});
+    $('#commentForm').addEventListener('submit',event=>{
+      event.preventDefault();const text=commentInput.value.trim();if(!text)return;
+      const all=getComments();all[activePostId]=all[activePostId]||[];all[activePostId].push({name:'You',text});storage.write('kabaloop-comments',all);
+      const card=$(`[data-post-id="${activePostId}"]`);if(card){const count=$('.comment-count',card);if(count){const base=Number(count.dataset.baseCount||0);count.textContent=(base+all[activePostId].length)+' comments';}}
+      commentInput.value='';openComments(card);
+    });
+    function sharePost(card){const text=$('.post-copy',card)?.textContent||'Check out this KabaLoop post';if(navigator.share){navigator.share({title:'KabaLoop',text}).catch(()=>{});}else if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>showToast('Post text copied to clipboard.')).catch(()=>showToast('Sharing is not available in this browser.'));}else showToast('Sharing is not available in this browser.');}
+    $$('#feed .post-card').forEach(attachPostActions);
+
+    // Feed filters
+    $$('.feed-tab').forEach(tab=>tab.addEventListener('click',()=>{
+      $$('.feed-tab').forEach(item=>item.classList.remove('active'));tab.classList.add('active');
+      const filter=tab.dataset.filter;
+      $$('#feed .post-card').forEach(card=>{card.style.display=filter==='all'||(filter==='trending'&&card.dataset.category==='trending')||(filter==='following'&&card.dataset.category==='following')?'':'none';});
+    }));
+    $('[data-scroll-feed]').addEventListener('click',()=>$('.composer').scrollIntoView({behavior:'smooth',block:'center'}));
+    $$('.nav-link').forEach(link=>link.addEventListener('click',()=>{$$('.nav-link').forEach(item=>item.classList.remove('active'));link.classList.add('active');}));
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeCompose();closeComments();}});
+    $$('.story').forEach((story,index)=>story.addEventListener('click',()=>{
+      const label=$('small',story)?.textContent||'Campus story';
+      if(index===0){openCompose();return;}
+      showToast(label+' stories will appear here as the community grows.');
+    }));
+    refreshIcons();
+  </script>
+<script id="kabaloop-compose-query-handler">if(new URLSearchParams(location.search).get('compose')==='1'){window.addEventListener('DOMContentLoaded',()=>{const trigger=document.querySelector('[data-open-compose]');if(trigger)trigger.click();});}</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+<script src="js/kl-supabase.js"></script>
+<script src="js/kl-moderation.js"></script>
+<script id="kabaloop-live-feed">
+(()=>{
+if(!window.kl)return;
+const feed=$('#feed');let me=null;let myProfile=null;const liked=new Set();
+const SEL='id,body,image_url,created_at,author_id,author:profiles!posts_author_id_fkey(display_name,first_name,last_name,avatar_url,department,is_verified),post_likes(count),comments(count)';
+const ago=t=>{const s=(Date.now()-new Date(t))/1000;if(s<60)return 'Just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';if(s<604800)return Math.floor(s/86400)+' d ago';return new Date(t).toLocaleDateString()};
+function avatarEl(p){const a=document.createElement('div');a.className='post-avatar';if(p&&p.avatar_url){const i=document.createElement('img');i.src=p.avatar_url;i.alt='';i.style.cssText='width:100%;height:100%;border-radius:50%;object-fit:cover';a.append(i)}else{a.style.cssText='background:linear-gradient(135deg,#9b5cff,#ff4fa3);color:white';a.textContent=kl.initials(kl.displayName(p))}return a}
+function needLogin(msg){showToast(msg||'Log in to join the conversation.');setTimeout(()=>location.href='auth.html?next=index.html',1100)}
+function paintLike(b,on){b.classList.toggle('liked',on);b.innerHTML=on?'<i data-lucide="heart" fill="currentColor"></i> Liked':'<i data-lucide="heart"></i> Like';refreshIcons()}
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+function card(post){
+ const c=document.createElement('article');c.className='post-card';c.dataset.category='following';c.dataset.postId='live-'+post.id;c.dataset.live=post.id;
+ const head=document.createElement('div');head.className='post-head';
+ const who=document.createElement('div');const mine=me&&post.author_id===me.id;const nm=document.createElement('a');nm.className='post-name';nm.textContent=kl.displayName(post.author);nm.href=mine?'profile.html':'profile.html?id='+post.author_id;nm.title='View '+nm.textContent+'\'s profile';nm.style.cssText='display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none';if(post.author&&post.author.is_verified){const vb=document.createElement('i');vb.setAttribute('data-lucide','badge-check');vb.style.cssText='width:15px;height:15px;color:var(--purple,#7c3aed);flex:none';vb.title='Verified student';nm.append(vb)}
+ const mt=document.createElement('div');mt.className='post-meta';mt.textContent=ago(post.created_at)+(post.author&&post.author.department?' · '+post.author.department:'');who.append(nm,mt);
+ head.append(avatarEl(post.author),who);
+ if(me&&post.author_id===me.id){const d=document.createElement('button');d.className='delete-post-btn';d.type='button';d.setAttribute('aria-label','Delete your post');d.innerHTML='<i data-lucide="trash-2"></i><span>Delete</span>';d.onclick=()=>del(post,c);head.append(d)}
+ else{const mm=document.createElement('div');mm.className='kl-post-mod-menu';const rb=document.createElement('button');rb.className='kl-mini-mod-btn';rb.type='button';rb.title='Report post';rb.setAttribute('aria-label','Report post');rb.innerHTML='<i data-lucide="flag"></i><span>Report</span>';rb.onclick=()=>kl.openReportModal({targetType:'post',targetId:post.id,label:'post by '+kl.displayName(post.author),onNeedLogin:()=>needLogin('Log in to report content.'),onSuccess:()=>showToast('Report submitted. A moderator will review it.')});mm.append(rb);if(me){const bb=document.createElement('button');bb.className='kl-mini-mod-btn danger';bb.type='button';bb.title='Block '+kl.displayName(post.author);bb.setAttribute('aria-label','Block user');bb.innerHTML='<i data-lucide="user-round-x"></i>';bb.onclick=async()=>{try{const ok=await kl.confirmBlock(post.author_id,kl.displayName(post.author),{onNeedLogin:()=>needLogin('Log in to block users.'),onSuccess:()=>{document.querySelectorAll('[data-author-id="'+post.author_id+'"]').forEach(el=>el.remove());showToast('User blocked. Their posts are now hidden.')}});if(!ok)return}catch(err){showToast(err.message||'Could not block user.')}};mm.append(bb)}head.append(mm)}
+ c.dataset.authorId=post.author_id;
+ c.append(head);
+ if(post.body){const p=document.createElement('p');p.className='post-copy';p.textContent=post.body;c.append(p)}
+ if(post.image_url){const i=document.createElement('img');i.className='post-media';i.src=post.image_url;i.alt='Image attached to the post';i.loading='lazy';i.style.cursor='zoom-in';i.title='Click to view or download';i.onclick=()=>{if(kl.openImageLightbox)kl.openImageLightbox(post.image_url)};c.append(i)}
+ const likes=post.post_likes?.[0]?.count||0,comments=post.comments?.[0]?.count||0;
+ const stats=document.createElement('div');stats.className='post-stats';stats.innerHTML='<span><i data-lucide="heart"></i> <b class="like-count"></b> reactions</span><span class="comment-count"></span>';
+ stats.querySelector('.like-count').textContent=likes;stats.querySelector('.comment-count').textContent=plural(comments,'comment');
+ const actions=document.createElement('div');actions.className='post-actions';actions.innerHTML='<button class="post-action like-btn"></button><button class="post-action" data-comment><i data-lucide="message-circle"></i> Comment</button><button class="post-action" data-share><i data-lucide="share-2"></i> Share</button><button class="post-action save-post-btn" data-save><i data-lucide="bookmark"></i> Save</button>';
+ c.append(stats,actions);
+ const lb=actions.querySelector('.like-btn');paintLike(lb,liked.has(post.id));lb.onclick=()=>like(post,c,lb);
+ actions.querySelector('[data-comment]').onclick=()=>openLive(post,c);
+ actions.querySelector('[data-share]').onclick=()=>sharePost(c);
+ const sv=actions.querySelector('[data-save]');syncSaveButton(sv,c);sv.onclick=()=>toggleSaved(sv,c);
+ return c;
+}
+async function like(post,c,b){
+ if(!me)return needLogin('Log in to like posts.');
+ const on=!liked.has(post.id),cnt=c.querySelector('.like-count'),bump=d=>cnt.textContent=Math.max(0,(+cnt.textContent||0)+d);
+ on?liked.add(post.id):liked.delete(post.id);paintLike(b,on);bump(on?1:-1);
+ const r=on?await kl.from('post_likes').insert({post_id:post.id}):await kl.from('post_likes').delete().eq('post_id',post.id).eq('user_id',me.id);
+ if(r.error&&r.error.code!=='23505'){on?liked.delete(post.id):liked.add(post.id);paintLike(b,!on);bump(on?-1:1);showToast('Could not update your like. Try again.')}
+}
+function syncSamplePosts(){
+ const liveCount=feed.querySelectorAll('.post-card:not([data-post-id^="sample-"])').length;
+ feed.querySelectorAll('.post-card[data-post-id^="sample-"]').forEach(el=>{
+  el.hidden=liveCount>0;
+  el.style.display=liveCount>0?'none':'';
+ });
+}
+async function del(post,c){
+ if(!confirm('Delete this post? This cannot be undone.'))return;
+ const {error}=await kl.from('posts').delete().eq('id',post.id);if(error)return showToast('Could not delete the post.');
+ c.remove();syncSamplePosts();const path=post.image_url&&post.image_url.split('/post-images/')[1];if(path)kl.storage.from('post-images').remove([decodeURIComponent(path)]);
+ showToast('Your post was deleted.');
+}
+let livePost=null,liveCard=null;
+async function openLive(post,c){
+ livePost=post;liveCard=c;activePostId='live:'+post.id;commentList.replaceChildren();
+ const msg=t=>{const e=document.createElement('div');e.className='post-empty';e.textContent=t;commentList.append(e)};
+ msg('Loading comments…');commentsModal.classList.add('open');
+ const {data,error}=await kl.from('comments').select('id,author_id,body,created_at,author:profiles!comments_author_id_fkey(display_name,first_name,last_name,is_verified)').eq('post_id',post.id).order('created_at');
+ if(activePostId!=='live:'+post.id)return;
+ commentList.replaceChildren();
+ if(error||!data.length)msg(error?'Could not load comments.':'No comments yet. Start the conversation.');
+ (data||[]).forEach(cm=>{const row=document.createElement('div');row.className='comment-item';row.style.cssText='display:flex;align-items:flex-start;justify-content:space-between;gap:8px';const left=document.createElement('div');left.style.minWidth='0';const n=document.createElement('a');n.href=(me&&cm.author_id===me.id)?'profile.html':'profile.html?id='+cm.author_id;n.style.cssText='display:inline-flex;align-items:center;gap:4px;font-weight:800;color:inherit;text-decoration:none';n.textContent=kl.displayName(cm.author);if(cm.author&&cm.author.is_verified){const vb=document.createElement('i');vb.setAttribute('data-lucide','badge-check');vb.style.cssText='width:13px;height:13px;color:var(--purple,#7c3aed);flex:none';n.append(vb)}const b=document.createElement('span');b.textContent=cm.body;left.append(n,b);row.append(left);if(!me||cm.author_id!==me.id){const rb=document.createElement('button');rb.type='button';rb.className='kl-mini-mod-btn';rb.title='Report comment';rb.setAttribute('aria-label','Report comment');rb.innerHTML='<i data-lucide="flag"></i>';rb.onclick=()=>kl.openReportModal({targetType:'comment',targetId:cm.id,label:'comment by '+kl.displayName(cm.author),onNeedLogin:()=>needLogin('Log in to report comments.'),onSuccess:()=>showToast('Comment report submitted.')});row.append(rb)}commentList.append(row)});refreshIcons();
+ const cc=c.querySelector('.comment-count');if(data&&cc)cc.textContent=plural(data.length,'comment');
+ if(me)setTimeout(()=>commentInput.focus(),80);
+}
+document.addEventListener('submit',async e=>{
+ if(e.target.id!=='commentForm'||!String(activePostId).startsWith('live:'))return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(!me)return needLogin('Log in to comment.');
+ const text=commentInput.value.trim();if(!text)return;
+ const {error}=await kl.from('comments').insert({post_id:livePost.id,body:text.slice(0,1000)});
+ if(error)return showToast(myProfile&&myProfile.is_suspended?'Your account is currently suspended.':'Could not post your comment.');
+ commentInput.value='';openLive(livePost,liveCard);
+},true);
+const oldBtn=$('#publishBtn'),btn=oldBtn.cloneNode(true);oldBtn.replaceWith(btn);
+btn.addEventListener('click',async()=>{
+ if(!me){closeCompose();return needLogin('Log in to share a post with campus.')}
+ if(myProfile&&myProfile.is_suspended){showToast('Your account is currently suspended and cannot create posts.');return}
+ const content=postText.value.trim();if(!content&&!selectedImage){showToast('Write something or add a photo first.');postText.focus();return}
+ btn.disabled=true;
+ try{
+  const image_url=selectedImage?await kl.uploadImage('post-images',selectedImage):null;
+  const {data,error}=await kl.from('posts').insert({body:content.slice(0,2000),image_url}).select(SEL).single();
+  if(error)throw error;
+  const c=card(data);feed.prepend(c);syncSamplePosts();refreshIcons();
+  postText.value='';postImage.value='';selectedImage='';mediaPreview.removeAttribute('src');mediaPreview.style.display='none';closeCompose();showToast('Your post is live on KabaLoop.');c.scrollIntoView({behavior:'smooth',block:'center'});
+ }catch(err){showToast('Could not publish: '+(err.message||'please try again'))}
+ finally{btn.disabled=false}
+});
+(async()=>{
+ me=await kl.user();
+ if(me){myProfile=await kl.getMyProfile();const {data}=await kl.from('post_likes').select('post_id').eq('user_id',me.id);(data||[]).forEach(r=>liked.add(r.post_id));if(myProfile&&myProfile.is_suspended){showToast('Your account is currently suspended. Posting, commenting and messaging are paused.')}}
+ const {data,error}=await kl.from('posts').select(SEL).order('created_at',{ascending:false}).limit(50);
+ if(error){console.warn('KabaLoop feed:',error.message);return}
+ data.slice().reverse().forEach(p=>feed.prepend(card(p)));syncSamplePosts();refreshIcons();
+})();
+})();
+</script>
+</body>
+</html>
