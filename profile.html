@@ -80,7 +80,23 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
 </style>
 <style id="kabaloop-compact-topbar">@media(max-width:400px){.topbar .actions{gap:6px}.topbar .iconbtn{width:35px;height:35px;flex:none}.topbar .brand{font-size:19px;gap:8px}}</style>
 <style id="kabaloop-grouped-sidebar">.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);width:17px;height:17px}.kl-sidebox .kl-group{margin:14px 0 5px 4px}.kl-sidebox .kl-group:first-child{margin-top:2px}.kl-sidebox .nav-link{padding-top:8px;padding-bottom:8px}</style>
-</head><body><div class="app"><header class="topbar"><a class="brand" href="index.html"><span class="mark">K</span><span>KABA<em>LOOP</em></span></a><label class="search"><i data-lucide="search"></i><input placeholder="Search people, posts, events..."></label><div class="actions"><a class="iconbtn" href="settings.html" aria-label="Settings" title="Settings" style="display:grid;place-items:center"><i data-lucide="settings-2"></i></a><button class="iconbtn" id="theme" aria-label="Toggle theme"><i data-lucide="moon"></i></button><a class="iconbtn" href="messages.html" aria-label="Messages" style="display:grid;place-items:center"><i data-lucide="mail"></i></a><a class="iconbtn notification-link" href="notifications.html" aria-label="Notifications" title="Notifications"><i data-lucide="bell"></i><span class="nav-notice-dot" aria-hidden="true"></span></a></div></header><div class="layout"><aside class="sidebar"><div class="sidebox kl-sidebox"><div class="label kl-group">Main</div><a class="nav-link" href="index.html"><i data-lucide="house"></i>Home feed</a><a class="nav-link" href="explore.html"><i data-lucide="compass"></i>Explore</a><a class="nav-link" href="messages.html"><i data-lucide="message-circle"></i>Messages</a><a class="nav-link" href="notifications.html"><i data-lucide="bell"></i>Notifications</a><div class="label kl-group">Community</div><a class="nav-link" href="communities.html"><i data-lucide="users-round"></i>Communities</a><a class="nav-link" href="people.html"><i data-lucide="users"></i>People</a><a class="nav-link" href="confessions.html"><i data-lucide="messages-square"></i>Cruise & confessions</a><a class="nav-link" href="events.html"><i data-lucide="calendar-days"></i>Campus events</a><a class="nav-link" href="marketplace.html"><i data-lucide="store"></i>Campus market</a><a class="nav-link" href="polls.html"><i data-lucide="chart-no-axes-column-increasing"></i>Campus polls</a><a class="nav-link" href="questions.html"><i data-lucide="message-circle-question"></i>Campus Q&A</a><div class="label kl-group">Study & growth</div><a class="nav-link" href="study-hub.html"><i data-lucide="graduation-cap"></i>Study hub</a><a class="nav-link" href="planner.html"><i data-lucide="calendar-check"></i>Study planner</a><a class="nav-link" href="opportunities.html"><i data-lucide="briefcase-business"></i>Opportunities</a><a class="nav-link" href="lost-found.html"><i data-lucide="package-search"></i>Lost & found</a><div class="label kl-group">You</div><a class="nav-link active" href="profile.html" aria-current="page"><i data-lucide="user-round"></i>My profile</a><a class="nav-link" href="saved.html"><i data-lucide="bookmark"></i>Saved posts</a><a class="nav-link" href="activity.html"><i data-lucide="chart-no-axes-combined"></i>My activity</a><a class="nav-link" href="creator-studio.html"><i data-lucide="clapperboard"></i>Creator studio</a><a class="nav-link" href="settings.html"><i data-lucide="settings-2"></i>Settings</a><div class="label kl-group">Help & safety</div><a class="nav-link" href="verification.html"><i data-lucide="badge-check"></i>Student verification</a><a class="nav-link" href="safety.html"><i data-lucide="shield-check"></i>Safety centre</a><a class="nav-link" href="help-desk.html"><i data-lucide="life-buoy"></i>Help desk</a><a class="nav-link" href="legal.html"><i data-lucide="scale"></i>Guidelines & legal</a><div class="promo"><b>Your campus. Your community.</b><p>Share ideas, discover activities and connect with people around you.</p><a href="auth.html">Create account</a></div></div></aside><main><section class="hero"><div class="eyebrow">Kogi State University, Kabba · Community</div><h1>Your profile</h1><p>Your place to introduce yourself, share your interests and connect with the KabaLoop community.</p></section><section class="card kl-profile-card">
+
+<style id="kl-profile-v48-polish">
+.kl-profile-avatar,.profile-avatar{border-radius:50%!important}
+.kl-avatar-edit{left:74px!important;bottom:2px!important}
+@media(max-width:700px){.kl-avatar-edit{left:64px!important;bottom:0!important}}
+.kl-avatar-edit[hidden],.kl-cover-edit[hidden],.kl-photo-actions[hidden],#klOwnSpaceCard[hidden],#klProfileComposeCard[hidden]{display:none!important}
+.kl-profile-post-foot button{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:var(--muted);font:700 11px Manrope,sans-serif;cursor:pointer;padding:6px 8px;border-radius:8px}
+.kl-profile-post-foot button:hover{background:rgba(124,58,237,.08);color:var(--purple)}
+.kl-profile-post-foot button.liked{color:#e83e91}
+.kl-profile-post-foot button svg{width:15px;height:15px}
+.kl-profile-post img{cursor:zoom-in}
+.kl-comment-modal-list{display:grid;gap:9px;max-height:45vh;overflow:auto;margin:10px 0 12px}
+.kl-comment-row{border:1px solid var(--line);background:var(--surface2);border-radius:11px;padding:9px 11px;font-size:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.kl-comment-row a{font-weight:800;color:var(--text);text-decoration:none}
+.kl-comment-row p{margin:3px 0 0;color:var(--text);line-height:1.45;overflow-wrap:anywhere}
+</style>
+</head><body><div class="app"><header class="topbar"><a class="brand" href="index.html"><span class="mark">K</span><span>KABA<em>LOOP</em></span></a><label class="search"><i data-lucide="search"></i><input placeholder="Search people, posts, events..."></label><div class="actions"><a class="iconbtn" href="settings.html" aria-label="Settings" title="Settings" style="display:grid;place-items:center"><i data-lucide="settings-2"></i></a><button class="iconbtn" id="theme" aria-label="Toggle theme"><i data-lucide="moon"></i></button><a class="iconbtn" href="messages.html" aria-label="Messages" style="display:grid;place-items:center"><i data-lucide="mail"></i></a><a class="iconbtn notification-link" href="notifications.html" aria-label="Notifications" title="Notifications"><i data-lucide="bell"></i><span class="nav-notice-dot" aria-hidden="true"></span></a></div></header><div class="layout"><aside class="sidebar"><div class="sidebox kl-sidebox"><div class="label kl-group">Main</div><a class="nav-link" href="index.html"><i data-lucide="house"></i>Home feed</a><a class="nav-link" href="explore.html"><i data-lucide="compass"></i>Explore</a><a class="nav-link" href="messages.html"><i data-lucide="message-circle"></i>Messages</a><a class="nav-link" href="notifications.html"><i data-lucide="bell"></i>Notifications</a><div class="label kl-group">Community</div><a class="nav-link" href="communities.html"><i data-lucide="users-round"></i>Communities</a><a class="nav-link" href="people.html"><i data-lucide="users"></i>People</a><a class="nav-link" href="confessions.html"><i data-lucide="messages-square"></i>Cruise & confessions</a><a class="nav-link" href="events.html"><i data-lucide="calendar-days"></i>Campus events</a><a class="nav-link" href="marketplace.html"><i data-lucide="store"></i>Campus market</a><a class="nav-link" href="polls.html"><i data-lucide="chart-no-axes-column-increasing"></i>Campus polls</a><a class="nav-link" href="questions.html"><i data-lucide="message-circle-question"></i>Campus Q&A</a><div class="label kl-group">Study & growth</div><a class="nav-link" href="study-hub.html"><i data-lucide="graduation-cap"></i>Study hub</a><a class="nav-link" href="planner.html"><i data-lucide="calendar-check"></i>Study planner</a><a class="nav-link" href="opportunities.html"><i data-lucide="briefcase-business"></i>Opportunities</a><a class="nav-link" href="lost-found.html"><i data-lucide="package-search"></i>Lost & found</a><div class="label kl-group">You</div><a class="nav-link active" href="profile.html" aria-current="page"><i data-lucide="user-round"></i>My profile</a><a class="nav-link" href="saved.html"><i data-lucide="bookmark"></i>Saved posts</a><a class="nav-link" href="activity.html"><i data-lucide="chart-no-axes-combined"></i>My activity</a><a class="nav-link" href="creator-studio.html"><i data-lucide="clapperboard"></i>Creator studio</a><a class="nav-link" href="settings.html"><i data-lucide="settings-2"></i>Settings</a><div class="label kl-group">Help & safety</div><a class="nav-link" href="verification.html"><i data-lucide="badge-check"></i>Student verification</a><a class="nav-link" href="safety.html"><i data-lucide="shield-check"></i>Safety centre</a><a class="nav-link" href="help-desk.html"><i data-lucide="life-buoy"></i>Help desk</a><a class="nav-link" href="legal.html"><i data-lucide="scale"></i>Guidelines & legal</a><div class="promo"><b>Your campus. Your community.</b><p>Share ideas, discover activities and connect with people around you.</p><a href="auth.html">Create account</a></div></div></aside><main><section class="card kl-profile-card">
 <div class="kl-cover-wrap"><div class="profile-cover" id="profileCover" aria-label="Profile cover image"></div><button class="kl-cover-edit" type="button" id="quickCoverButton" aria-label="Change cover photo" title="Change cover photo"><i data-lucide="image-plus"></i><span>Cover</span></button></div>
 <div class="kl-profile-body">
 <div class="kl-avatar-row">
@@ -150,9 +166,9 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
  const input=document.getElementById('quickAvatarUpload');
  const avatar=document.getElementById('profileAvatar');
  const open=()=>input.click();
- document.getElementById('quickAvatarButton').addEventListener('click',open);
- document.getElementById('quickAvatarLabel').addEventListener('click',open);
- input.addEventListener('change',()=>{
+ document.getElementById('quickAvatarButton').addEventListener('click',()=>document.getElementById('quickAvatarUpload').click());
+ document.getElementById('quickAvatarLabel').addEventListener('click',()=>document.getElementById('quickAvatarUpload').click());
+ if(!window.kl) input.addEventListener('change',()=>{
    const file=input.files&&input.files[0]; if(!file)return;
    if(!file.type.startsWith('image/')){alert('Please choose an image file.');input.value='';return;}
    if(file.size>2*1024*1024){alert('Please choose a profile photo under 2 MB.');input.value='';return;}
@@ -214,7 +230,24 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
   try{const url=await kl.uploadImage(bucket,f);const {error}=await kl.from('profiles').update({[field]:url}).eq('id',user.id);if(error)throw error;const d=read();d[field==='avatar_url'?'avatar':'cover']=url;write(d);}
   catch(e){alert('Could not save your '+label+' to your account: '+(e.message||'try again'))}};
  const qa=document.getElementById('quickAvatarUpload'),qc=document.getElementById('quickCoverUpload'),rm=document.getElementById('quickCoverRemove');
- qa&&qa.addEventListener('change',()=>up(qa,'avatars','avatar_url','profile photo'));
+ if(qa){const qaClone=qa.cloneNode(true);qa.replaceWith(qaClone);qaClone.addEventListener('change',async()=>{
+  const f=qaClone.files&&qaClone.files[0];if(!f)return;qaClone.value='';
+  if(!f.type.startsWith('image/')){alert('Please choose an image file.');return}
+  if(f.size>8*1024*1024){alert('Please choose an image under 8 MB.');return}
+  if(typeof kl.openAvatarCropper==='function'){
+   kl.openAvatarCropper(f,async(blob,dataUrl)=>{
+    await ready;const {user,read,write}=window.klProfile;
+    try{
+     const url=await kl.uploadImage('avatars',blob);
+     const {error}=await kl.from('profiles').update({avatar_url:url}).eq('id',user.id);
+     if(error)throw error;
+     const d=read();d.avatar=url;write(d);
+     const av=document.getElementById('profileAvatar');if(av){av.innerHTML='';const im=document.createElement('img');im.src=url;im.alt='Profile photo';av.appendChild(im)}
+     const t=document.getElementById('toast');if(t){t.textContent='Profile photo updated!';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
+    }catch(e){alert('Could not save your profile photo: '+(e.message||'try again'))}
+   });
+  }else{up(qaClone,'avatars','avatar_url','profile photo')}
+ })}
  qc&&qc.addEventListener('change',()=>up(qc,'covers','cover_url','cover photo'));
  rm&&rm.addEventListener('click',async()=>{await ready;await kl.from('profiles').update({cover_url:null}).eq('id',window.klProfile.user.id)});
 })();
@@ -299,13 +332,13 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
  if(viewingOther){
   document.title=nm+' | KabaLoop';
   if(editLink)editLink.remove();
-  if(photoActions)photoActions.hidden=true;
-  if(avatarEdit)avatarEdit.hidden=true;
-  if(coverEdit)coverEdit.hidden=true;
-  if(helper)helper.hidden=true;
-  if(ownSpace)ownSpace.hidden=true;
-  const heroTitle=document.querySelector('.hero h1');if(heroTitle)heroTitle.textContent=nm;
-  const heroP=document.querySelector('.hero p');if(heroP)heroP.textContent='Public profile on KabaLoop.';
+  if(photoActions)photoActions.remove();
+  if(avatarEdit)avatarEdit.remove();
+  if(coverEdit)coverEdit.remove();
+  if(helper)helper.remove();
+  if(ownSpace)ownSpace.remove();
+  const qaUp=document.getElementById('quickAvatarUpload');if(qaUp)qaUp.remove();
+  const qcUp=document.getElementById('quickCoverUpload');if(qcUp)qcUp.remove();
 
   const actions=document.createElement('div');
   actions.className='kl-visitor-actions';
@@ -377,41 +410,113 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
   });
  }
 
- // Live posts list for this profile
+ // Live posts list with Like, Comment, Share, Repost & Downloadable Lightbox
+ let likedSet=new Set();
+ if(me){const {data:lk}=await kl.from('post_likes').select('post_id').eq('user_id',me.id);(lk||[]).forEach(r=>likedSet.add(r.post_id))}
+ let postsCache=[];
+ const showToastMsg=msg=>{const t=$('toast');if(t){t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}};
+
+ async function openCommentsModal(post){
+  let wrap=document.getElementById('klProfCommentsModal');
+  if(wrap)wrap.remove();
+  wrap=document.createElement('div');
+  wrap.id='klProfCommentsModal';
+  wrap.className='kl-mod-backdrop open';
+  wrap.setAttribute('role','dialog');wrap.setAttribute('aria-modal','true');
+  wrap.innerHTML='<div class="kl-mod-dialog"><div class="kl-mod-head"><h3><i data-lucide="message-circle" style="width:17px;height:17px;color:var(--purple)"></i> Comments</h3><button type="button" class="kl-mod-close" id="klCmClose" aria-label="Close"><i data-lucide="x" style="width:16px;height:16px"></i></button></div><div class="kl-comment-modal-list" id="klCmList"><p class="helper">Loading comments…</p></div><form id="klCmForm" style="display:flex;gap:8px"><input id="klCmInput" maxlength="1000" placeholder="Write a comment..." style="flex:1;border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:10px;padding:10px 12px;font:600 12px Manrope,sans-serif;outline:none"><button type="submit" class="kl-mod-btn primary">Send</button></form></div>';
+  document.body.appendChild(wrap);icons();
+  const close=()=>wrap.remove();
+  wrap.querySelector('#klCmClose').onclick=close;
+  wrap.addEventListener('click',e=>{if(e.target===wrap)close()});
+  async function refresh(){
+   const {data,error}=await kl.from('comments').select('id,author_id,body,created_at,author:profiles!comments_author_id_fkey(display_name,first_name,last_name,is_verified)').eq('post_id',post.id).order('created_at');
+   const box=wrap.querySelector('#klCmList');
+   if(error||!data||!data.length){box.innerHTML='<p class="helper">'+(error?'Could not load comments.':'No comments yet. Start the conversation!')+'</p>';return}
+   box.innerHTML=data.map(cm=>{
+    const cn=kl.displayName(cm.author);
+    const vb=cm.author&&cm.author.is_verified?' <i data-lucide="badge-check" style="width:13px;height:13px;color:var(--purple);vertical-align:middle"></i>':'';
+    const rep=(!me||cm.author_id!==me.id)?`<button class="kl-mini-mod-btn" data-cm-rep="${esc(cm.id)}" type="button" title="Report comment"><i data-lucide="flag"></i></button>`:'';
+    return `<div class="kl-comment-row"><div style="min-width:0"><a href="${me&&cm.author_id===me.id?'profile.html':'profile.html?id='+esc(cm.author_id)}">${esc(cn)}${vb}</a><p>${esc(cm.body)}</p></div>${rep}</div>`;
+   }).join('');
+   box.querySelectorAll('[data-cm-rep]').forEach(b=>b.onclick=()=>kl.openReportModal&&kl.openReportModal({targetType:'comment',targetId:b.dataset.cmRep,label:'comment',onSuccess:()=>showToastMsg('Comment reported.')}));
+   icons();
+  }
+  await refresh();
+  wrap.querySelector('#klCmForm').onsubmit=async e=>{
+   e.preventDefault();
+   if(!me){location.href='auth.html?next='+encodeURIComponent(location.pathname.split('/').pop()+location.search);return}
+   const inp=wrap.querySelector('#klCmInput'),body=inp.value.trim();if(!body)return;
+   const {error}=await kl.from('comments').insert({post_id:post.id,body:body.slice(0,1000)});
+   if(error){showToastMsg('Could not post comment.');return}
+   inp.value='';await refresh();await loadPosts();
+  };
+ }
+
  async function loadPosts(){
   const card=$('klProfilePostsCard'),list=$('klProfilePostsList');
   card.hidden=false;
   $('klProfilePostsTitle').textContent=viewingOther?(nm+"'s posts"):'Your posts';
   const {data,error}=await kl.from('posts').select('id,author_id,body,image_url,created_at,post_likes(count),comments(count)').eq('author_id',targetId).is('removed_at',null).order('created_at',{ascending:false}).limit(30);
   if(error){list.innerHTML='<p class="helper">Could not load posts.</p>';return}
-  const rows=data||[];
-  $('klProfilePostsCount').textContent=rows.length+' post'+(rows.length===1?'':'s');
-  if(!rows.length){
+  postsCache=data||[];
+  $('klProfilePostsCount').textContent=postsCache.length+' post'+(postsCache.length===1?'':'s');
+  if(!postsCache.length){
    list.innerHTML='<p class="helper">'+(viewingOther?'No posts shared yet.':'You have not posted yet. Share your first update above!')+'</p>';
    return;
   }
-  list.innerHTML=rows.map(post=>{
+  list.innerHTML=postsCache.map(post=>{
    const safeImg=post.image_url&&typeof kl.safeUrl==='function'?kl.safeUrl(post.image_url,false):'';
    const likes=post.post_likes?.[0]?.count||0,cmts=post.comments?.[0]?.count||0;
+   const isLiked=likedSet.has(post.id);
    const mine=me&&post.author_id===me.id;
-   return `<article class="kl-profile-post" data-pid="${esc(post.id)}"><div class="kl-profile-post-head"><span>${esc(ago(post.created_at))}</span>${mine?`<button class="kl-mini-mod-btn danger" data-prof-del="${esc(post.id)}" data-prof-img="${esc(post.image_url||'')}" type="button"><i data-lucide="trash-2"></i> Delete</button>`:`<button class="kl-mini-mod-btn" data-prof-rep="${esc(post.id)}" type="button"><i data-lucide="flag"></i> Report</button>`}</div>${post.body?`<p class="kl-profile-post-body">${esc(post.body)}</p>`:''}${safeImg?`<img src="${esc(safeImg)}" alt="Post image" loading="lazy">`:''}<div class="kl-profile-post-foot"><span><i data-lucide="heart"></i> ${likes}</span><span><i data-lucide="message-circle"></i> ${cmts}</span></div></article>`;
+   return `<article class="kl-profile-post" data-pid="${esc(post.id)}"><div class="kl-profile-post-head"><span>${esc(ago(post.created_at))}</span>${mine?`<button class="kl-mini-mod-btn danger" data-prof-del="${esc(post.id)}" data-prof-img="${esc(post.image_url||'')}" type="button"><i data-lucide="trash-2"></i> Delete</button>`:`<button class="kl-mini-mod-btn" data-prof-rep="${esc(post.id)}" type="button"><i data-lucide="flag"></i> Report</button>`}</div>${post.body?`<p class="kl-profile-post-body">${esc(post.body)}</p>`:''}${safeImg?`<img src="${esc(safeImg)}" alt="Post image" loading="lazy" data-prof-img-open="${esc(safeImg)}" title="Click to view or download">`:''}<div class="kl-profile-post-foot"><button type="button" class="${isLiked?'liked':''}" data-prof-like="${esc(post.id)}"><i data-lucide="heart"${isLiked?' fill="currentColor"':''}></i> <b>${likes}</b></button><button type="button" data-prof-comment="${esc(post.id)}"><i data-lucide="message-circle"></i> <b>${cmts}</b></button><button type="button" data-prof-repost="${esc(post.id)}"><i data-lucide="repeat-2"></i> Repost</button><button type="button" data-prof-share="${esc(post.id)}"><i data-lucide="share-2"></i> Share</button></div></article>`;
   }).join('');
   icons();
  }
 
  $('klProfilePostsList').addEventListener('click',async e=>{
+  const imgOpen=e.target.closest('[data-prof-img-open]');
+  if(imgOpen&&kl.openImageLightbox){kl.openImageLightbox(imgOpen.dataset.profImgOpen);return}
+  const lk=e.target.closest('[data-prof-like]');
+  if(lk){
+   if(!me){location.href='auth.html?next='+encodeURIComponent(location.pathname.split('/').pop()+location.search);return}
+   const pid=lk.dataset.profLike,on=!likedSet.has(pid);
+   const r=on?await kl.from('post_likes').insert({post_id:pid}):await kl.from('post_likes').delete().eq('post_id',pid).eq('user_id',me.id);
+   if(r.error&&r.error.code!=='23505'){showToastMsg('Could not update like.');return}
+   on?likedSet.add(pid):likedSet.delete(pid);
+   await loadPosts();return;
+  }
+  const cm=e.target.closest('[data-prof-comment]');
+  if(cm){const post=postsCache.find(x=>x.id===cm.dataset.profComment);if(post)openCommentsModal(post);return}
+  const rp=e.target.closest('[data-prof-repost]');
+  if(rp){
+   if(!me){location.href='auth.html?next='+encodeURIComponent(location.pathname.split('/').pop()+location.search);return}
+   const post=postsCache.find(x=>x.id===rp.dataset.profRepost);if(!post)return;
+   if(!confirm('Repost this from '+nm+' to your profile and the Home feed?'))return;
+   const quoted='Reposted from '+nm+':\n'+(post.body||'');
+   const {error}=await kl.from('posts').insert({body:quoted.slice(0,2000),image_url:post.image_url||null});
+   if(error){showToastMsg('Could not repost.');return}
+   showToastMsg('Reposted to your profile!');await loadStats();if(!viewingOther)await loadPosts();return;
+  }
+  const sh=e.target.closest('[data-prof-share]');
+  if(sh){
+   const url=location.origin+location.pathname+(viewingOther?'?id='+targetId:'?id='+targetId);
+   if(navigator.share){navigator.share({title:nm+' on KabaLoop',url}).catch(()=>{})}
+   else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>showToastMsg('Profile link copied!')).catch(()=>showToastMsg(url))}
+   return;
+  }
   const del=e.target.closest('[data-prof-del]');
   const rep=e.target.closest('[data-prof-rep]');
   if(del){
    if(!confirm('Delete this post? This cannot be undone.'))return;
    const {error}=await kl.from('posts').delete().eq('id',del.dataset.profDel);
-   if(error){alert('Could not delete post.');return}
+   if(error){showToastMsg('Could not delete post.');return}
    const img=del.dataset.profImg;const path=img&&img.split('/post-images/')[1];
    if(path)kl.storage.from('post-images').remove([decodeURIComponent(path)]);
    await loadStats();await loadPosts();
   }
   if(rep&&kl.openReportModal){
-   kl.openReportModal({targetType:'post',targetId:rep.dataset.profRep,label:'post by '+nm,onSuccess:()=>{const t=$('toast');if(t){t.textContent='Report submitted.';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}}});
+   kl.openReportModal({targetType:'post',targetId:rep.dataset.profRep,label:'post by '+nm,onSuccess:()=>showToastMsg('Report submitted.')});
   }
  });
 

@@ -686,7 +686,7 @@ function card(post){
  c.dataset.authorId=post.author_id;
  c.append(head);
  if(post.body){const p=document.createElement('p');p.className='post-copy';p.textContent=post.body;c.append(p)}
- if(post.image_url){const i=document.createElement('img');i.className='post-media';i.src=post.image_url;i.alt='Image attached to the post';i.loading='lazy';c.append(i)}
+ if(post.image_url){const i=document.createElement('img');i.className='post-media';i.src=post.image_url;i.alt='Image attached to the post';i.loading='lazy';i.style.cursor='zoom-in';i.title='Click to view or download';i.onclick=()=>{if(kl.openImageLightbox)kl.openImageLightbox(post.image_url)};c.append(i)}
  const likes=post.post_likes?.[0]?.count||0,comments=post.comments?.[0]?.count||0;
  const stats=document.createElement('div');stats.className='post-stats';stats.innerHTML='<span><i data-lucide="heart"></i> <b class="like-count"></b> reactions</span><span class="comment-count"></span>';
  stats.querySelector('.like-count').textContent=likes;stats.querySelector('.comment-count').textContent=plural(comments,'comment');
