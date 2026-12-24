@@ -151,6 +151,28 @@
       .subscribe();
   });
 
+  // Show an Admin Console sidebar link ONLY for verified administrators.
+  // Real access control is strictly enforced by Supabase RLS and RPCs.
+  function injectAdminLink() {
+    if (document.getElementById('kl-admin-nav-link')) return;
+    var sidebox = document.querySelector('.kl-sidebox, .sidebar .sidebox');
+    if (!sidebox) return;
+    var a = document.createElement('a');
+    a.id = 'kl-admin-nav-link';
+    a.className = 'nav-link';
+    a.href = 'admin.html';
+    if (/admin\.html$/i.test(location.pathname)) a.classList.add('active');
+    a.innerHTML = '<i data-lucide="shield-alert"></i>Admin console';
+    var legal = sidebox.querySelector('a[href="legal.html"]');
+    if (legal && legal.parentNode) legal.parentNode.insertBefore(a, legal.nextSibling);
+    else sidebox.appendChild(a);
+    if (window.lucide) window.lucide.createIcons();
+  }
+  kl.auth.getSession().then(function (r) {
+    if (!r.data.session) return;
+    kl.isAdmin().then(function (ok) { if (ok) injectAdminLink(); }).catch(function () {});
+  });
+
   window.klSignOut = function () {
     return kl.auth.signOut().then(function () { location.href = 'auth.html'; });
   };
