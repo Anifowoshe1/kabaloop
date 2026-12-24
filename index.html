@@ -664,10 +664,11 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
   </script>
 <script id="kabaloop-compose-query-handler">if(new URLSearchParams(location.search).get('compose')==='1'){window.addEventListener('DOMContentLoaded',()=>{const trigger=document.querySelector('[data-open-compose]');if(trigger)trigger.click();});}</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
 <script src="js/kl-supabase.js"></script>
+<script src="js/kl-moderation.js"></script>
 <script id="kabaloop-live-feed">
 (()=>{
 if(!window.kl)return;
-const feed=$('#feed');let me=null;const liked=new Set();
+const feed=$('#feed');let me=null;let myProfile=null;const liked=new Set();
 const SEL='id,body,image_url,created_at,author_id,author:profiles!posts_author_id_fkey(display_name,first_name,last_name,avatar_url,department),post_likes(count),comments(count)';
 const ago=t=>{const s=(Date.now()-new Date(t))/1000;if(s<60)return 'Just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';if(s<604800)return Math.floor(s/86400)+' d ago';return new Date(t).toLocaleDateString()};
 function avatarEl(p){const a=document.createElement('div');a.className='post-avatar';if(p&&p.avatar_url){const i=document.createElement('img');i.src=p.avatar_url;i.alt='';i.style.cssText='width:100%;height:100%;border-radius:50%;object-fit:cover';a.append(i)}else{a.style.cssText='background:linear-gradient(135deg,#9b5cff,#ff4fa3);color:white';a.textContent=kl.initials(kl.displayName(p))}return a}
@@ -681,6 +682,8 @@ function card(post){
  const mt=document.createElement('div');mt.className='post-meta';mt.textContent=ago(post.created_at)+(post.author&&post.author.department?' · '+post.author.department:'');who.append(nm,mt);
  head.append(avatarEl(post.author),who);
  if(me&&post.author_id===me.id){const d=document.createElement('button');d.className='delete-post-btn';d.type='button';d.setAttribute('aria-label','Delete your post');d.innerHTML='<i data-lucide="trash-2"></i><span>Delete</span>';d.onclick=()=>del(post,c);head.append(d)}
+ else{const mm=document.createElement('div');mm.className='kl-post-mod-menu';const rb=document.createElement('button');rb.className='kl-mini-mod-btn';rb.type='button';rb.title='Report post';rb.setAttribute('aria-label','Report post');rb.innerHTML='<i data-lucide="flag"></i><span>Report</span>';rb.onclick=()=>kl.openReportModal({targetType:'post',targetId:post.id,label:'post by '+kl.displayName(post.author),onNeedLogin:()=>needLogin('Log in to report content.'),onSuccess:()=>showToast('Report submitted. A moderator will review it.')});mm.append(rb);if(me){const bb=document.createElement('button');bb.className='kl-mini-mod-btn danger';bb.type='button';bb.title='Block '+kl.displayName(post.author);bb.setAttribute('aria-label','Block user');bb.innerHTML='<i data-lucide="user-round-x"></i>';bb.onclick=async()=>{try{const ok=await kl.confirmBlock(post.author_id,kl.displayName(post.author),{onNeedLogin:()=>needLogin('Log in to block users.'),onSuccess:()=>{document.querySelectorAll('[data-author-id="'+post.author_id+'"]').forEach(el=>el.remove());showToast('User blocked. Their posts are now hidden.')}});if(!ok)return}catch(err){showToast(err.message||'Could not block user.')}};mm.append(bb)}head.append(mm)}
+ c.dataset.authorId=post.author_id;
  c.append(head);
  if(post.body){const p=document.createElement('p');p.className='post-copy';p.textContent=post.body;c.append(p)}
  if(post.image_url){const i=document.createElement('img');i.className='post-media';i.src=post.image_url;i.alt='Image attached to the post';i.loading='lazy';c.append(i)}
@@ -713,11 +716,11 @@ async function openLive(post,c){
  livePost=post;liveCard=c;activePostId='live:'+post.id;commentList.replaceChildren();
  const msg=t=>{const e=document.createElement('div');e.className='post-empty';e.textContent=t;commentList.append(e)};
  msg('Loading comments…');commentsModal.classList.add('open');
- const {data,error}=await kl.from('comments').select('id,body,created_at,author:profiles!comments_author_id_fkey(display_name,first_name,last_name)').eq('post_id',post.id).order('created_at');
+ const {data,error}=await kl.from('comments').select('id,author_id,body,created_at,author:profiles!comments_author_id_fkey(display_name,first_name,last_name)').eq('post_id',post.id).order('created_at');
  if(activePostId!=='live:'+post.id)return;
  commentList.replaceChildren();
  if(error||!data.length)msg(error?'Could not load comments.':'No comments yet. Start the conversation.');
- (data||[]).forEach(cm=>{const row=document.createElement('div');row.className='comment-item';const n=document.createElement('strong');n.textContent=kl.displayName(cm.author);const b=document.createElement('span');b.textContent=cm.body;row.append(n,b);commentList.append(row)});
+ (data||[]).forEach(cm=>{const row=document.createElement('div');row.className='comment-item';row.style.cssText='display:flex;align-items:flex-start;justify-content:space-between;gap:8px';const left=document.createElement('div');left.style.minWidth='0';const n=document.createElement('strong');n.textContent=kl.displayName(cm.author);const b=document.createElement('span');b.textContent=cm.body;left.append(n,b);row.append(left);if(!me||cm.author_id!==me.id){const rb=document.createElement('button');rb.type='button';rb.className='kl-mini-mod-btn';rb.title='Report comment';rb.setAttribute('aria-label','Report comment');rb.innerHTML='<i data-lucide="flag"></i>';rb.onclick=()=>kl.openReportModal({targetType:'comment',targetId:cm.id,label:'comment by '+kl.displayName(cm.author),onNeedLogin:()=>needLogin('Log in to report comments.'),onSuccess:()=>showToast('Comment report submitted.')});row.append(rb)}commentList.append(row)});refreshIcons();
  const cc=c.querySelector('.comment-count');if(data&&cc)cc.textContent=plural(data.length,'comment');
  if(me)setTimeout(()=>commentInput.focus(),80);
 }
@@ -727,12 +730,13 @@ document.addEventListener('submit',async e=>{
  if(!me)return needLogin('Log in to comment.');
  const text=commentInput.value.trim();if(!text)return;
  const {error}=await kl.from('comments').insert({post_id:livePost.id,body:text.slice(0,1000)});
- if(error)return showToast('Could not post your comment.');
+ if(error)return showToast(myProfile&&myProfile.is_suspended?'Your account is currently suspended.':'Could not post your comment.');
  commentInput.value='';openLive(livePost,liveCard);
 },true);
 const oldBtn=$('#publishBtn'),btn=oldBtn.cloneNode(true);oldBtn.replaceWith(btn);
 btn.addEventListener('click',async()=>{
  if(!me){closeCompose();return needLogin('Log in to share a post with campus.')}
+ if(myProfile&&myProfile.is_suspended){showToast('Your account is currently suspended and cannot create posts.');return}
  const content=postText.value.trim();if(!content&&!selectedImage){showToast('Write something or add a photo first.');postText.focus();return}
  btn.disabled=true;
  try{
@@ -746,7 +750,7 @@ btn.addEventListener('click',async()=>{
 });
 (async()=>{
  me=await kl.user();
- if(me){const {data}=await kl.from('post_likes').select('post_id').eq('user_id',me.id);(data||[]).forEach(r=>liked.add(r.post_id))}
+ if(me){myProfile=await kl.getMyProfile();const {data}=await kl.from('post_likes').select('post_id').eq('user_id',me.id);(data||[]).forEach(r=>liked.add(r.post_id));if(myProfile&&myProfile.is_suspended){showToast('Your account is currently suspended. Posting, commenting and messaging are paused.')}}
  const {data,error}=await kl.from('posts').select(SEL).order('created_at',{ascending:false}).limit(50);
  if(error){console.warn('KabaLoop feed:',error.message);return}
  data.slice().reverse().forEach(p=>feed.prepend(card(p)));refreshIcons();
