@@ -98,7 +98,22 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
 </style>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-</head><body><div class="app"><header class="topbar"><a class="brand" href="index.html"><span class="mark" style="background:transparent!important;padding:0!important;box-shadow:none!important;overflow:hidden"><img src="assets/kabaloop-logo.png" alt="KabaLoop" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit"></span><span>KABA<em>LOOP</em></span></a><label class="search"><i data-lucide="search"></i><input placeholder="Search people, posts, events..."></label><div class="actions"><a class="iconbtn" href="settings.html" aria-label="Settings" title="Settings" style="display:grid;place-items:center"><i data-lucide="settings-2"></i></a><button class="iconbtn" id="theme" aria-label="Toggle theme"><i data-lucide="moon"></i></button><a class="iconbtn" href="messages.html" aria-label="Messages" style="display:grid;place-items:center"><i data-lucide="mail"></i></a><a class="iconbtn notification-link" href="notifications.html" aria-label="Notifications" title="Notifications"><i data-lucide="bell"></i><span class="nav-notice-dot" aria-hidden="true"></span></a></div></header><div class="layout"><aside class="sidebar"><div class="sidebox kl-sidebox"><div class="label kl-group">Main</div><a class="nav-link" href="index.html"><i data-lucide="house"></i>Home feed</a><a class="nav-link" href="explore.html"><i data-lucide="compass"></i>Explore</a><a class="nav-link" href="messages.html"><i data-lucide="message-circle"></i>Messages</a><a class="nav-link" href="notifications.html"><i data-lucide="bell"></i>Notifications</a><div class="label kl-group">Community</div><a class="nav-link" href="communities.html"><i data-lucide="users-round"></i>Communities</a><a class="nav-link" href="people.html"><i data-lucide="users"></i>People</a><a class="nav-link" href="confessions.html"><i data-lucide="messages-square"></i>Cruise & confessions</a><a class="nav-link" href="events.html"><i data-lucide="calendar-days"></i>Campus events</a><a class="nav-link" href="marketplace.html"><i data-lucide="store"></i>Campus market</a><a class="nav-link" href="polls.html"><i data-lucide="chart-no-axes-column-increasing"></i>Campus polls</a><a class="nav-link" href="questions.html"><i data-lucide="message-circle-question"></i>Campus Q&A</a><div class="label kl-group">Study & growth</div><a class="nav-link" href="study-hub.html"><i data-lucide="graduation-cap"></i>Study hub</a><a class="nav-link" href="planner.html"><i data-lucide="calendar-check"></i>Study planner</a><a class="nav-link" href="opportunities.html"><i data-lucide="briefcase-business"></i>Opportunities</a><a class="nav-link" href="lost-found.html"><i data-lucide="package-search"></i>Lost & found</a><div class="label kl-group">You</div><a class="nav-link active" href="profile.html" aria-current="page"><i data-lucide="user-round"></i>My profile</a><a class="nav-link" href="saved.html"><i data-lucide="bookmark"></i>Saved posts</a><a class="nav-link" href="activity.html"><i data-lucide="chart-no-axes-combined"></i>My activity</a><a class="nav-link" href="creator-studio.html"><i data-lucide="clapperboard"></i>Creator studio</a><a class="nav-link" href="settings.html"><i data-lucide="settings-2"></i>Settings</a><div class="label kl-group">Help & safety</div><a class="nav-link" href="verification.html"><i data-lucide="badge-check"></i>Student verification</a><a class="nav-link" href="safety.html"><i data-lucide="shield-check"></i>Safety centre</a><a class="nav-link" href="help-desk.html"><i data-lucide="life-buoy"></i>Help desk</a><a class="nav-link" href="legal.html"><i data-lucide="scale"></i>Guidelines & legal</a><div class="promo"><b>Your campus. Your community.</b><p>Share ideas, discover activities and connect with people around you.</p><a href="auth.html">Create account</a></div></div></aside><main><section class="card kl-profile-card">
+
+<style id="kl-v52-profile-clean">
+.kl-photo-actions,.kl-avatar-edit,.kl-cover-edit,.kl-photo-helper,.helper{display:none!important}
+a[href="edit-profile.html"]{display:none!important}
+body.kl-is-own-profile a[href="edit-profile.html"]{display:inline-flex!important}
+</style>
+<style>html.kl-viewing-other a[href="edit-profile.html"],html.kl-viewing-other [data-own-only]{display:none!important}</style>
+<script id="kl-v56-profile-guard">
+(function(){
+  var p = new URLSearchParams(location.search);
+  if (p.get('id')) {
+    document.documentElement.classList.add('kl-viewing-other');
+  }
+})();
+</script>
+</head><body><div class="app"><header class="topbar"><a class="brand" href="index.html"><span class="mark" style="background:transparent!important;padding:0!important;box-shadow:none!important;overflow:hidden"><img src="assets/kabaloop-logo.png" alt="KabaLoop" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit"></span><span>KABA<em>LOOP</em></span></a><label class="search"><i data-lucide="search"></i><input placeholder="Search people, posts, events..."></label><div class="actions"><button class="iconbtn" id="theme" aria-label="Toggle theme"><i data-lucide="moon"></i></button><a class="iconbtn notification-link" href="notifications.html" aria-label="Notifications" title="Notifications"><i data-lucide="bell"></i><span class="nav-notice-dot" aria-hidden="true"></span></a></div></header><div class="layout"><aside class="sidebar"><div class="sidebox kl-sidebox"><div class="label kl-group">Main</div><a class="nav-link" href="index.html"><i data-lucide="house"></i>Home feed</a><a class="nav-link" href="explore.html"><i data-lucide="compass"></i>Explore</a><a class="nav-link" href="messages.html"><i data-lucide="message-circle"></i>Messages</a><a class="nav-link" href="notifications.html"><i data-lucide="bell"></i>Notifications</a><div class="label kl-group">Community</div><a class="nav-link" href="communities.html"><i data-lucide="users-round"></i>Communities</a><a class="nav-link" href="people.html"><i data-lucide="users"></i>People</a><a class="nav-link" href="confessions.html"><i data-lucide="messages-square"></i>Cruise & confessions</a><a class="nav-link" href="events.html"><i data-lucide="calendar-days"></i>Campus events</a><a class="nav-link" href="marketplace.html"><i data-lucide="store"></i>Campus market</a><a class="nav-link" href="polls.html"><i data-lucide="chart-no-axes-column-increasing"></i>Campus polls</a><a class="nav-link" href="questions.html"><i data-lucide="message-circle-question"></i>Campus Q&A</a><div class="label kl-group">Study & growth</div><a class="nav-link" href="study-hub.html"><i data-lucide="graduation-cap"></i>Study hub</a><a class="nav-link" href="planner.html"><i data-lucide="calendar-check"></i>Study planner</a><a class="nav-link" href="opportunities.html"><i data-lucide="briefcase-business"></i>Opportunities</a><a class="nav-link" href="lost-found.html"><i data-lucide="package-search"></i>Lost & found</a><div class="label kl-group">You</div><a class="nav-link active" href="profile.html" aria-current="page"><i data-lucide="user-round"></i>My profile</a><a class="nav-link" href="saved.html"><i data-lucide="bookmark"></i>Saved posts</a><a class="nav-link" href="activity.html"><i data-lucide="chart-no-axes-combined"></i>My activity</a><a class="nav-link" href="creator-studio.html"><i data-lucide="clapperboard"></i>Creator studio</a><a class="nav-link" href="settings.html"><i data-lucide="settings-2"></i>Settings</a><div class="label kl-group">Help & safety</div><a class="nav-link" href="verification.html"><i data-lucide="badge-check"></i>Student verification</a><a class="nav-link" href="safety.html"><i data-lucide="shield-check"></i>Safety centre</a><a class="nav-link" href="help-desk.html"><i data-lucide="life-buoy"></i>Help desk</a><a class="nav-link" href="legal.html"><i data-lucide="scale"></i>Guidelines & legal</a><div class="promo"><b>Your campus. Your community.</b><p>Share ideas, discover activities and connect with people around you.</p><a href="auth.html">Create account</a></div></div></aside><main><section class="card kl-profile-card">
 <div class="kl-cover-wrap"><div class="profile-cover" id="profileCover" aria-label="Profile cover image"></div><button class="kl-cover-edit" type="button" id="quickCoverButton" aria-label="Change cover photo" title="Change cover photo"><i data-lucide="image-plus"></i><span>Cover</span></button></div>
 <div class="kl-profile-body">
 <div class="kl-avatar-row">
@@ -119,7 +134,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
 <input id="quickAvatarUpload" type="file" accept="image/*" hidden>
 <input id="quickCoverUpload" type="file" accept="image/*" hidden>
 </div>
-<p class="helper">Your profile photo is the main picture people see beside your posts and comments. The cover photo is an optional banner across the top of your profile.</p>
+
 </div></section>
 <style id="kl-profile-v47">
 .kl-verified-badge{display:inline-flex;align-items:center;justify-content:center;color:var(--purple);vertical-align:middle;margin-left:5px}
@@ -267,8 +282,15 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
  const paramId=params.get('id');
  const UUID_RE=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
  const viewingOther=!!(paramId&&UUID_RE.test(paramId)&&(!me||paramId!==me.id));
- const targetId=viewingOther?paramId:(me?me.id:null);
- if(!targetId)return;
+ if(!me){
+  const mainEl=document.querySelector('main');
+  if(mainEl)mainEl.innerHTML='<section class="card" style="text-align:center;padding:38px 22px"><div style="width:56px;height:56px;border-radius:16px;background:rgba(124,58,237,.12);color:var(--purple,#7c3aed);display:grid;place-items:center;margin:0 auto 14px"><i data-lucide="lock"></i></div><h2 class="section" style="margin:0 0 8px">Sign in to view member profiles</h2><p class="copy" style="max-width:360px;margin:0 auto 18px">Member profiles are private to the KabaLoop community. Log in or create an account to view profiles and connect.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="primary" href="auth.html?next='+encodeURIComponent(location.pathname.split('/').pop()+location.search)+'">Log in to KabaLoop</a></div></section>';
+  if(window.lucide)window.lucide.createIcons();
+  return;
+ }
+ const targetId=viewingOther?paramId:me.id;
+ document.body.classList.toggle('kl-is-own-profile',!viewingOther&&targetId===me.id);
+ if(viewingOther){document.querySelectorAll('a[href="edit-profile.html"]').forEach(el=>el.remove());}
 
  const {data:prof,error:perr}=await kl.from('profiles').select('*').eq('id',targetId).maybeSingle();
  if(perr||!prof){
@@ -471,7 +493,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
    const likes=post.post_likes?.[0]?.count||0,cmts=post.comments?.[0]?.count||0;
    const isLiked=likedSet.has(post.id);
    const mine=me&&post.author_id===me.id;
-   return `<article class="kl-profile-post" data-pid="${esc(post.id)}"><div class="kl-profile-post-head"><span>${esc(ago(post.created_at))}</span>${mine?`<button class="kl-mini-mod-btn danger" data-prof-del="${esc(post.id)}" data-prof-img="${esc(post.image_url||'')}" type="button"><i data-lucide="trash-2"></i> Delete</button>`:`<button class="kl-mini-mod-btn" data-prof-rep="${esc(post.id)}" type="button"><i data-lucide="flag"></i> Report</button>`}</div>${post.body?`<p class="kl-profile-post-body">${esc(post.body)}</p>`:''}${safeImg?`<img src="${esc(safeImg)}" alt="Post image" loading="lazy" data-prof-img-open="${esc(safeImg)}" title="Click to view or download">`:''}<div class="kl-profile-post-foot"><button type="button" class="${isLiked?'liked':''}" data-prof-like="${esc(post.id)}"><i data-lucide="heart"${isLiked?' fill="currentColor"':''}></i> <b>${likes}</b></button><button type="button" data-prof-comment="${esc(post.id)}"><i data-lucide="message-circle"></i> <b>${cmts}</b></button><button type="button" data-prof-repost="${esc(post.id)}"><i data-lucide="repeat-2"></i> Repost</button><button type="button" data-prof-share="${esc(post.id)}"><i data-lucide="share-2"></i> Share</button></div></article>`;
+   return `<article class="kl-profile-post" data-pid="${esc(post.id)}"><div class="kl-profile-post-head"><span>${esc(ago(post.created_at))}</span>${mine?`<button class="kl-mini-mod-btn danger" data-prof-del="${esc(post.id)}" data-prof-img="${esc(post.image_url||'')}" type="button"><i data-lucide="trash-2"></i> Delete</button>`:`<button class="kl-mini-mod-btn" data-prof-rep="${esc(post.id)}" type="button"><i data-lucide="flag"></i> Report</button>`}</div>${post.body?`<p class="kl-profile-post-body">${esc(post.body)}</p>`:''}${safeImg?(kl.isVideoUrl&&kl.isVideoUrl(safeImg)?`<video src="${esc(safeImg)}" controls playsinline preload="metadata" style="width:100%;max-height:420px;border-radius:12px;background:#000;margin-top:8px"></video>`:`<img src="${esc(safeImg)}" alt="Post image" loading="lazy" data-prof-img-open="${esc(safeImg)}" title="Click to view or download">`):''}<div class="kl-profile-post-foot"><button type="button" class="${isLiked?'liked':''}" data-prof-like="${esc(post.id)}"><i data-lucide="heart"${isLiked?' fill="currentColor"':''}></i> <b>${likes}</b></button><button type="button" data-prof-comment="${esc(post.id)}"><i data-lucide="message-circle"></i> <b>${cmts}</b></button><button type="button" data-prof-repost="${esc(post.id)}"><i data-lucide="repeat-2"></i> Repost</button><button type="button" data-prof-share="${esc(post.id)}"><i data-lucide="share-2"></i> Share</button></div></article>`;
   }).join('');
   icons();
  }
@@ -526,5 +548,11 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
  await loadStats();
  await loadPosts();
 })();
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.kl-photo-actions,.kl-avatar-edit,.kl-cover-edit,.kl-photo-helper').forEach(function(el){el.remove();});
+});
 </script>
 </body></html>

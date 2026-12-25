@@ -353,9 +353,8 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
       <label class="top-search"><span class="search-icon"><i data-lucide="search"></i></span><input type="search" placeholder="Search people, posts, events..." aria-label="Search KabaLoop"></label>
       <div class="top-actions">
         <button class="icon-btn" id="themeToggle" aria-label="Switch to dark mode" title="Switch theme"><i data-lucide="moon"></i></button>
-        <a class="icon-btn" href="messages.html" aria-label="Messages"><i data-lucide="mail"></i></a>
         <a class="icon-btn" href="notifications.html" aria-label="Notifications"><span class="dot"></span><i data-lucide="bell"></i></a>
-        <a class="primary-btn" href="auth.html" style="padding:10px 14px">Join KabaLoop</a>
+        <a class="primary-btn" href="auth.html" data-kl-join="1" style="padding:10px 14px">Join KabaLoop</a>
       </div>
     </header>
 
@@ -387,9 +386,9 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
             <div class="eyebrow">Kogi State University, Kabba · Community</div>
             <h1>Your campus.<br><span>Your people. Your loop.</span></h1>
             <p>The conversations, creativity, events and everyday moments that make campus life yours — all in one place.</p>
-            <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
-              <button class="primary-btn" data-scroll-feed>Explore the loop&nbsp; <i data-lucide="arrow-up-right"></i></button>
-              <a class="small-btn" href="auth.html" style="padding:11px 14px">Create account</a>
+            <div class="kl-hero-actions" style="display:flex;gap:10px;flex-wrap:nowrap;align-items:center">
+              <button class="primary-btn" data-scroll-feed style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap">Explore the loop <i data-lucide="arrow-up-right"></i></button>
+              <a class="small-btn" href="auth.html" data-kl-hero-cta="1" style="padding:11px 14px;display:inline-flex;align-items:center;white-space:nowrap">Create account</a>
             </div>
           </div>
         </section>
@@ -497,10 +496,11 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
     <div class="modal">
       <div class="modal-head"><h3 id="modalTitle">Create a loop post</h3><button class="close" id="closeModal" aria-label="Close">×</button></div>
       <textarea id="postText" placeholder="What's happening on campus? Share something positive..."></textarea>
-      <input type="file" id="postImage" accept="image/*" hidden>
+      <input type="file" id="postImage" accept="image/*,video/mp4,video/webm,video/quicktime" hidden>
       <img class="media-preview" id="mediaPreview" alt="Selected post media preview">
-      <div class="modal-bottom"><button class="compose-action" type="button" id="chooseMedia"><i data-lucide="image"></i> Add photo</button><button class="primary-btn" id="publishBtn">Publish preview <i data-lucide="arrow-up-right"></i></button></div>
-      <small style="display:block;color:var(--muted);font-size:10px;margin-top:10px">Posts are saved in this browser only. A backend is needed for public posting.</small>
+      <video id="mediaVideoPreview" controls playsinline muted style="display:none;width:100%;max-height:320px;border-radius:14px;margin-top:10px;background:#000"></video>
+      <div class="modal-bottom"><button class="compose-action" type="button" id="chooseMedia"><i data-lucide="image"></i> Add photo / video</button><button class="primary-btn" id="publishBtn">Publish post <i data-lucide="arrow-up-right"></i></button></div>
+      
     </div>
   </div>
   <div class="modal-backdrop" id="commentsModal" role="dialog" aria-modal="true" aria-labelledby="commentsTitle">
@@ -611,10 +611,21 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
     $('#closeModal').addEventListener('click',closeCompose);
     modal.addEventListener('click',event=>{if(event.target===modal)closeCompose();});
     $('#chooseMedia').addEventListener('click',()=>postImage.click());
+    const mediaVideoPreview=document.getElementById('mediaVideoPreview');
+    window.__klSelectedVideoFile=null;
     postImage.addEventListener('change',()=>{
       const file=postImage.files&&postImage.files[0]; if(!file)return;
-      if(!file.type.startsWith('image/')){showToast('Please choose an image file.');return;}
-      if(file.size>2*1024*1024){showToast('Choose an image under 2 MB for this local preview.');postImage.value='';return;}
+      if(file.type.startsWith('video/')){
+        if(file.size>25*1024*1024){showToast('Choose a video under 25 MB.');postImage.value='';return;}
+        window.__klSelectedVideoFile=file;selectedImage='';
+        mediaPreview.removeAttribute('src');mediaPreview.style.display='none';
+        if(mediaVideoPreview){mediaVideoPreview.src=URL.createObjectURL(file);mediaVideoPreview.style.display='block';}
+        return;
+      }
+      if(!file.type.startsWith('image/')){showToast('Please choose an image or video file.');postImage.value='';return;}
+      if(file.size>4*1024*1024){showToast('Choose an image under 4 MB.');postImage.value='';return;}
+      window.__klSelectedVideoFile=null;
+      if(mediaVideoPreview){mediaVideoPreview.removeAttribute('src');mediaVideoPreview.style.display='none';}
       const reader=new FileReader(); reader.onload=()=>{selectedImage=String(reader.result);mediaPreview.src=selectedImage;mediaPreview.style.display='block';}; reader.readAsDataURL(file);
     });
     $('#publishBtn').addEventListener('click',()=>{
@@ -623,7 +634,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
       const post={id:'user-'+Date.now(),text:content,image:selectedImage||'',createdAt:new Date().toISOString()};
       posts.push(post);storage.write('kabaloop-user-posts',posts);
       const card=postMarkup(post);$('#feed').prepend(card);attachPostActions(card);refreshIcons();
-      postText.value='';postImage.value='';selectedImage='';mediaPreview.removeAttribute('src');mediaPreview.style.display='none';closeCompose();showToast('Your post has been added to this device.');card.scrollIntoView({behavior:'smooth',block:'center'});
+      postText.value='';postImage.value='';selectedImage='';window.__klSelectedVideoFile=null;mediaPreview.removeAttribute('src');mediaPreview.style.display='none';const _mv=document.getElementById('mediaVideoPreview');if(_mv){_mv.removeAttribute('src');_mv.style.display='none';}closeCompose();showToast('Your post has been added to this device.');card.scrollIntoView({behavior:'smooth',block:'center'});
     });
 
     // Local comments: available on sample and newly-created posts.
@@ -688,7 +699,7 @@ function card(post){
  c.dataset.authorId=post.author_id;
  c.append(head);
  if(post.body){const p=document.createElement('p');p.className='post-copy';p.textContent=post.body;c.append(p)}
- if(post.image_url){const i=document.createElement('img');i.className='post-media';i.src=post.image_url;i.alt='Image attached to the post';i.loading='lazy';i.style.cursor='zoom-in';i.title='Click to view or download';i.onclick=()=>{if(kl.openImageLightbox)kl.openImageLightbox(post.image_url)};c.append(i)}
+ if(post.image_url){if(kl.isVideoUrl&&kl.isVideoUrl(post.image_url)){const v=document.createElement('video');v.className='post-media';v.src=post.image_url;v.controls=true;v.playsInline=true;v.preload='metadata';v.style.cssText='width:100%;max-height:460px;background:#000;border-radius:14px';c.append(v)}else{const i=document.createElement('img');i.className='post-media';i.src=post.image_url;i.alt='Image attached to the post';i.loading='lazy';i.style.cursor='zoom-in';i.title='Click to view or download';i.onclick=()=>{if(kl.openImageLightbox)kl.openImageLightbox(post.image_url)};c.append(i)}}
  const likes=post.post_likes?.[0]?.count||0,comments=post.comments?.[0]?.count||0;
  const stats=document.createElement('div');stats.className='post-stats';stats.innerHTML='<span><i data-lucide="heart"></i> <b class="like-count"></b> reactions</span><span class="comment-count"></span>';
  stats.querySelector('.like-count').textContent=likes;stats.querySelector('.comment-count').textContent=plural(comments,'comment');
@@ -746,10 +757,10 @@ const oldBtn=$('#publishBtn'),btn=oldBtn.cloneNode(true);oldBtn.replaceWith(btn)
 btn.addEventListener('click',async()=>{
  if(!me){closeCompose();return needLogin('Log in to share a post with campus.')}
  if(myProfile&&myProfile.is_suspended){showToast('Your account is currently suspended and cannot create posts.');return}
- const content=postText.value.trim();if(!content&&!selectedImage){showToast('Write something or add a photo first.');postText.focus();return}
+ const vidFile=window.__klSelectedVideoFile;const content=postText.value.trim();if(!content&&!selectedImage&&!vidFile){showToast('Write something or add a photo/video first.');postText.focus();return}
  btn.disabled=true;
  try{
-  const image_url=selectedImage?await kl.uploadImage('post-images',selectedImage):null;
+  const image_url=vidFile?await kl.uploadMedia('post-images',vidFile):(selectedImage?await kl.uploadImage('post-images',selectedImage):null);
   const {data,error}=await kl.from('posts').insert({body:content.slice(0,2000),image_url}).select(SEL).single();
   if(error)throw error;
   const c=card(data);feed.prepend(c);syncSamplePosts();refreshIcons();

@@ -53,26 +53,158 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
 <style id="kabaloop-grouped-sidebar">.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);width:17px;height:17px}.kl-sidebox .kl-group{margin:14px 0 5px 4px}.kl-sidebox .kl-group:first-child{margin-top:2px}.kl-sidebox .nav-link{padding-top:8px;padding-bottom:8px}</style>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-</head><body><div class="app"><header class="topbar"><a class="brand" href="index.html"><span class="mark" style="background:transparent!important;padding:0!important;box-shadow:none!important;overflow:hidden"><img src="assets/kabaloop-logo.png" alt="KabaLoop" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit"></span><span>KABA<em>LOOP</em></span></a><label class="search"><i data-lucide="search"></i><input placeholder="Search people, posts, events..."></label><div class="actions"><a class="iconbtn" href="settings.html" aria-label="Settings" title="Settings" style="display:grid;place-items:center"><i data-lucide="settings-2"></i></a><button class="iconbtn" id="theme" aria-label="Toggle theme"><i data-lucide="moon"></i></button><a class="iconbtn" href="messages.html" aria-label="Messages" style="display:grid;place-items:center"><i data-lucide="mail"></i></a><a class="iconbtn notification-link" href="notifications.html" aria-label="Notifications" title="Notifications"><i data-lucide="bell"></i><span class="nav-notice-dot" aria-hidden="true"></span></a></div></header><div class="layout"><aside class="sidebar"><div class="sidebox kl-sidebox"><div class="label kl-group">Main</div><a class="nav-link" href="index.html"><i data-lucide="house"></i>Home feed</a><a class="nav-link" href="explore.html"><i data-lucide="compass"></i>Explore</a><a class="nav-link active" href="messages.html" aria-current="page"><i data-lucide="message-circle"></i>Messages</a><a class="nav-link" href="notifications.html"><i data-lucide="bell"></i>Notifications</a><div class="label kl-group">Community</div><a class="nav-link" href="communities.html"><i data-lucide="users-round"></i>Communities</a><a class="nav-link" href="people.html"><i data-lucide="users"></i>People</a><a class="nav-link" href="confessions.html"><i data-lucide="messages-square"></i>Cruise & confessions</a><a class="nav-link" href="events.html"><i data-lucide="calendar-days"></i>Campus events</a><a class="nav-link" href="marketplace.html"><i data-lucide="store"></i>Campus market</a><a class="nav-link" href="polls.html"><i data-lucide="chart-no-axes-column-increasing"></i>Campus polls</a><a class="nav-link" href="questions.html"><i data-lucide="message-circle-question"></i>Campus Q&A</a><div class="label kl-group">Study & growth</div><a class="nav-link" href="study-hub.html"><i data-lucide="graduation-cap"></i>Study hub</a><a class="nav-link" href="planner.html"><i data-lucide="calendar-check"></i>Study planner</a><a class="nav-link" href="opportunities.html"><i data-lucide="briefcase-business"></i>Opportunities</a><a class="nav-link" href="lost-found.html"><i data-lucide="package-search"></i>Lost & found</a><div class="label kl-group">You</div><a class="nav-link" href="profile.html"><i data-lucide="user-round"></i>My profile</a><a class="nav-link" href="saved.html"><i data-lucide="bookmark"></i>Saved posts</a><a class="nav-link" href="activity.html"><i data-lucide="chart-no-axes-combined"></i>My activity</a><a class="nav-link" href="creator-studio.html"><i data-lucide="clapperboard"></i>Creator studio</a><a class="nav-link" href="settings.html"><i data-lucide="settings-2"></i>Settings</a><div class="label kl-group">Help & safety</div><a class="nav-link" href="verification.html"><i data-lucide="badge-check"></i>Student verification</a><a class="nav-link" href="safety.html"><i data-lucide="shield-check"></i>Safety centre</a><a class="nav-link" href="help-desk.html"><i data-lucide="life-buoy"></i>Help desk</a><a class="nav-link" href="legal.html"><i data-lucide="scale"></i>Guidelines & legal</a><div class="promo"><b>Your campus. Your community.</b><p>Share ideas, discover activities and connect with people around you.</p><a href="auth.html">Create account</a></div></div></aside><main>
+
+<style id="kl-v55-wa-chat">
+.chat-person,#activeAvatar{cursor:pointer}
+.chat-person:hover #activeName{text-decoration:underline;text-underline-offset:3px}
+.kl-wa-tools{display:flex;align-items:center;gap:4px;flex:none;position:relative}
+.kl-wa-btn{width:34px;height:34px;border-radius:10px;border:0;background:transparent;color:var(--muted,#6b7280);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.kl-wa-btn:hover{background:rgba(124,58,237,.1);color:var(--purple,#7c3aed)}
+.kl-wa-btn svg{width:19px;height:19px}
+.kl-wa-btn.recording{background:#ef4444!important;color:#fff!important;animation:klPulse 1s infinite}
+@keyframes klPulse{0%,100%{opacity:1}50%{opacity:.55}}
+.kl-wa-popover{position:absolute;bottom:48px;left:0;z-index:50;background:var(--surface,#fff);color:var(--text,#18181b);border:1px solid var(--line,rgba(30,20,50,.14));border-radius:14px;padding:8px;box-shadow:0 16px 36px rgba(0,0,0,.18);display:none;min-width:210px}
+.kl-wa-popover.open{display:block}
+.kl-wa-attach-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.kl-wa-attach-item{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;border:0;background:rgba(124,58,237,.07);color:inherit;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;text-align:left}
+.kl-wa-attach-item:hover{background:rgba(124,58,237,.16)}
+.kl-wa-attach-item svg{width:16px;height:16px;color:var(--purple,#7c3aed);flex:none}
+.kl-wa-sticker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:240px}
+.kl-wa-sticker{border:1px solid var(--line,rgba(30,20,50,.1));background:rgba(124,58,237,.05);color:inherit;border-radius:12px;padding:8px 4px;font-size:11px;font-weight:800;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px}
+.kl-wa-sticker:hover{background:rgba(124,58,237,.16);transform:scale(1.04)}
+.kl-wa-sticker span{font-size:10px;line-height:1.1}
+.kl-wa-rec-bar{display:none;align-items:center;gap:8px;flex:1;padding:0 8px;color:#ef4444;font-weight:750;font-size:13px}
+.kl-wa-rec-bar.open{display:flex}
+.bubble-media-img{max-width:240px;width:100%;border-radius:12px;display:block;cursor:zoom-in;margin-bottom:4px}
+.bubble-media-vid{max-width:250px;width:100%;border-radius:12px;display:block;background:#000;margin-bottom:4px}
+.bubble-media-audio{width:220px;max-width:100%;height:36px;display:block}
+.bubble-media-file{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.08);color:inherit;text-decoration:none;font-size:12.5px;font-weight:700}
+.mine .bubble-media-file{background:rgba(255,255,255,.18);color:#fff}
+.bubble-media-file svg{width:17px;height:17px;flex:none}
+.bubble.is-sticker{background:transparent!important;box-shadow:none!important;padding:2px!important}
+.kl-sticker-card{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:96px;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:900;font-size:13px;letter-spacing:.3px;box-shadow:0 8px 20px rgba(124,58,237,.28)}
+.kl-sticker-card small{font-size:10px;opacity:.9;font-weight:700;margin-top:2px}
+body[data-theme="dark"] .kl-wa-popover{background:#151426;color:#f5f3ff;border-color:rgba(255,255,255,.14)}
+</style>
+
+<style id="kl-v56-whatsapp-ui">
+/* WhatsApp-inspired clean inbox & full-bleed mobile chat while keeping KabaLoop navigation */
+.chat-shell{border-radius:20px;overflow:hidden;background:var(--surface)}
+.inbox-head{padding:16px 16px 12px;border-bottom:1px solid var(--line)}
+.inbox-title h2{font:800 20px 'Plus Jakarta Sans';letter-spacing:-.4px}
+.inbox-search input{border-radius:99px;padding:10px 14px 10px 38px;font-size:13px;background:var(--surface2);border:1px solid transparent}
+.inbox-search input:focus{border-color:#00a884;background:var(--surface)}
+.conversation-list{padding:4px 0}
+.conversation{padding:12px 16px;border-radius:0;border-bottom:1px solid var(--line);gap:13px;transition:background .15s}
+.conversation:last-child{border-bottom:0}
+.conversation:hover,.conversation.active{background:color-mix(in srgb,#00a884 8%,var(--surface))}
+.conversation .avatar,.chat-head .avatar{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;max-width:48px!important;max-height:48px!important;aspect-ratio:1/1!important;border-radius:50%!important;overflow:hidden!important;flex:none!important;display:grid!important;place-items:center!important;font-size:15px;font-weight:800}
+.chat-head .avatar{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;max-width:40px!important;max-height:40px!important;font-size:13px}
+.conversation .avatar img,.chat-head .avatar img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center top!important;border-radius:50%!important;display:block!important}
+.convo-top strong{font-size:14.5px;font-weight:750;color:var(--text)}
+.convo-top time{font-size:11px;color:var(--muted)}
+.convo-bottom span{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:4px}
+.unread{background:#00a884!important;color:#fff!important;min-width:20px;height:20px;font-size:11px}
+
+/* Active Chat View - WhatsApp layout */
+.chat-head{padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--line);gap:10px;position:sticky;top:0;z-index:15}
+.chat-person strong{font-size:15px;font-weight:800;line-height:1.2}
+.chat-person small{font-size:11.5px;color:#00a884;font-weight:600}
+.messages-area{flex:1;overflow-y:auto;padding:14px 14px 18px;display:flex;flex-direction:column;gap:6px;background-color:#efeae2;background-image:radial-gradient(rgba(124,58,237,.05) 1px,transparent 1px);background-size:18px 18px}
+body[data-theme="dark"] .messages-area{background-color:#0b141a;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px)}
+.day-label{align-self:center;background:rgba(255,255,255,.85);color:#54656f;padding:4px 12px;border-radius:8px;font-size:11px;font-weight:700;margin:4px 0 8px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+body[data-theme="dark"] .day-label{background:#182229;color:#8696a0}
+.bubble-row{display:flex;flex-direction:column;align-items:flex-start;max-width:80%;gap:2px;margin-bottom:2px}
+.bubble-row.mine{align-self:flex-end;align-items:flex-end}
+.bubble{padding:8px 11px 7px;border-radius:12px 12px 12px 3px;background:#ffffff;color:#111b21;border:0;font-size:14px;line-height:1.45;box-shadow:0 1px 1.5px rgba(11,20,26,.12);position:relative;overflow-wrap:anywhere}
+body[data-theme="dark"] .bubble{background:#202c33;color:#e9edef}
+.mine .bubble{background:#d9fdd3;color:#111b21;border-radius:12px 12px 3px 12px}
+body[data-theme="dark"] .mine .bubble{background:#005c4b;color:#e9edef}
+.bubble-foot{display:inline-flex;align-items:center;gap:4px;float:right;margin:4px 0 -2px 10px;font-size:10.5px;color:#667781;line-height:1}
+body[data-theme="dark"] .bubble-foot{color:rgba(233,237,239,.65)}
+.mine .bubble-foot svg{width:14px;height:14px;color:#53bdeb}
+.bubble-time{display:none}
+
+/* Transparent User Stickers (WhatsApp style - no box) */
+.bubble.is-sticker{background:transparent!important;box-shadow:none!important;padding:2px!important}
+.kl-user-sticker-img{width:148px;height:148px;object-fit:contain;display:block;border-radius:16px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.18))}
+.kl-sticker-drawer{width:270px;max-width:82vw}
+.kl-sticker-head{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 8px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.kl-sticker-head strong{font-size:12.5px;font-weight:800}
+.kl-create-sticker-btn{display:inline-flex;align-items:center;gap:5px;background:#00a884;color:#fff;border:0;border-radius:99px;padding:5px 11px;font-size:11.5px;font-weight:800;cursor:pointer}
+.kl-wa-sticker-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:210px;overflow-y:auto;width:100%}
+.kl-wa-sticker{border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:4px;cursor:pointer;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
+.kl-wa-sticker img{width:100%;height:100%;object-fit:cover;border-radius:9px}
+
+/* Bottom Pill Composer (WhatsApp single row) */
+.chat-compose{padding:8px 10px;background:#efeae2;border-top:0;display:flex;align-items:flex-end;gap:7px;position:sticky;bottom:0;z-index:15}
+body[data-theme="dark"] .chat-compose{background:#0b141a}
+.kl-wa-pill{flex:1;min-width:0;display:flex;align-items:center;gap:4px;background:var(--surface);border-radius:24px;padding:4px 8px 4px 6px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+body[data-theme="dark"] .kl-wa-pill{background:#202c33}
+.kl-wa-pill textarea{flex:1;min-width:0;border:0!important;background:transparent!important;padding:8px 4px!important;min-height:36px!important;max-height:100px!important;font-size:14.5px!important;line-height:1.35!important;color:var(--text)!important;box-shadow:none!important}
+.kl-wa-btn{width:34px;height:34px;border-radius:50%;color:var(--muted)}
+.send-btn,#waMicBtn.wa-circle-action{width:44px;height:44px;min-width:44px;border-radius:50%!important;background:#00a884!important;color:#fff!important;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,168,132,.35);flex:none}
+#waMicBtn.wa-circle-action.recording{background:#ef4444!important}
+
+/* Mobile full-width WhatsApp experience while keeping KabaLoop top & bottom bars */
+@media(max-width:760px){
+  .app{padding:0!important}
+  .topbar{padding:0 12px!important}
+  .layout{padding:0!important;gap:0!important;display:block!important}
+  .chat-shell{border-radius:0!important;border-left:0!important;border-right:0!important;box-shadow:none!important;height:calc(100dvh - 136px)!important;min-height:calc(100dvh - 136px)!important}
+}
+</style>
+
+</head><body><div class="app"><header class="topbar"><a class="brand" href="index.html"><span class="mark" style="background:transparent!important;padding:0!important;box-shadow:none!important;overflow:hidden"><img src="assets/kabaloop-logo.png" alt="KabaLoop" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit"></span><span>KABA<em>LOOP</em></span></a><label class="search"><i data-lucide="search"></i><input placeholder="Search people, posts, events..."></label><div class="actions"><button class="iconbtn" id="theme" aria-label="Toggle theme"><i data-lucide="moon"></i></button><a class="iconbtn notification-link" href="notifications.html" aria-label="Notifications" title="Notifications"><i data-lucide="bell"></i><span class="nav-notice-dot" aria-hidden="true"></span></a></div></header><div class="layout"><aside class="sidebar"><div class="sidebox kl-sidebox"><div class="label kl-group">Main</div><a class="nav-link" href="index.html"><i data-lucide="house"></i>Home feed</a><a class="nav-link" href="explore.html"><i data-lucide="compass"></i>Explore</a><a class="nav-link active" href="messages.html" aria-current="page"><i data-lucide="message-circle"></i>Messages</a><a class="nav-link" href="notifications.html"><i data-lucide="bell"></i>Notifications</a><div class="label kl-group">Community</div><a class="nav-link" href="communities.html"><i data-lucide="users-round"></i>Communities</a><a class="nav-link" href="people.html"><i data-lucide="users"></i>People</a><a class="nav-link" href="confessions.html"><i data-lucide="messages-square"></i>Cruise & confessions</a><a class="nav-link" href="events.html"><i data-lucide="calendar-days"></i>Campus events</a><a class="nav-link" href="marketplace.html"><i data-lucide="store"></i>Campus market</a><a class="nav-link" href="polls.html"><i data-lucide="chart-no-axes-column-increasing"></i>Campus polls</a><a class="nav-link" href="questions.html"><i data-lucide="message-circle-question"></i>Campus Q&A</a><div class="label kl-group">Study & growth</div><a class="nav-link" href="study-hub.html"><i data-lucide="graduation-cap"></i>Study hub</a><a class="nav-link" href="planner.html"><i data-lucide="calendar-check"></i>Study planner</a><a class="nav-link" href="opportunities.html"><i data-lucide="briefcase-business"></i>Opportunities</a><a class="nav-link" href="lost-found.html"><i data-lucide="package-search"></i>Lost & found</a><div class="label kl-group">You</div><a class="nav-link" href="profile.html"><i data-lucide="user-round"></i>My profile</a><a class="nav-link" href="saved.html"><i data-lucide="bookmark"></i>Saved posts</a><a class="nav-link" href="activity.html"><i data-lucide="chart-no-axes-combined"></i>My activity</a><a class="nav-link" href="creator-studio.html"><i data-lucide="clapperboard"></i>Creator studio</a><a class="nav-link" href="settings.html"><i data-lucide="settings-2"></i>Settings</a><div class="label kl-group">Help & safety</div><a class="nav-link" href="verification.html"><i data-lucide="badge-check"></i>Student verification</a><a class="nav-link" href="safety.html"><i data-lucide="shield-check"></i>Safety centre</a><a class="nav-link" href="help-desk.html"><i data-lucide="life-buoy"></i>Help desk</a><a class="nav-link" href="legal.html"><i data-lucide="scale"></i>Guidelines & legal</a><div class="promo"><b>Your campus. Your community.</b><p>Share ideas, discover activities and connect with people around you.</p><a href="auth.html">Create account</a></div></div></aside><main>
 
 <section class="card chat-shell" id="chatShell" aria-label="Messaging inbox">
- <aside class="inbox"><div class="inbox-head"><div class="inbox-title"><h2>Inbox</h2><span class="pill" id="chatCount">3 chats</span></div><label class="inbox-search"><i data-lucide="search"></i><input id="chatSearch" type="search" placeholder="Search conversations..." aria-label="Search conversations"></label></div><div class="conversation-list" id="conversationList"></div></aside>
+ <aside class="inbox"><div class="inbox-head"><div class="inbox-title"><h2>Inbox</h2><span class="pill" id="chatCount">0 chats</span></div><label class="inbox-search"><i data-lucide="search"></i><input id="chatSearch" type="search" placeholder="Search conversations..." aria-label="Search conversations"></label></div><div class="conversation-list" id="conversationList"></div></aside>
  <section class="chat-pane"><header class="chat-head"><button class="back-inbox" id="backInbox" aria-label="Back to inbox"><i data-lucide="arrow-left"></i></button><span class="avatar" id="activeAvatar">AM</span><div class="chat-person"><strong id="activeName">Choose a conversation</strong><small id="activeStatus">Your campus connections</small></div><div class="chat-tools"><button id="reportChatUser" title="Report user" aria-label="Report user" hidden><i data-lucide="flag"></i></button><button id="blockChatUser" title="Block user" aria-label="Block user" hidden><i data-lucide="user-round-x"></i></button><button id="searchInChat" title="Search this chat" aria-label="Search this chat"><i data-lucide="search"></i></button><button id="deleteChat" title="Delete conversation" aria-label="Delete conversation"><i data-lucide="trash-2"></i></button></div></header>
  <div class="messages-area" id="messagesArea"><div class="empty-chat"><i data-lucide="messages-square"></i><strong>Your conversations live here</strong><p>Select a chat to read messages, or explore KabaLoop to meet more people.</p></div></div>
- <form class="chat-compose" id="messageForm"><textarea id="messageInput" rows="1" maxlength="1000" placeholder="Write a message..." aria-label="Write a message"></textarea><button class="send-btn" type="submit" aria-label="Send message"><i data-lucide="send"></i></button></form><div class="chat-foot">Demo inbox · Messages are saved only in this browser</div>
+ <form class="chat-compose" id="messageForm">
+  <div class="kl-wa-pill">
+    <div class="kl-wa-tools">
+      <button type="button" class="kl-wa-btn" id="waStickerBtn" aria-label="Stickers" title="Stickers"><i data-lucide="smile"></i></button>
+      <div class="kl-wa-popover kl-sticker-drawer" id="waStickerMenu">
+        <div class="kl-sticker-head">
+          <strong>My Stickers</strong>
+          <button type="button" class="kl-create-sticker-btn" id="waCreateStickerBtn"><i data-lucide="plus" style="width:13px;height:13px"></i> Create Sticker</button>
+        </div>
+        <div class="kl-wa-sticker-grid" id="waStickerGrid"><p class="copy" style="grid-column:1/-1;font-size:11px;margin:6px 0">Loading stickers...</p></div>
+      </div>
+    </div>
+    <div class="kl-wa-rec-bar" id="waRecBar"><i data-lucide="mic"></i><span id="waRecTimer">Recording 0:00</span><button type="button" class="kl-wa-btn" id="waRecCancel" title="Cancel"><i data-lucide="trash-2"></i></button></div>
+    <textarea id="messageInput" rows="1" maxlength="2000" placeholder="Message" aria-label="Message"></textarea>
+    <div class="kl-wa-tools">
+      <button type="button" class="kl-wa-btn" id="waAttachBtn" aria-label="Attach" title="Attach"><i data-lucide="paperclip"></i></button>
+      <button type="button" class="kl-wa-btn" id="waCameraBtn" aria-label="Camera" title="Camera"><i data-lucide="camera"></i></button>
+      <div class="kl-wa-popover" id="waAttachMenu" style="left:auto;right:0">
+        <div class="kl-wa-attach-grid">
+          <button type="button" class="kl-wa-attach-item" id="waPickPhoto"><i data-lucide="image"></i>Photo</button>
+          <button type="button" class="kl-wa-attach-item" id="waPickVideo"><i data-lucide="video"></i>Video</button>
+          <button type="button" class="kl-wa-attach-item" id="waPickFile"><i data-lucide="file-text"></i>Document</button>
+          <button type="button" class="kl-wa-attach-item" id="waPickCam"><i data-lucide="camera"></i>Camera</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="waStickerInput" accept="image/*" hidden>
+  <input type="file" id="waPhotoInput" accept="image/*" hidden>
+  <input type="file" id="waVideoInput" accept="video/mp4,video/webm,video/quicktime" hidden>
+  <input type="file" id="waCamInput" accept="image/*" capture="environment" hidden>
+  <input type="file" id="waFileInput" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip" hidden>
+  <button type="button" class="wa-circle-action" id="waMicBtn" aria-label="Record voice note" title="Voice note"><i data-lucide="mic"></i></button>
+  <button class="send-btn" id="waSendBtn" type="submit" aria-label="Send message" hidden><i data-lucide="send"></i></button>
+</form>
  </section>
 </section>
-<section class="card"><h2 class="section">Meet more people</h2><p class="copy">Find coursemates, discover creators and connect with students who share your interests.</p><a class="primary" href="explore.html">Explore KabaLoop <i data-lucide="arrow-up-right"></i></a></section>
+
 </main><aside class="right"><section class="panel"><h3>Campus pulse</h3><div class="item"><span class="tileicon"><i data-lucide="trending-up"></i></span><div><strong>Community conversations</strong><small>Explore topics and shared interests</small></div></div><div class="item"><span class="tileicon"><i data-lucide="calendar-days"></i></span><div><strong>Campus activities</strong><small>Find events and meetups</small></div></div></section><section class="panel"><h3>Community note</h3><p>KabaLoop is an independent community concept and is not an official university platform. Respect others and protect personal information.</p></section><p class="footnote">Community guidelines · Privacy · About KabaLoop</p></aside></div></div><nav id="kl-mobile-nav" aria-label="Main mobile navigation"><a class="kl-mobile-item" href="index.html"><i data-lucide="house"></i><span>Home</span></a><a class="kl-mobile-item" href="explore.html"><i data-lucide="compass"></i><span>Explore</span></a><a class="kl-mobile-item is-active" href="messages.html" aria-current="page"><i data-lucide="messages-square"></i><span>Chats</span></a><a class="kl-mobile-item" href="profile.html"><i data-lucide="user-round"></i><span>Profile</span></a></nav><div class="toast" id="toast"></div><script>if (window.lucide) window.lucide.createIcons();const b=document.getElementById('theme');function setTheme(t){document.body.dataset.theme=t;localStorage.setItem('kabaloop-theme',t);b.innerHTML=t==='dark'?'<i data-lucide="sun"></i>':'<i data-lucide="moon"></i>';if(window.lucide)window.lucide.createIcons()}setTheme(localStorage.getItem('kabaloop-theme')||'light');b.addEventListener('click',()=>setTheme(document.body.dataset.theme==='dark'?'light':'dark'));document.querySelectorAll('[data-toast]').forEach(x=>x.addEventListener('click',()=>{const t=document.getElementById('toast');t.textContent=x.dataset.toast;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}));</script>
 <script>
 (()=>{
  const KEY='kabaloop-chats-v18';
- const seed=[
-  {id:'amara',name:'Amara Musa',initials:'AM',status:'Online recently',unread:2,messages:[{from:'them',text:'Hey! Have you checked the new campus events page?',time:'10:12 AM'},{from:'me',text:'Yes o, I saw the department hangout. It looks interesting.',time:'10:14 AM'},{from:'them',text:'We should go together. I will send you the details.',time:'10:16 AM'}]},
-  {id:'tunde',name:'Tunde Adebayo',initials:'TA',status:'Last seen recently',unread:0,messages:[{from:'them',text:'Do you have the notes from yesterday’s lecture?',time:'Yesterday'},{from:'me',text:'I do. Let me arrange the pages and send them.',time:'Yesterday'}]},
-  {id:'zainab',name:'Zainab Bello',initials:'ZB',status:'Last seen recently',unread:1,messages:[{from:'them',text:'That book you recommended is really good.',time:'Mon'},{from:'them',text:'Thanks for the recommendation!',time:'Mon'}]}
- ];
- let chats;try{chats=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){chats=seed}
+ const seed=[];
+ let chats;try{chats=JSON.parse(null)||seed}catch(e){chats=seed}
  let activeId=chats[0]?.id||null;
  const $=id=>document.getElementById(id);
  const escapeHTML=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -105,75 +237,249 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
  const $=id=>document.getElementById(id);
  const params=new URLSearchParams(location.search);
  const me=await kl.user();
- if(!me){if(params.get('to'))location.href='auth.html?next='+encodeURIComponent('messages.html'+location.search);return}
- ['messageForm','chatSearch','deleteChat','searchInChat'].forEach(id=>{const n=$(id);n.replaceWith(n.cloneNode(true))});
+ if(!me){if(params.get('to')||params.get('chat'))location.href='auth.html?next='+encodeURIComponent('messages.html'+location.search);return}
+ ['messageForm','chatSearch','deleteChat','searchInChat'].forEach(id=>{const n=$(id);if(n)n.replaceWith(n.cloneNode(true))});
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const toast=msg=>{let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.append(t)}t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1900)};
+ const toast=msg=>{let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.append(t)}t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)};
  const icons=()=>{if(window.lucide)window.lucide.createIcons()};
  const name=p=>kl.displayName(p);
  const fmt=t=>{const d=new Date(t);return d.toDateString()===new Date().toDateString()?d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString([],{month:'short',day:'numeric'})};
- const avatarHTML=p=>p&&p.avatar_url?`<img src="${esc(p.avatar_url)}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:esc(kl.initials(name(p)));
+ const fmtTimeOnly=t=>new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+ const avatarHTML=p=>p&&p.avatar_url?`<img src="${esc(p.avatar_url)}" alt="">`:esc(kl.initials(name(p)));
  const PF='id,display_name,first_name,last_name,avatar_url,department';
  let convos=[],people=[],activeId=null,msgs=[],blockedSet=new Set();
+
+ const msgInp=$('messageInput'),micBtn=$('waMicBtn'),sendBtn=$('waSendBtn');
+ function syncActionBtn(){
+  if(!msgInp||!micBtn||!sendBtn)return;
+  const hasText=msgInp.value.trim().length>0;
+  sendBtn.hidden=!hasText;
+  micBtn.style.display=hasText?'none':'grid';
+ }
+ if(msgInp)msgInp.addEventListener('input',syncActionBtn);
+
  async function loadBlocks(){try{const rows=await kl.getBlocks();blockedSet=new Set(rows.map(r=>r.blocked_id))}catch{blockedSet=new Set()}}
- function syncModButtons(c){const rb=$('reportChatUser'),bb=$('blockChatUser');const has=!!(c&&c.other&&c.other.id);rb.hidden=!has;bb.hidden=!has;if(!has)return;const isB=blockedSet.has(c.other.id);bb.title=isB?'Unblock user':'Block user';bb.setAttribute('aria-label',isB?'Unblock user':'Block user');bb.innerHTML=isB?'<i data-lucide="user-round-check"></i>':'<i data-lucide="user-round-x"></i>';$('messageInput').disabled=isB;$('messageInput').placeholder=isB?'You blocked this user. Unblock them to message.':'Write a message...';icons()}
+ function syncModButtons(c){const rb=$('reportChatUser'),bb=$('blockChatUser');const has=!!(c&&c.other&&c.other.id);rb.hidden=!has;bb.hidden=!has;if(!has)return;const isB=blockedSet.has(c.other.id);bb.title=isB?'Unblock user':'Block user';bb.setAttribute('aria-label',isB?'Unblock user':'Block user');bb.innerHTML=isB?'<i data-lucide="user-round-check"></i>':'<i data-lucide="user-round-x"></i>';$('messageInput').disabled=isB;$('messageInput').placeholder=isB?'You blocked this user. Unblock them to message.':'Message';icons()}
  async function loadConvos(){
-  const {data,error}=await kl.from('conversations').select(`id,user_a,last_message_at,a:profiles!conversations_user_a_fkey(${PF}),b:profiles!conversations_user_b_fkey(${PF}),messages(body,created_at,sender_id)`).order('last_message_at',{ascending:false}).order('created_at',{referencedTable:'messages',ascending:false}).limit(1,{referencedTable:'messages'});
+  const {data,error}=await kl.from('conversations').select(`id,user_a,last_message_at,a:profiles!conversations_user_a_fkey(${PF}),b:profiles!conversations_user_b_fkey(${PF}),messages(body,media_type,created_at,sender_id)`).order('last_message_at',{ascending:false}).order('created_at',{referencedTable:'messages',ascending:false}).limit(1,{referencedTable:'messages'});
   if(error){toast('Could not load your chats.');return}
   const {data:un}=await kl.from('notifications').select('conversation_id').eq('user_id',me.id).eq('type','message').eq('read',false);
   const counts={};(un||[]).forEach(r=>counts[r.conversation_id]=(counts[r.conversation_id]||0)+1);
   convos=data.map(c=>({id:c.id,other:c.user_a===me.id?c.b:c.a,last:c.messages[0]||null,unread:c.id===activeId?0:(counts[c.id]||0)}));
  }
+ function formatPreview(last){
+  if(!last)return 'No messages yet';
+  const prefix=last.sender_id===me.id?'You: ':'';
+  const map={image:'Photo',video:'Video',audio:'Voice message',file:'Document',sticker:'Sticker'};
+  const label=map[last.media_type]||last.body||'Message';
+  return prefix+label;
+ }
  function renderList(){
   const q=$('chatSearch').value.trim().toLowerCase();
-  const list=convos.filter(c=>(name(c.other)+' '+(c.last?.body||'')).toLowerCase().includes(q));
-  let html=list.map(c=>`<button class="conversation ${c.id===activeId?'active':''}" data-id="${c.id}"><span class="avatar">${avatarHTML(c.other)}</span><span class="convo-meta"><span class="convo-top"><strong>${esc(name(c.other))}</strong><time>${c.last?esc(fmt(c.last.created_at)):''}</time></span><span class="convo-bottom"><span>${esc(c.last?(c.last.sender_id===me.id?'You: ':'')+c.last.body:'No messages yet')}</span>${c.unread?`<b class="unread">${c.unread}</b>`:''}</span></span></button>`).join('');
+  const list=convos.filter(c=>(name(c.other)+' '+formatPreview(c.last)).toLowerCase().includes(q));
+  let html=list.map(c=>`<button class="conversation ${c.id===activeId?'active':''}" data-id="${c.id}"><span class="avatar">${avatarHTML(c.other)}</span><span class="convo-meta"><span class="convo-top"><strong>${esc(name(c.other))}</strong><time>${c.last?esc(fmt(c.last.created_at)):''}</time></span><span class="convo-bottom"><span>${esc(formatPreview(c.last))}</span>${c.unread?`<b class="unread">${c.unread}</b>`:''}</span></span></button>`).join('');
   const ppl=q?people.filter(p=>!convos.some(c=>c.other&&c.other.id===p.id)):[];
-  if(ppl.length)html+='<p class="copy" style="padding:10px 14px 4px;font-weight:800">Start a new chat</p>'+ppl.map(p=>`<button class="conversation" data-person="${p.id}"><span class="avatar">${avatarHTML(p)}</span><span class="convo-meta"><span class="convo-top"><strong>${esc(name(p))}</strong></span><span class="convo-bottom"><span>${esc(p.department||'KabaLoop member')}</span></span></span></button>`).join('');
-  if(!html)html=`<p class="copy" style="padding:14px">${q?'No one matches your search yet.':'No chats yet. Search for someone by name above to start one.'}</p>`;
+  if(ppl.length)html+='<p class="copy" style="padding:10px 16px 4px;font-weight:800">Start a new chat</p>'+ppl.map(p=>`<button class="conversation" data-person="${p.id}"><span class="avatar">${avatarHTML(p)}</span><span class="convo-meta"><span class="convo-top"><strong>${esc(name(p))}</strong></span><span class="convo-bottom"><span>${esc(p.department||'KabaLoop member')}</span></span></span></button>`).join('');
+  if(!html)html=`<p class="copy" style="padding:20px 16px;text-align:center">${q?'No one matches your search yet.':'No chats yet. Search for a campus member above to start chatting.'}</p>`;
   $('conversationList').innerHTML=html;
   $('chatCount').textContent=convos.length+' chat'+(convos.length===1?'':'s');
  }
- function renderEmpty(){$('activeName').textContent='Choose a conversation';$('activeStatus').textContent='Your campus connections';$('activeAvatar').textContent='KL';$('messagesArea').innerHTML='<div class="empty-chat"><i data-lucide="messages-square"></i><strong>Your conversations live here</strong><p>Pick a chat, or search for someone by name to start a new one.</p></div>';$('messageInput').disabled=true;$('deleteChat').disabled=true;syncModButtons(null);icons()}
- const bubble=m=>`<div class="bubble-row ${m.sender_id===me.id?'mine':''}" data-mid="${m.id}"><div class="bubble">${esc(m.body).replace(/\n/g,'<br>')}</div><time class="bubble-time">${esc(fmt(m.created_at))}</time></div>`;
- function renderMessages(){const a=$('messagesArea');a.innerHTML=msgs.length?'<div class="day-label">Messages</div>'+msgs.map(bubble).join(''):'<div class="empty-chat"><i data-lucide="hand"></i><strong>Say hello</strong><p>Send the first message to start this chat.</p></div>';a.scrollTop=a.scrollHeight;icons()}
+ function renderEmpty(){window.__KL_ACTIVE_CHAT_ID__=null;$('activeName').textContent='Choose a conversation';$('activeStatus').textContent='Your campus connections';$('activeAvatar').textContent='KL';$('messagesArea').innerHTML='<div class="empty-chat"><i data-lucide="messages-square"></i><strong>Your conversations live here</strong><p>Pick a chat, or search for someone by name to start a new one.</p></div>';$('messageInput').disabled=true;$('deleteChat').disabled=true;syncModButtons(null);syncActionBtn();icons()}
+ function bubble(m){
+  const mine=m.sender_id===me.id;
+  const mt=m.media_type||'';
+  const url=(m.media_url&&typeof kl.safeUrl==='function')?kl.safeUrl(m.media_url,false):'';
+  const fname=m.media_name||'Attachment';
+  const ticks=mine?`<i data-lucide="${m.read_at?'check-check':'check'}"></i>`:'';
+  const foot=`<span class="bubble-foot">${esc(fmtTimeOnly(m.created_at))}${ticks}</span>`;
+  let inner='';
+  if(mt==='sticker'&&url){
+    inner=`<img class="kl-user-sticker-img" src="${esc(url)}" alt="Sticker" loading="lazy">${foot}`;
+  } else {
+    if(url && mt==='image') inner+=`<img class="bubble-media-img" src="${esc(url)}" alt="${esc(fname)}" loading="lazy" data-chat-img="${esc(url)}">`;
+    else if(url && mt==='video') inner+=`<video class="bubble-media-vid" src="${esc(url)}" controls playsinline preload="metadata"></video>`;
+    else if(url && mt==='audio') inner+=`<audio class="bubble-media-audio" src="${esc(url)}" controls preload="metadata"></audio>`;
+    else if(url && mt==='file') inner+=`<a class="bubble-media-file" href="${esc(url)}" target="_blank" rel="noopener" download="${esc(fname)}"><i data-lucide="file-down"></i><span>${esc(fname)}</span></a>`;
+    if(m.body && !(mt==='image'&&m.body==='Photo') && !(mt==='video'&&m.body==='Video') && !(mt==='audio'&&m.body==='Voice note') && !(mt==='file'&&m.body===fname) && !(mt==='sticker')){
+      inner+=`<span>${esc(m.body).replace(/
+/g,'<br>')}</span>`;
+    }
+    inner+=foot;
+  }
+  return `<div class="bubble-row ${mine?'mine':''}" data-mid="${m.id}"><div class="bubble${mt==='sticker'?' is-sticker':''}">${inner}</div></div>`;
+}
+ function renderMessages(){const a=$('messagesArea');a.innerHTML=msgs.length?'<div class="day-label">Today</div>'+msgs.map(bubble).join(''):'<div class="empty-chat"><i data-lucide="hand"></i><strong>Say hello</strong><p>Send a message, photo, voice note, or sticker to start chatting.</p></div>';a.scrollTop=a.scrollHeight;icons()}
  async function markRead(id){
   await kl.from('messages').update({read_at:new Date().toISOString()}).eq('conversation_id',id).neq('sender_id',me.id).is('read_at',null);
   await kl.from('notifications').update({read:true}).eq('user_id',me.id).eq('conversation_id',id).eq('read',false);
   kl.refreshBadges&&kl.refreshBadges();
  }
  async function openChat(id){
-  activeId=id;const c=convos.find(x=>x.id===id);if(!c)return;c.unread=0;
+  activeId=id;window.__KL_ACTIVE_CHAT_ID__=id;
+  const c=convos.find(x=>x.id===id);if(!c)return;c.unread=0;
   $('chatShell').classList.add('chat-open');renderList();
-  $('activeName').textContent=name(c.other);$('activeStatus').textContent=c.other?.department||'KabaLoop member';$('activeAvatar').innerHTML=avatarHTML(c.other);
-  $('deleteChat').disabled=false;syncModButtons(c);$('messagesArea').innerHTML='<div class="day-label">Loading messages…</div>';
-  const {data,error}=await kl.from('messages').select('id,body,created_at,sender_id').eq('conversation_id',id).order('created_at',{ascending:false}).limit(200);
+  $('activeName').textContent=name(c.other);$('activeStatus').textContent=c.other?.department||'online';$('activeAvatar').innerHTML=avatarHTML(c.other);
+  const goProfile=()=>{if(c.other&&c.other.id)location.href='profile.html?id='+c.other.id};
+  $('activeAvatar').onclick=goProfile;
+  const cp=document.querySelector('.chat-person');if(cp){cp.onclick=goProfile;cp.title='View profile';}
+  $('deleteChat').disabled=false;syncModButtons(c);syncActionBtn();$('messagesArea').innerHTML='<div class="day-label">Loading messages…</div>';
+  const {data,error}=await kl.from('messages').select('id,body,created_at,read_at,sender_id,media_url,media_type,media_name').eq('conversation_id',id).order('created_at',{ascending:false}).limit(200);
   if(activeId!==id)return;if(error){toast('Could not load messages.');return}
   msgs=data.reverse();renderMessages();markRead(id);
  }
+ $('backInbox').addEventListener('click',()=>{activeId=null;window.__KL_ACTIVE_CHAT_ID__=null;$('chatShell').classList.remove('chat-open')});
  async function startWith(pid){
   const {data:cid,error}=await kl.rpc('start_conversation',{other:pid});
   if(error){toast(error.message||'Could not start the chat.');return}
   $('chatSearch').value='';people=[];await loadConvos();await openChat(cid);setTimeout(()=>$('messageInput').focus(),50);
  }
  $('conversationList').addEventListener('click',e=>{const b=e.target.closest('.conversation');if(!b)return;b.dataset.person?startWith(b.dataset.person):openChat(b.dataset.id)});
- let st;$('chatSearch').addEventListener('input',()=>{renderList();clearTimeout(st);st=setTimeout(async()=>{const q=$('chatSearch').value.trim().replace(/[,()%*\\]/g,'');if(q.length<2){people=[];renderList();return}
+ let st;$('chatSearch').addEventListener('input',()=>{renderList();clearTimeout(st);st=setTimeout(async()=>{const q=$('chatSearch').value.trim().replace(/[,()%*\]/g,'');if(q.length<2){people=[];renderList();return}
   const {data}=await kl.from('profiles').select(PF).neq('id',me.id).or(`display_name.ilike.%${q}%,first_name.ilike.%${q}%,last_name.ilike.%${q}%,username.ilike.%${q}%`).limit(8);people=data||[];renderList()},250)});
- $('messageForm').addEventListener('submit',async e=>{e.preventDefault();const input=$('messageInput'),body=input.value.trim();if(!activeId||!body)return;input.value='';
-  const {data,error}=await kl.from('messages').insert({conversation_id:activeId,body:body.slice(0,2000)}).select('id,body,created_at,sender_id').single();
-  if(error){input.value=body;toast(/row-level security|blocked|suspend/i.test(error.message||'')?'Message could not be sent because messaging is unavailable or blocked.':'Message not sent. Check your connection and try again.');return}
+ $('messageForm').addEventListener('submit',async e=>{e.preventDefault();const input=$('messageInput'),body=input.value.trim();if(!activeId||!body)return;input.value='';syncActionBtn();
+  const {data,error}=await kl.from('messages').insert({conversation_id:activeId,body:body.slice(0,2000)}).select('id,body,created_at,read_at,sender_id,media_url,media_type,media_name').single();
+  if(error){input.value=body;syncActionBtn();toast(/row-level security|blocked|suspend/i.test(error.message||'')?'Message could not be sent because messaging is unavailable or blocked.':'Message not sent. Check your connection.');return}
   if(!msgs.some(m=>m.id===data.id)){msgs.push(data);renderMessages()}await loadConvos();renderList()});
  $('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('messageForm').requestSubmit()}});
  $('deleteChat').addEventListener('click',async()=>{const c=convos.find(x=>x.id===activeId);if(!c)return;if(!confirm('Delete your conversation with '+name(c.other)+'? It will be removed for both of you.'))return;
   const {error}=await kl.from('conversations').delete().eq('id',c.id);if(error){toast('Could not delete the chat.');return}
-  activeId=null;msgs=[];$('chatShell').classList.remove('chat-open');await loadConvos();renderList();renderEmpty();toast('Conversation deleted');kl.refreshBadges&&kl.refreshBadges()});
+  activeId=null;window.__KL_ACTIVE_CHAT_ID__=null;msgs=[];$('chatShell').classList.remove('chat-open');await loadConvos();renderList();renderEmpty();toast('Conversation deleted');kl.refreshBadges&&kl.refreshBadges()});
  $('searchInChat').addEventListener('click',()=>{const term=prompt('Search for a word or phrase in this conversation:');if(term===null||!term.trim())return;const hits=msgs.filter(m=>m.body.toLowerCase().includes(term.trim().toLowerCase())).length;toast(hits?`${hits} matching message${hits===1?'':'s'} found`:'No matching messages found')});
  kl.channel('kl-chat-'+me.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},async p=>{const m=p.new;
   if(m.conversation_id===activeId&&!msgs.some(x=>x.id===m.id)){msgs.push(m);renderMessages();if(m.sender_id!==me.id)markRead(activeId)}
   await loadConvos();renderList()}).subscribe();
- $('chatShell').classList.remove('chat-open');activeId=null;renderEmpty();const foot=document.querySelector('.chat-foot');if(foot)foot.textContent='Private chat · Only you and this person can read these messages';
+ $('chatShell').classList.remove('chat-open');activeId=null;renderEmpty();
+
+ $('messagesArea').addEventListener('click',e=>{
+  const img=e.target.closest('[data-chat-img]');
+  if(img&&kl.openImageLightbox)kl.openImageLightbox(img.dataset.chatImg);
+ });
+
+ const attachBtn=$('waAttachBtn'),attachMenu=$('waAttachMenu'),stickerBtn=$('waStickerBtn'),stickerMenu=$('waStickerMenu');
+ function closeWaMenus(){if(attachMenu)attachMenu.classList.remove('open');if(stickerMenu)stickerMenu.classList.remove('open')}
+ if(attachBtn)attachBtn.addEventListener('click',e=>{e.stopPropagation();const o=attachMenu.classList.contains('open');closeWaMenus();if(!o)attachMenu.classList.add('open')});
+ if(stickerBtn)stickerBtn.addEventListener('click',e=>{e.stopPropagation();const o=stickerMenu.classList.contains('open');closeWaMenus();if(!o){stickerMenu.classList.add('open');loadUserStickers()}});
+ document.addEventListener('click',e=>{if(!e.target.closest('.kl-wa-tools'))closeWaMenus()});
+
+ // Real WhatsApp-style user-created stickers (Members create from their own images)
+ const sGrid=$('waStickerGrid'),createStickerBtn=$('waCreateStickerBtn'),stickerInp=$('waStickerInput');
+ async function loadUserStickers(){
+  if(!sGrid)return;
+  const {data,error}=await kl.storage.from('user-stickers').list(me.id,{limit:40,sortBy:{column:'created_at',order:'desc'}});
+  if(error||!data||!data.length){
+   sGrid.innerHTML='<p class="copy" style="grid-column:1/-1;font-size:11.5px;text-align:center;padding:14px 6px">No stickers yet. Tap <b>+ Create Sticker</b> to turn any photo into a sticker!</p>';
+   return;
+  }
+  sGrid.innerHTML=data.filter(f=>f.name&&!f.name.startsWith('.')).map(f=>{
+   const url=kl.storage.from('user-stickers').getPublicUrl(me.id+'/'+f.name).data.publicUrl;
+   return `<button type="button" class="kl-wa-sticker" data-sticker-url="${esc(url)}"><img src="${esc(url)}" alt="Sticker" loading="lazy"></button>`;
+  }).join('');
+ }
+ if(createStickerBtn&&stickerInp){
+  createStickerBtn.addEventListener('click',e=>{e.stopPropagation();stickerInp.click()});
+  stickerInp.addEventListener('change',async()=>{
+   const f=stickerInp.files&&stickerInp.files[0];stickerInp.value='';if(!f)return;
+   toast('Creating sticker...');
+   try{
+    await kl.createUserSticker(f);
+    toast('Sticker saved to My Stickers!');
+    await loadUserStickers();
+   }catch(err){
+    toast('Run 009_v56_whatsapp_stickers_autofollow.sql in Supabase first to create stickers.');
+   }
+  });
+ }
+ if(sGrid){
+  sGrid.addEventListener('click',async e=>{
+   const b=e.target.closest('[data-sticker-url]');if(!b)return;closeWaMenus();
+   if(!activeId){toast('Open a chat first.');return}
+   const url=b.dataset.stickerUrl;
+   const {data,error}=await kl.from('messages').insert({conversation_id:activeId,body:'Sticker',media_url:url,media_type:'sticker',media_name:'sticker.webp'}).select('id,body,created_at,read_at,sender_id,media_url,media_type,media_name').single();
+   if(error){toast('Could not send sticker.');return}
+   if(!msgs.some(m=>m.id===data.id)){msgs.push(data);renderMessages()}await loadConvos();renderList();
+  });
+ }
+
+ async function sendChatMedia(file,mType,fallbackText){
+  if(!activeId){toast('Open a chat first.');return}
+  if(file.size>25*1024*1024){toast('File must be under 25 MB.');return}
+  toast('Sending '+mType+'...');
+  try{
+   const u=await kl.user();if(!u)throw new Error('Log in first.');
+   const safeName=(file.name||(mType+'.bin')).replace(/[^a-zA-Z0-9._-]/g,'_').slice(0,80);
+   const path=u.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'-'+safeName;
+   const up=await kl.storage.from('chat-media').upload(path,file,{contentType:file.type||undefined,upsert:false});
+   if(up.error)throw up.error;
+   const pubUrl=kl.storage.from('chat-media').getPublicUrl(path).data.publicUrl;
+   const {data,error}=await kl.from('messages').insert({conversation_id:activeId,body:fallbackText||safeName,media_url:pubUrl,media_type:mType,media_name:file.name||fallbackText}).select('id,body,created_at,read_at,sender_id,media_url,media_type,media_name').single();
+   if(error)throw error;
+   if(!msgs.some(m=>m.id===data.id)){msgs.push(data);renderMessages()}await loadConvos();renderList();
+  }catch(err){
+   console.warn('Chat media error:',err);
+   toast('Could not send '+mType+'. Make sure 008_v55_chat_media_privacy.sql has been run in Supabase.');
+  }
+ }
+
+ const bindPick=(btnId,inpId,mType,label)=>{
+  const b=$(btnId),inp=$(inpId);
+  if(b&&inp)b.addEventListener('click',()=>{closeWaMenus();if(!activeId){toast('Open a chat first.');return}inp.click()});
+  if(inp)inp.addEventListener('change',()=>{const f=inp.files&&inp.files[0];inp.value='';if(f)sendChatMedia(f,mType,label||f.name)});
+ };
+ bindPick('waPickPhoto','waPhotoInput','image','Photo');
+ bindPick('waPickVideo','waVideoInput','video','Video');
+ bindPick('waPickFile','waFileInput','file',null);
+ bindPick('waPickCam','waCamInput','image','Photo');
+ bindPick('waCameraBtn','waCamInput','image','Photo');
+
+ // Voice note recording
+ let recorder=null,recChunks=[],recTimerInt=null,recSeconds=0,recCancelled=false;
+ const recBar=$('waRecBar'),recTimer=$('waRecTimer'),recCancel=$('waRecCancel');
+ function resetRec(){
+  clearInterval(recTimerInt);recTimerInt=null;recSeconds=0;
+  if(micBtn)micBtn.classList.remove('recording');
+  if(recBar)recBar.classList.remove('open');
+  if(msgInp)msgInp.style.display='';
+  syncActionBtn();
+ }
+ if(recCancel)recCancel.addEventListener('click',()=>{recCancelled=true;if(recorder&&recorder.state==='recording')recorder.stop();resetRec()});
+ if(micBtn)micBtn.addEventListener('click',async()=>{
+  if(!activeId){toast('Open a chat first.');return}
+  if(recorder&&recorder.state==='recording'){recCancelled=false;recorder.stop();return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('Voice notes are not supported on this browser.');return}
+  try{
+   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   recChunks=[];recCancelled=false;recSeconds=0;
+   const mime=MediaRecorder.isTypeSupported('audio/webm')?'audio/webm':(MediaRecorder.isTypeSupported('audio/mp4')?'audio/mp4':'');
+   recorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+   recorder.ondataavailable=e=>{if(e.data&&e.data.size>0)recChunks.push(e.data)};
+   recorder.onstop=()=>{
+    stream.getTracks().forEach(t=>t.stop());
+    const blob=new Blob(recChunks,{type:recorder.mimeType||'audio/webm'});
+    resetRec();
+    if(recCancelled||blob.size<300)return;
+    const ext=blob.type.includes('mp4')?'m4a':'webm';
+    const file=new File([blob],'voice-note-'+Date.now()+'.'+ext,{type:blob.type||'audio/webm'});
+    sendChatMedia(file,'audio','Voice note');
+   };
+   recorder.start();
+   micBtn.classList.add('recording');
+   if(msgInp)msgInp.style.display='none';
+   if(recBar)recBar.classList.add('open');
+   if(recTimer)recTimer.textContent='Recording 0:00 (tap mic to send)';
+   recTimerInt=setInterval(()=>{
+    recSeconds++;
+    const mm=Math.floor(recSeconds/60),ss=String(recSeconds%60).padStart(2,'0');
+    if(recTimer)recTimer.textContent='Recording '+mm+':'+ss+' (tap mic to send)';
+   },1000);
+  }catch(err){
+   toast('Microphone permission denied.');
+   resetRec();
+  }
+ });
+
  await loadBlocks();await loadConvos();renderList();
  if(params.get('to'))startWith(params.get('to'));
+ else if(params.get('chat'))openChat(params.get('chat'));
 })();
 </script>
 </body></html>
