@@ -66,42 +66,47 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
 <div id="communityFeed" class="community-feed" aria-live="polite"></div>
 </section>
 <section class="card"><h2 class="section">Keep the loop safe</h2><div class="guideline-grid"><div class="guideline"><i data-lucide="heart-handshake"></i><strong>Respect people</strong><p>No bullying, harassment or targeted humiliation.</p></div><div class="guideline"><i data-lucide="user-round-x"></i><strong>Protect privacy</strong><p>Don't post phone numbers, addresses, private chats or identifying details.</p></div><div class="guideline"><i data-lucide="flag"></i><strong>Report harm</strong><p>Flag threats, hate, impersonation and unsafe content.</p></div></div></section>
-</main><aside class="right"><section class="panel"><h3>Community pulse</h3><div class="item"><span class="tileicon"><i data-lucide="messages-square"></i></span><div><strong>Open conversations</strong><small>Share ideas without attacking people</small></div></div><div class="item"><span class="tileicon"><i data-lucide="shield-check"></i></span><div><strong>Moderated space</strong><small>Reports help keep the wall safer</small></div></div></section><section class="panel"><h3>Posting reminder</h3><p>Anonymous posts hide your public profile from the post card. This prototype does not provide real anonymity or moderation; a production service needs secure accounts, server-side controls and trained moderators.</p></section><p class="footnote">KabaLoop is an independent community concept, not an official university platform.</p></aside></div></div><nav id="kl-mobile-nav" aria-label="Main mobile navigation"><a class="kl-mobile-item" href="index.html"><i data-lucide="house"></i><span>Home</span></a><a class="kl-mobile-item" href="explore.html"><i data-lucide="compass"></i><span>Explore</span></a><a class="kl-mobile-item" href="messages.html"><i data-lucide="messages-square"></i><span>Chats</span></a><a class="kl-mobile-item" href="profile.html"><i data-lucide="user-round"></i><span>Profile</span></a></nav><div class="toast" id="toast"></div><script>
-(() => {
-  const $ = (selector, root=document) => root.querySelector(selector);
-  const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
-  const KEY = 'kabaloop-confessions-v15';
-  const seed = [
-    {id:'sample-1',type:'question',text:'What is one practical skill you wish your department taught more often?',likes:18,liked:false,comments:[{text:'Public speaking and presentation skills, honestly.'}],created:Date.now()-3600000,sample:true},
-    {id:'sample-2',type:'cruise',text:'That feeling when you say “I am on my way” but you have not even entered the bathroom yet.',likes:31,liked:false,comments:[{text:'This one is too accurate.'},{text:'Abeg no expose us'}],created:Date.now()-7200000,sample:true},
-    {id:'sample-3',type:'confession',text:'Sometimes the hardest part of school is trying to balance classes, personal goals and rest. If you are figuring it out too, you are not alone.',likes:24,liked:false,comments:[],created:Date.now()-10800000,sample:true}
-  ];
-  let posts=[]; let activeType='confession'; let activeFilter='all';
-  try { posts=JSON.parse(localStorage.getItem(KEY)||'[]'); if(!Array.isArray(posts)) posts=[]; } catch { posts=[]; }
-  const save=()=>localStorage.setItem(KEY,JSON.stringify(posts));
-  const escapeHTML=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  const allPosts=()=>[...posts,...seed];
-  const toast=(message)=>{let node=$('#toast');node.textContent=message;node.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>node.classList.remove('show'),2200)};
-  const kindName=type=>({confession:'Confession',cruise:'Cruise',question:'Question'}[type]||'Post');
-  function render(){
-    const list=allPosts().filter(p=>activeFilter==='all'||p.type===activeFilter);
-    list.sort((a,b)=>$('#sortPosts').value==='popular'?(b.likes-a.likes):(b.created-a.created));
-    const feed=$('#communityFeed');
-    if(!list.length){feed.innerHTML='<div class="empty-feed"><i data-lucide="messages-square"></i><div>No posts in this category yet. Start the conversation.</div></div>';}
-    else feed.innerHTML=list.map(p=>`<article class="community-post" data-post="${escapeHTML(p.id)}"><div class="post-top"><span class="post-avatar"><i data-lucide="${p.type==='question'?'circle-help':p.type==='cruise'?'laugh':'lock-keyhole'}"></i></span><div class="post-author"><strong>Anonymous student</strong><small>${p.sample?'Community preview':new Date(p.created).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}</small></div><span class="post-kind">${kindName(p.type)}</span></div><p class="post-copy">${escapeHTML(p.text)}</p><div class="post-actions"><button class="post-action ${p.liked?'liked':''}" data-action="like"><i data-lucide="heart"></i>${p.likes} likes</button><button class="post-action" data-action="comments"><i data-lucide="message-circle"></i>${(p.comments||[]).length} comments</button><button class="post-action report" data-action="report"><i data-lucide="flag"></i>Report</button></div><div class="post-comments" hidden><div class="comment-list">${(p.comments||[]).map(c=>`<div class="comment"><b>Community member:</b> ${escapeHTML(c.text)}</div>`).join('')||'<div class="comment">No comments yet. Start respectfully.</div>'}</div><form class="comment-form"><input name="comment" maxlength="180" placeholder="Add a respectful comment..." aria-label="Add a comment"><button type="submit">Send</button></form></div></article>`).join('');
-    if(window.lucide)window.lucide.createIcons();
-  }
-  $$('.type-btn').forEach(btn=>btn.addEventListener('click',()=>{activeType=btn.dataset.type;$$('.type-btn').forEach(x=>x.classList.toggle('active',x===btn));$('#publishPost').innerHTML=`<i data-lucide="send"></i> Publish ${activeType==='question'?'question':activeType==='cruise'?'cruise':'anonymously'}`;if(window.lucide)window.lucide.createIcons();}));
-  $$('.feed-filter').forEach(btn=>btn.addEventListener('click',()=>{activeFilter=btn.dataset.filter;$$('.feed-filter').forEach(x=>x.classList.toggle('active',x===btn));render();}));
-  $('#sortPosts').addEventListener('change',render);
-  $('#confessionText').addEventListener('input',e=>$('#charCount').textContent=`${e.target.value.length} / 500`);
-  $('#publishPost').addEventListener('click',()=>{const field=$('#confessionText'),text=field.value.trim();if(text.length<4){toast('Write a little more before publishing.');field.focus();return;}posts.unshift({id:'post-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),type:activeType,text,likes:0,liked:false,comments:[],created:Date.now(),sample:false});save();field.value='';$('#charCount').textContent='0 / 500';activeFilter='all';$$('.feed-filter').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));render();toast('Your anonymous post has been added to this browser.');});
-  $('#communityFeed').addEventListener('click',e=>{const btn=e.target.closest('[data-action]');if(!btn)return;const card=btn.closest('[data-post]'),id=card.dataset.post,post=allPosts().find(p=>p.id===id);if(!post)return;const action=btn.dataset.action;if(action==='like'){if(post.sample){post.liked=!post.liked;post.likes+=post.liked?1:-1;}else{post.liked=!post.liked;post.likes=Math.max(0,post.likes+(post.liked?1:-1));save();}render();}else if(action==='comments'){const box=$('.post-comments',card);box.hidden=!box.hidden;}else if(action==='report'){if(!confirm('Report this post for moderator review?'))return;toast('Report recorded in this local preview.');}});
-  $('#communityFeed').addEventListener('submit',e=>{if(!e.target.matches('.comment-form'))return;e.preventDefault();const card=e.target.closest('[data-post]'),post=allPosts().find(p=>p.id===card.dataset.post),field=$('input[name="comment"]',e.target),text=field.value.trim();if(!text)return;if(post.sample){post.comments.push({text});}else{post.comments.push({text});save();}render();const updated=$(`[data-post="${CSS.escape(post.id)}"]`);if(updated){$('.post-comments',updated).hidden=false;}toast('Comment added to this browser.');});
-  const themeBtn=$('#theme');function setTheme(theme){document.body.dataset.theme=theme;localStorage.setItem('kabaloop-theme',theme);themeBtn.innerHTML=theme==='dark'?'<i data-lucide="sun"></i>':'<i data-lucide="moon"></i>';if(window.lucide)window.lucide.createIcons();}setTheme(localStorage.getItem('kabaloop-theme')||'light');themeBtn.addEventListener('click',()=>setTheme(document.body.dataset.theme==='dark'?'light':'dark'));
-  $$('[data-toast]').forEach(el=>el.addEventListener('click',()=>toast(el.dataset.toast)));
-  render();
-})();
-</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+</main><aside class="right"><section class="panel"><h3>Community pulse</h3><div class="item"><span class="tileicon"><i data-lucide="messages-square"></i></span><div><strong>Open conversations</strong><small>Share ideas without attacking people</small></div></div><div class="item"><span class="tileicon"><i data-lucide="shield-check"></i></span><div><strong>Moderated space</strong><small>Reports help keep the wall safer</small></div></div></section><section class="panel"><h3>Posting reminder</h3><p>Anonymous posts hide your public profile from the post card. This prototype does not provide real anonymity or moderation; a production service needs secure accounts, server-side controls and trained moderators.</p></section><p class="footnote">KabaLoop is an independent community concept, not an official university platform.</p></aside></div></div><nav id="kl-mobile-nav" aria-label="Main mobile navigation"><a class="kl-mobile-item" href="index.html"><i data-lucide="house"></i><span>Home</span></a><a class="kl-mobile-item" href="explore.html"><i data-lucide="compass"></i><span>Explore</span></a><a class="kl-mobile-item" href="messages.html"><i data-lucide="messages-square"></i><span>Chats</span></a><a class="kl-mobile-item" href="profile.html"><i data-lucide="user-round"></i><span>Profile</span></a></nav><div class="toast" id="toast"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
 <script src="js/kl-supabase.js"></script>
-</body></html>
+<script src="js/kl-moderation.js"></script><script>
+(async()=>{
+ const $=id=>document.getElementById(id),feed=$('communityFeed'),text=$('confessionText');
+ const theme=t=>{document.body.dataset.theme=t;localStorage.setItem('kabaloop-theme',t)};
+ theme(localStorage.getItem('kabaloop-theme')||'light');
+ if($('theme'))$('theme').onclick=()=>theme(document.body.dataset.theme==='dark'?'light':'dark');
+ if(window.lucide)lucide.createIcons();
+ let type='confession',rows=[];
+ document.querySelectorAll('.type-btn').forEach(b=>b.onclick=()=>{type=b.dataset.type;document.querySelectorAll('.type-btn').forEach(x=>x.classList.toggle('active',x===b))});
+ text.oninput=()=>{if($('charCount'))$('charCount').textContent=text.value.length};
+ const say=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2500)};
+ const note=t=>{const p=document.createElement('p');p.style.cssText='text-align:center;padding:24px';p.textContent=t;feed.replaceChildren(p)};
+ const me=window.kl&&await kl.user();
+ if(!me){note('Log in to read and share anonymous posts.');$('publishPost').onclick=()=>location.href='auth.html?next=confessions.html';return}
+ const render=()=>{
+  if(!rows.length)return note('No posts yet. Share the first one.');
+  const list=[...rows];if(/old/i.test($('sortPosts').value))list.reverse();
+  feed.replaceChildren(...list.map(r=>{
+   const a=document.createElement('article');a.style.cssText='padding:16px;border-bottom:1px solid rgba(128,128,128,.3)';
+   const h=document.createElement('strong'),p=document.createElement('p'),b=document.createElement('button');
+   h.textContent='Anonymous · '+r.kind+' · '+new Date(r.created_at).toLocaleDateString();p.textContent=r.body;p.style.whiteSpace='pre-wrap';
+   b.type='button';b.textContent=r.can_delete?'Delete':'Report';
+   b.onclick=async()=>{
+    if(!r.can_delete)return kl.openReportModal({targetType:'confession',targetId:r.id,label:'anonymous post',onSuccess:()=>say('Report submitted.')});
+    if(!confirm('Delete this post?'))return;
+    const d=await kl.rpc('kl_delete_confession',{p_id:r.id});if(d.error)return say('Could not delete it.');load();
+   };
+   a.append(h,p,b);return a}));
+ };
+ const load=async()=>{const r=await kl.rpc('kl_confessions');if(r.error)return note('Could not load posts.');rows=r.data;render()};
+ $('sortPosts').onchange=render;
+ $('publishPost').onclick=async()=>{
+  const body=text.value.trim();if(!body)return say('Write something first.');
+  $('publishPost').disabled=true;
+  const r=await kl.rpc('kl_post_confession',{p_kind:type,p_body:body.slice(0,1000)});
+  $('publishPost').disabled=false;
+  if(r.error)return say('Could not publish your post.');
+  text.value='';say('Published.');load();
+ };
+ note('Loading posts…');load();
+})();
+</script></body></html>
