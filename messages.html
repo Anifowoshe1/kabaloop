@@ -110,7 +110,7 @@ body[data-theme="dark"] .kl-wa-popover{background:#151426;color:#f5f3ff;border-c
 .kl-chat-menu>div button{display:flex!important;align-items:center;justify-content:flex-start;gap:12px;width:100%!important;height:46px!important;padding:0 14px!important;background:transparent!important;border:0!important;border-radius:0!important;color:#e9edef!important}
 .kl-chat-menu>div button[hidden]{display:none!important}
 #reportChatUser::after{content:"Report"}#blockChatUser::after{content:"Block"}#blockChatUser[title="Unblock user"]::after{content:"Unblock"}#searchInChat::after{content:"Search"}#deleteChat::after{content:"Delete chat"}
-</style><style>body.kl-chatting .topbar{display:none!important}body.kl-chatting #chatShell.kl-fill .chat-head{padding-top:calc(8px + env(safe-area-inset-top,0px))!important}</style></head><body><div class="app"><header class="topbar"><a class="brand" href="index.html"><span class="mark" style="background:transparent!important;padding:0!important;box-shadow:none!important;overflow:hidden"><img src="assets/kabaloop-logo.png" alt="KabaLoop" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit"></span><span>KABA<em>LOOP</em></span></a><label class="search"><i data-lucide="search"></i><input placeholder="Search people, posts, events..."></label><div class="actions"><button class="iconbtn" id="theme" aria-label="Toggle theme"><i data-lucide="moon"></i></button><a class="iconbtn notification-link" href="notifications.html" aria-label="Notifications" title="Notifications"><i data-lucide="bell"></i><span class="nav-notice-dot" aria-hidden="true"></span></a></div></header><div class="layout"><aside class="sidebar"><div class="sidebox kl-sidebox"><div class="label kl-group">Main</div><a class="nav-link" href="index.html"><i data-lucide="house"></i>Home feed</a><a class="nav-link" href="explore.html"><i data-lucide="compass"></i>Explore</a><a class="nav-link active" href="messages.html" aria-current="page"><i data-lucide="message-circle"></i>Messages</a><a class="nav-link" href="notifications.html"><i data-lucide="bell"></i>Notifications</a><div class="label kl-group">Community</div><a class="nav-link" href="communities.html"><i data-lucide="users-round"></i>Communities</a><a class="nav-link" href="people.html"><i data-lucide="users"></i>People</a><a class="nav-link" href="confessions.html"><i data-lucide="messages-square"></i>Cruise & confessions</a><a class="nav-link" href="events.html"><i data-lucide="calendar-days"></i>Campus events</a><a class="nav-link" href="marketplace.html"><i data-lucide="store"></i>Campus market</a><a class="nav-link" href="polls.html"><i data-lucide="chart-no-axes-column-increasing"></i>Campus polls</a><a class="nav-link" href="questions.html"><i data-lucide="message-circle-question"></i>Campus Q&A</a><div class="label kl-group">Study & growth</div><a class="nav-link" href="study-hub.html"><i data-lucide="graduation-cap"></i>Study hub</a><a class="nav-link" href="planner.html"><i data-lucide="calendar-check"></i>Study planner</a><a class="nav-link" href="opportunities.html"><i data-lucide="briefcase-business"></i>Opportunities</a><a class="nav-link" href="lost-found.html"><i data-lucide="package-search"></i>Lost & found</a><div class="label kl-group">You</div><a class="nav-link" href="profile.html"><i data-lucide="user-round"></i>My profile</a><a class="nav-link" href="saved.html"><i data-lucide="bookmark"></i>Saved posts</a><a class="nav-link" href="activity.html"><i data-lucide="chart-no-axes-combined"></i>My activity</a><a class="nav-link" href="creator-studio.html"><i data-lucide="clapperboard"></i>Creator studio</a><a class="nav-link" href="settings.html"><i data-lucide="settings-2"></i>Settings</a><div class="label kl-group">Help & safety</div><a class="nav-link" href="verification.html"><i data-lucide="badge-check"></i>Student verification</a><a class="nav-link" href="safety.html"><i data-lucide="shield-check"></i>Safety centre</a><a class="nav-link" href="help-desk.html"><i data-lucide="life-buoy"></i>Help desk</a><a class="nav-link" href="legal.html"><i data-lucide="scale"></i>Guidelines & legal</a><div class="promo"><b>Your campus. Your community.</b><p>Share ideas, discover activities and connect with people around you.</p><a href="auth.html">Create account</a></div></div></aside><main>
+</style><style>body.kl-chatting .topbar{display:none!important}body.kl-chatting #chatShell.kl-fill .chat-head{padding-top:calc(8px + env(safe-area-inset-top,0px))!important}</style><style>#messagesArea [data-mid]{touch-action:pan-y}.kl-quote{border-left:4px solid #a78bfa;background:rgba(255,255,255,.08);border-radius:8px;padding:6px 8px;margin-bottom:5px;font-size:12px;max-height:44px;overflow:hidden}#klReplyBar{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 12px;border-left:4px solid #a78bfa;background:#202c33;color:#e9edef;font-size:13px}#klReplyBar span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#klReplyBar button{background:none;border:0;color:inherit;font-size:22px}.inbox-search{display:flex!important;align-items:center!important;gap:8px}.inbox-search svg{position:static!important;flex:none;margin:0!important;transform:none!important}.inbox-search input{flex:1;min-width:0;margin:0!important;padding-left:4px!important}</style><style>a.iconbtn.notification-link{display:inline-grid!important;place-items:center!important;padding:0!important}a.iconbtn.notification-link svg{margin:0!important}</style><style>#messagesArea .bubble-row>*{max-width:85%}#messagesArea .bubble{max-width:100%!important;width:max-content;word-break:normal!important;overflow-wrap:break-word!important}#messagesArea [data-mid]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.kl-x{display:block;font-size:12px;opacity:.85}#klAct{width:min(86vw,320px);border:0;border-radius:16px;background:#202c33;color:#e9edef;padding:8px}#klAct>button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;padding:12px}#klAct>div{display:flex;justify-content:space-between}#klAct>div button{background:none;border:0;font-size:26px}#klAct textarea{width:100%;box-sizing:border-box;min-height:90px}</style></head><body><div class="app"><header class="topbar"><a class="brand" href="index.html"><span class="mark" style="background:transparent!important;padding:0!important;box-shadow:none!important;overflow:hidden"><img src="assets/kabaloop-logo.png" alt="KabaLoop" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit"></span><span>KABA<em>LOOP</em></span></a><label class="search"><i data-lucide="search"></i><input placeholder="Search people, posts, events..."></label><div class="actions"><button class="iconbtn" id="theme" aria-label="Toggle theme"><i data-lucide="moon"></i></button><a class="iconbtn notification-link" href="notifications.html" aria-label="Notifications" title="Notifications"><i data-lucide="bell"></i><span class="nav-notice-dot" aria-hidden="true"></span></a></div></header><div class="layout"><aside class="sidebar"><div class="sidebox kl-sidebox"><div class="label kl-group">Main</div><a class="nav-link" href="index.html"><i data-lucide="house"></i>Home feed</a><a class="nav-link" href="explore.html"><i data-lucide="compass"></i>Explore</a><a class="nav-link active" href="messages.html" aria-current="page"><i data-lucide="message-circle"></i>Messages</a><a class="nav-link" href="notifications.html"><i data-lucide="bell"></i>Notifications</a><div class="label kl-group">Community</div><a class="nav-link" href="communities.html"><i data-lucide="users-round"></i>Communities</a><a class="nav-link" href="people.html"><i data-lucide="users"></i>People</a><a class="nav-link" href="confessions.html"><i data-lucide="messages-square"></i>Cruise & confessions</a><a class="nav-link" href="events.html"><i data-lucide="calendar-days"></i>Campus events</a><a class="nav-link" href="marketplace.html"><i data-lucide="store"></i>Campus market</a><a class="nav-link" href="polls.html"><i data-lucide="chart-no-axes-column-increasing"></i>Campus polls</a><a class="nav-link" href="questions.html"><i data-lucide="message-circle-question"></i>Campus Q&A</a><div class="label kl-group">Study & growth</div><a class="nav-link" href="study-hub.html"><i data-lucide="graduation-cap"></i>Study hub</a><a class="nav-link" href="planner.html"><i data-lucide="calendar-check"></i>Study planner</a><a class="nav-link" href="opportunities.html"><i data-lucide="briefcase-business"></i>Opportunities</a><a class="nav-link" href="lost-found.html"><i data-lucide="package-search"></i>Lost & found</a><div class="label kl-group">You</div><a class="nav-link" href="profile.html"><i data-lucide="user-round"></i>My profile</a><a class="nav-link" href="saved.html"><i data-lucide="bookmark"></i>Saved posts</a><a class="nav-link" href="activity.html"><i data-lucide="chart-no-axes-combined"></i>My activity</a><a class="nav-link" href="creator-studio.html"><i data-lucide="clapperboard"></i>Creator studio</a><a class="nav-link" href="settings.html"><i data-lucide="settings-2"></i>Settings</a><div class="label kl-group">Help & safety</div><a class="nav-link" href="verification.html"><i data-lucide="badge-check"></i>Student verification</a><a class="nav-link" href="safety.html"><i data-lucide="shield-check"></i>Safety centre</a><a class="nav-link" href="help-desk.html"><i data-lucide="life-buoy"></i>Help desk</a><a class="nav-link" href="legal.html"><i data-lucide="scale"></i>Guidelines & legal</a><div class="promo"><b>Your campus. Your community.</b><p>Share ideas, discover activities and connect with people around you.</p><a href="auth.html">Create account</a></div></div></aside><main>
 
 <section class="card chat-shell" id="chatShell" aria-label="Messaging inbox">
  <aside class="inbox"><div class="inbox-head"><div class="inbox-title"><h2>Inbox</h2><span class="pill" id="chatCount">3 chats</span></div><label class="inbox-search"><i data-lucide="search"></i><input id="chatSearch" type="search" placeholder="Search conversations..." aria-label="Search conversations"></label></div><div class="conversation-list" id="conversationList"></div></aside>
@@ -126,8 +126,8 @@ document.getElementById('backInbox').addEventListener('click',()=>document.getEl
 document.addEventListener('keydown',e=>{if(e.target.id==='messageInput'&&e.key==='Enter'&&!e.shiftKey&&!e.defaultPrevented){e.preventDefault();document.getElementById('messageForm').requestSubmit()}});
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
-<script src="js/kl-supabase.js"></script>
-<script src="js/kl-moderation.js"></script>
+<script src="js/kl-supabase.js?v=57"></script><script src="js/kl-media.js?v=57"></script>
+<script src="js/kl-moderation.js?v=57"></script>
 <script id="kabaloop-live-chats">
 (async()=>{
  if(!window.kl)return;
@@ -141,7 +141,7 @@ document.addEventListener('keydown',e=>{if(e.target.id==='messageInput'&&e.key==
  const icons=()=>{if(window.lucide)window.lucide.createIcons()};
  const name=p=>kl.displayName(p);
  const fmt=t=>{const d=new Date(t);return d.toDateString()===new Date().toDateString()?d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString([],{month:'short',day:'numeric'})};
- const avatarHTML=p=>p&&p.avatar_url?`<img src="${esc(p.avatar_url)}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:esc(kl.initials(name(p)));
+ const avatarHTML=p=>p&&p.avatar_url?`<img loading="lazy" decoding="async" src="${esc(p.avatar_url)}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:esc(kl.initials(name(p)));
  const PF='id,display_name,first_name,last_name,avatar_url,department,is_admin';
  let convos=[],people=[],activeId=null,msgs=[],blockedSet=new Set();
  async function loadBlocks(){try{const rows=await kl.getBlocks();blockedSet=new Set(rows.map(r=>r.blocked_id))}catch{blockedSet=new Set()}}
@@ -165,7 +165,7 @@ document.addEventListener('keydown',e=>{if(e.target.id==='messageInput'&&e.key==
   $('chatCount').textContent=convos.length+' chat'+(convos.length===1?'':'s');
  }
  function renderEmpty(){$('activeName').textContent='Choose a conversation';$('activeStatus').textContent='Your campus connections';$('activeAvatar').textContent='KL';$('messagesArea').innerHTML='<div class="empty-chat"><i data-lucide="messages-square"></i><strong>Your conversations live here</strong><p>Pick a chat, or search for someone by name to start a new one.</p></div>';$('messageInput').disabled=true;$('deleteChat').disabled=true;syncModButtons(null);icons()}
- function bubble(m){const h=bubbleBase(m);return m.sender_id===me.id?h.replace(/(class="bubble-time"[^>]*>[^<]*)/,(x)=>x+(m.read_at?' <b style="color:#53bdeb" title="Read">✓✓</b>':' <b title="Sent">✓</b>')):h}
+ function bubble(m){klSeen.set(m.id,m);let h=bubbleBase(m).replace('class="bubble-row',()=>'data-mid="'+esc(m.id)+'" class="bubble-row');const q=m.reply_to&&klSeen.get(m.reply_to);if(m.reply_to)h=h.replace(/<div class="bubble"[^>]*>/,x=>x+'<div class="kl-quote">'+esc(q?klText(q):'Earlier message')+'</div>');return m.sender_id===me.id?h.replace(/(class="bubble-time"[^>]*>[^<]*)/,(x)=>x+(m.read_at?' <b style="color:#53bdeb" title="Read">✓✓</b>':' <b title="Sent">✓</b>')):h}
  function bubbleBase(m){
   const mine=m.sender_id===me.id;
   const mt=m.media_type||'';
@@ -176,17 +176,17 @@ document.addEventListener('keydown',e=>{if(e.target.id==='messageInput'&&e.key==
     const label=(m.body||'LOOP!').replace(/^\[sticker:\s*|\]$/gi,'');
     inner=`<span class="kl-sticker-card">${esc(label)}<small>KABALOOP</small></span>`;
   } else {
-    if(url && mt==='image') inner+=`<img class="bubble-media-img" src="${esc(url)}" alt="${esc(fname)}" loading="lazy" data-chat-img="${esc(url)}">`;
-    else if(url && mt==='video') inner+=`<video class="bubble-media-vid" src="${esc(url)}" controls playsinline preload="metadata"></video>`;
-    else if(url && mt==='audio') inner+=`<audio class="bubble-media-audio" src="${esc(url)}" controls preload="metadata"></audio>`;
-    else if(url && mt==='file') inner+=`<a class="bubble-media-file" href="${esc(url)}" target="_blank" rel="noopener" download="${esc(fname)}"><i data-lucide="file-down"></i><span>${esc(fname)}</span></a>`;
+    if(url && mt==='image') inner+=`<img class="bubble-media-img" data-kl-private="${esc(url)}" alt="${esc(fname)}" data-chat-img="${esc(url)}">`;
+    else if(url && mt==='video') inner+=kl.mediaButtonHTML('video',url,'',true);
+    else if(url && mt==='audio') inner+=kl.mediaButtonHTML('audio',url,'',true);
+    else if(url && mt==='file') inner+=`<a class="bubble-media-file" href="#" data-kl-file="${esc(url)}" data-name="${esc(fname)}"><i data-lucide="file-down"></i><span>${esc(fname)}</span></a>`;
     if(m.body && !(mt==='image'&&m.body==='Photo') && !(mt==='video'&&m.body==='Video') && !(mt==='audio') && !(mt==='file'&&m.body===fname)){
       inner+=`<div>${esc(m.body).replace(/\n/g,'<br>')}</div>`;
     }
   }
   return `<div class="bubble-row ${mine?'mine':''}" data-mid="${m.id}"><div class="bubble${mt==='sticker'?' is-sticker':''}">${inner}</div><time class="bubble-time">${esc(fmt(m.created_at))}</time></div>`;
 }
- function renderMessages(){const a=$('messagesArea');a.innerHTML=msgs.length?'<div class="day-label">Messages</div>'+msgs.map(bubble).join(''):'<div class="empty-chat"><i data-lucide="hand"></i><strong>Say hello</strong><p>Send the first message to start this chat.</p></div>';a.scrollTop=a.scrollHeight;icons()}
+ function renderMessages(){const a=$('messagesArea');a.innerHTML=msgs.length?'<div class="day-label">Messages</div>'+msgs.map(bubble).join(''):'<div class="empty-chat"><i data-lucide="hand"></i><strong>Say hello</strong><p>Send the first message to start this chat.</p></div>';a.scrollTop=a.scrollHeight;kl.loadPrivateImages(a,()=>{if(a.scrollHeight-a.scrollTop-a.clientHeight<400)a.scrollTop=a.scrollHeight});icons()}
  async function markRead(id){
   await kl.from('messages').update({read_at:new Date().toISOString()}).eq('conversation_id',id).neq('sender_id',me.id).is('read_at',null);
   await kl.from('notifications').update({read:true}).eq('user_id',me.id).eq('conversation_id',id).eq('read',false);
@@ -200,7 +200,7 @@ document.addEventListener('keydown',e=>{if(e.target.id==='messageInput'&&e.key==
   $('activeAvatar').onclick=goProfile;
   const cp=document.querySelector('.chat-person');if(cp){cp.onclick=goProfile;cp.title='View profile';}
   $('deleteChat').disabled=false;syncModButtons(c);$('messagesArea').innerHTML='<div class="day-label">Loading messages…</div>';
-  const {data,error}=await kl.from('messages').select('id,body,created_at,sender_id,media_url,media_type,media_name,read_at').eq('conversation_id',id).order('created_at',{ascending:false}).limit(200);
+  const {data,error}=await kl.from('messages').select('*').eq('conversation_id',id).order('created_at',{ascending:false}).limit(200);
   if(activeId!==id)return;if(error){toast('Could not load messages.');return}
   msgs=data.reverse();renderMessages();markRead(id);
  }
@@ -213,7 +213,7 @@ document.addEventListener('keydown',e=>{if(e.target.id==='messageInput'&&e.key==
  let st;$('chatSearch').addEventListener('input',()=>{renderList();clearTimeout(st);st=setTimeout(async()=>{const q=$('chatSearch').value.trim().replace(/[,()%*\\]/g,'');if(q.length<2){people=[];renderList();return}
   const {data}=await kl.from('profiles').select(PF).neq('id',me.id).or(`display_name.ilike.%${q}%,first_name.ilike.%${q}%,last_name.ilike.%${q}%,username.ilike.%${q}%`).limit(8);people=data||[];renderList()},250)});
  $('messageForm').addEventListener('submit',async e=>{e.preventDefault();const input=$('messageInput'),body=input.value.trim();if(!activeId||!body)return;input.value='';
-  const {data,error}=await kl.from('messages').insert({conversation_id:activeId,body:body.slice(0,2000)}).select('id,body,created_at,sender_id,media_url,media_type,media_name,read_at').single();
+  const {data,error}=await kl.from('messages').insert({conversation_id:activeId,body:body.slice(0,2000),...klReplyField(activeId)}).select('*').single();
   if(error){input.value=body;toast(/row-level security|blocked|suspend/i.test(error.message||'')?'Message could not be sent because messaging is unavailable or blocked.':'Message not sent. Check your connection and try again.');return}
   if(!msgs.some(m=>m.id===data.id)){msgs.push(data);renderMessages()}await loadConvos();renderList()});
  $('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('messageForm').requestSubmit()}});
@@ -227,8 +227,10 @@ document.addEventListener('keydown',e=>{if(e.target.id==='messageInput'&&e.key==
  $('chatShell').classList.remove('chat-open');activeId=null;renderEmpty();
 
  $('messagesArea').addEventListener('click',e=>{
+  const file=e.target.closest('[data-kl-file]');
+  if(file){e.preventDefault();kl.downloadPrivate(file.dataset.klFile,file.dataset.name).catch(()=>toast('Could not open that file.'));return}
   const img=e.target.closest('[data-chat-img]');
-  if(img&&kl.openImageLightbox)kl.openImageLightbox(img.dataset.chatImg);
+  if(img&&kl.openImageLightbox)kl.privateUrl(img.dataset.chatImg).then(u=>kl.openImageLightbox(u)).catch(()=>toast('Could not open that photo.'));
  });
 
  const attachBtn=$('waAttachBtn'),attachMenu=$('waAttachMenu'),stickerBtn=$('waStickerBtn'),stickerMenu=$('waStickerMenu');
@@ -246,7 +248,7 @@ document.addEventListener('keydown',e=>{if(e.target.id==='messageInput'&&e.key==
    const b=e.target.closest('[data-sticker]');if(!b)return;closeWaMenus();
    if(!activeId){toast('Open a chat first.');return}
    const label=b.dataset.sticker;
-   const {data,error}=await kl.from('messages').insert({conversation_id:activeId,body:'[sticker: '+label+']',media_type:'sticker',media_name:label}).select('id,body,created_at,sender_id,media_url,media_type,media_name,read_at').single();
+   const {data,error}=await kl.from('messages').insert({conversation_id:activeId,body:'[sticker: '+label+']',media_type:'sticker',media_name:label,...klReplyField(activeId)}).select('*').single();
    if(error){toast('Run 008_v55_chat_media_privacy.sql in Supabase first to enable stickers.');return}
    if(!msgs.some(m=>m.id===data.id)){msgs.push(data);renderMessages()}await loadConvos();renderList();
   });
@@ -255,15 +257,18 @@ document.addEventListener('keydown',e=>{if(e.target.id==='messageInput'&&e.key==
  async function sendChatMedia(file,mType,fallbackText){
   if(!activeId){toast('Open a chat first.');return}
   if(file.size>25*1024*1024){toast('File must be under 25 MB.');return}
+  if(mType==='image'&&fallbackText!=='Sticker'){const small=await kl.shrinkImage(file,'chat-media');if(small!==file)file=new File([small],(file.name||'photo').replace(/\.\w+$/,'')+'.'+small.type.split('/')[1],{type:small.type})}
   toast('Sending '+mType+'...');
   try{
    const u=await kl.user();if(!u)throw new Error('Log in first.');
    const safeName=(file.name||(mType+'.bin')).replace(/[^a-zA-Z0-9._-]/g,'_').slice(0,80);
    const path=u.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'-'+safeName;
-   const up=await kl.storage.from('chat-media').upload(path,file,{contentType:file.type||undefined,upsert:false});
+   const up=await kl.storage.from('chat-media').upload(path,file,{contentType:file.type||undefined,cacheControl:'31536000',upsert:false});
    if(up.error)throw up.error;
+   await kl.rememberPrivate('chat-media',path,file);
+   // Stored in the same format as older messages. The address alone no longer opens a private file.
    const pubUrl=kl.storage.from('chat-media').getPublicUrl(path).data.publicUrl;
-   const {data,error}=await kl.from('messages').insert({conversation_id:activeId,body:fallbackText||safeName,media_url:pubUrl,media_type:mType,media_name:file.name||fallbackText}).select('id,body,created_at,sender_id,media_url,media_type,media_name,read_at').single();
+   const {data,error}=await kl.from('messages').insert({conversation_id:activeId,body:fallbackText||safeName,media_url:pubUrl,media_type:mType,media_name:file.name||fallbackText,...klReplyField(activeId)}).select('*').single();
    if(error)throw error;
    if(!msgs.some(m=>m.id===data.id)){msgs.push(data);renderMessages()}await loadConvos();renderList();
   }catch(err){
@@ -347,15 +352,16 @@ document.addEventListener('keydown',e=>{if(e.target.id==='messageInput'&&e.key==
      const k=Math.min(512/img.width,512/img.height),w=img.width*k,h=img.height*k;
      c.getContext('2d').drawImage(img,(512-w)/2,(512-h)/2,w,h);
      const blob=await new Promise(r=>c.toBlob(r,'image/webp',.85));
-     const up=await box.upload(me.id+'/'+Date.now()+'.webp',blob,{contentType:blob.type});
+     const up=await box.upload(me.id+'/'+Date.now()+'.webp',blob,{contentType:blob.type,cacheControl:'31536000'});
      if(up.error)throw up.error;load();
     }catch(e){toast('Could not create that sticker.')}
    };
    for(const f of data){
-    const path=me.id+'/'+f.name,file=await box.download(path);if(file.error)continue;
+    const path=me.id+'/'+f.name;let local;try{local=await kl.privateUrl(path,'stickers')}catch(e){continue}
+    const file={data:await(await fetch(local)).blob()};
     const cell=document.createElement('span'),b=document.createElement('button'),x=document.createElement('button'),i=document.createElement('img');
     cell.style.position='relative';b.type=x.type='button';b.style.cssText='width:72px;height:72px;padding:0;border:0;background:none;cursor:pointer';
-    i.src=URL.createObjectURL(file.data);i.alt='Send sticker';i.style.cssText='width:100%;height:100%;object-fit:contain';b.append(i);
+    i.src=local;i.alt='Send sticker';i.style.cssText='width:100%;height:100%;object-fit:contain';b.append(i);
     b.onclick=()=>{if(!activeId)return toast('Open a chat first.');if($('messageInput').disabled)return;show(false);sendChatMedia(new File([file.data],'sticker.webp',{type:file.data.type}),'image','Sticker')};
     x.textContent='×';x.setAttribute('aria-label','Delete sticker');x.style.cssText='position:absolute;top:0;right:0';
     x.onclick=async()=>{if(!confirm('Delete this sticker?'))return;const d=await box.remove([path]);if(d.error)return toast('Could not delete it.');cell.remove()};
@@ -393,4 +399,42 @@ addEventListener('resize',fit);addEventListener('load',fit);fit();}
 for(const id of ['reportChatUser','blockChatUser','searchInChat','deleteChat']){const b=document.getElementById(id);if(b)menu.lastChild.append(b)}
 head.append(menu);
 document.addEventListener('click',e=>{if(!menu.querySelector('summary').contains(e.target))menu.open=false});}
+</script><script>
+window.klSeen=new Map();
+window.klText=m=>m.media_type==='image'?(m.media_name==='sticker.webp'?'Sticker':'Photo'):m.media_type==='video'?'Video':m.media_type==='file'?m.media_name||'File':m.body;
+window.klReplyField=conv=>{const r=window.klReply;if(!r||r.conv!==conv)return{};setTimeout(klCancel,0);return{reply_to:r.id}};
+window.klCancel=()=>{window.klReply=null;document.getElementById('klReplyBar')?.remove()};
+{const area=document.getElementById('messagesArea');let row,x,y,dx=0;
+const pick=r=>{const m=klSeen.get(r.dataset.mid);if(!m)return;klCancel();window.klReply={id:m.id,conv:m.conversation_id};
+const bar=document.createElement('div');bar.id='klReplyBar';const t=document.createElement('span');t.textContent=klText(m);const c=document.createElement('button');c.type='button';c.textContent='×';c.setAttribute('aria-label','Cancel reply');c.onclick=klCancel;bar.append(t,c);
+document.getElementById('messageForm').before(bar);document.getElementById('messageInput').focus()};
+area.addEventListener('touchstart',e=>{row=e.target.closest('[data-mid]');x=e.touches[0].clientX;y=e.touches[0].clientY;dx=0},{passive:true});
+area.addEventListener('touchmove',e=>{if(!row)return;const d=e.touches[0].clientX-x;if(Math.abs(e.touches[0].clientY-y)>35){row.style.transform='';row=null;return}dx=Math.max(0,Math.min(d,80));row.style.transform='translateX('+dx+'px)'},{passive:true});
+const end=()=>{if(row){row.style.transform='';if(dx>55)pick(row)}row=null};
+area.addEventListener('touchend',end);area.addEventListener('touchcancel',end);
+area.addEventListener('dblclick',e=>{const r=e.target.closest('[data-mid]');if(r)pick(r)});
+document.getElementById('conversationList').addEventListener('click',klCancel);
+document.getElementById('backInbox').addEventListener('click',klCancel);}
+</script><dialog id="klAct"></dialog><script>
+{const area=document.getElementById('messagesArea'),d=document.getElementById('klAct');let timer;
+const extras=()=>area.querySelectorAll('[data-mid]').forEach(r=>{const m=klSeen.get(r.dataset.mid),b=r.querySelector('.bubble');if(!m||!b)return;const t=[m.pinned?'📌':'',m.edited_at?'edited':'',...Object.values(m.reactions||{})].filter(Boolean).join(' ');let x=b.querySelector('.kl-x');if(!t){x?.remove();return}if(!x){x=document.createElement('small');x.className='kl-x';b.append(x)}if(x.textContent!==t)x.textContent=t});
+new MutationObserver(extras).observe(area,{childList:true,subtree:true});
+const btn=(label,fn,box=d)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;box.append(b)};
+const act=async(m,a,v)=>{d.close();const r=await kl.rpc('kl_message_action',{p_id:m.id,p_action:a,p_value:v||null});if(r.error)return alert('Could not do that. '+r.error.message);
+const row=area.querySelector('[data-mid="'+m.id+'"]');if(a==='delete'){row?.remove();klSeen.delete(m.id);return}
+const n=(await kl.from('messages').select('*').eq('id',m.id).single()).data;if(!n)return;klSeen.set(n.id,n);if(a==='edit'&&row){const w=document.createTreeWalker(row,4);let t;while(t=w.nextNode())if(t.data.trim()===m.body.trim()){t.data=n.body;break}}extras()};
+const forward=async m=>{const me=await kl.user(),r=await kl.from('conversations').select('id,user_a,user_b,a:profiles!conversations_user_a_fkey(display_name,first_name,last_name),b:profiles!conversations_user_b_fkey(display_name,first_name,last_name)');d.replaceChildren();btn('Cancel',()=>d.close());for(const c of r.data||[])btn(kl.displayName(c.user_a===me.id?c.b:c.a),async()=>{d.close();const x=await kl.from('messages').insert({conversation_id:c.id,body:m.body});alert(x.error?'Could not forward.':'Forwarded.')})};
+const menu=async row=>{const m=klSeen.get(row.dataset.mid);if(!m||d.open)return;const me=await kl.user(),mine=m.sender_id===me.id;d.replaceChildren();
+const e=document.createElement('div');for(const x of ['👍','❤️','😂','😮','😢','🙏'])btn(x,()=>act(m,'react',x),e);d.append(e);
+btn('Reply',()=>{d.close();row.dispatchEvent(new MouseEvent('dblclick',{bubbles:true}))});
+btn('Copy',()=>{d.close();navigator.clipboard.writeText(m.body)});
+if(!m.media_type)btn('Forward',()=>forward(m));
+btn(m.pinned?'Unpin':'Pin',()=>act(m,'pin'));
+if(mine&&!m.media_type)btn('Edit',()=>{d.replaceChildren();const t=document.createElement('textarea');t.value=m.body;t.maxLength=2000;d.append(t);btn('Save',()=>act(m,'edit',t.value));btn('Cancel',()=>d.close())});
+if(mine)btn('Delete for both',()=>confirm('Delete this message for both of you?')&&act(m,'delete'));
+btn('Close',()=>d.close());if(!d.open)d.showModal()};
+const stop=()=>clearTimeout(timer);
+area.addEventListener('touchstart',e=>{const r=e.target.closest('[data-mid]');stop();if(r)timer=setTimeout(()=>menu(r),500)},{passive:true});
+for(const v of ['touchmove','touchend','touchcancel'])area.addEventListener(v,stop,{passive:true});
+area.addEventListener('contextmenu',e=>{const r=e.target.closest('[data-mid]');if(r){e.preventDefault();stop();menu(r)}});}
 </script></body></html>

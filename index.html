@@ -343,7 +343,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
 <style id="kabaloop-home-light-contrast">body:not([data-theme="dark"]) .brand span:last-child{color:var(--text)}.hero h1{color:#fff}a.follow{display:inline-flex;align-items:center;text-decoration:none}</style>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<style>#feed:has(.post-card) #klFeedState{display:none}</style><style>.kl-cm{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid rgba(128,128,128,.25)}.kl-reply{margin-left:40px}.kl-cm>.post-avatar{width:36px;height:36px;flex:none;border-radius:50%;font-size:12px}.kl-cm-main{flex:1;min-width:0;text-align:left}.kl-cm-main a{color:inherit;font-weight:800;text-decoration:none}.kl-cm-main small{opacity:.65}.kl-cm-main p{margin:3px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}.kl-cm-acts{display:flex;gap:22px}.kl-cm-acts button{background:none;border:0;padding:4px 0;color:inherit;opacity:.7;cursor:pointer;font-size:13px}.kl-cm-acts button.on{color:#f91880;opacity:1}</style></head>
+<style>#feed:has(.post-card) #klFeedState{display:none}</style><style>.kl-cm{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid rgba(128,128,128,.25)}.kl-reply{margin-left:40px}.kl-cm>.post-avatar{width:36px;height:36px;flex:none;border-radius:50%;font-size:12px}.kl-cm-main{flex:1;min-width:0;text-align:left}.kl-cm-main a{color:inherit;font-weight:800;text-decoration:none}.kl-cm-main small{opacity:.65}.kl-cm-main p{margin:3px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}.kl-cm-acts{display:flex;gap:22px}.kl-cm-acts button{background:none;border:0;padding:4px 0;color:inherit;opacity:.7;cursor:pointer;font-size:13px}.kl-cm-acts button.on{color:#f91880;opacity:1}</style><style>a.iconbtn.notification-link{display:inline-grid!important;place-items:center!important;padding:0!important}a.iconbtn.notification-link svg{margin:0!important}</style></head>
 <body>
   <div class="app-shell">
     <header class="topbar">
@@ -635,15 +635,29 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
     refreshIcons();
   </script>
 <script id="kabaloop-compose-query-handler">if(new URLSearchParams(location.search).get('compose')==='1'){window.addEventListener('DOMContentLoaded',()=>{const trigger=document.querySelector('[data-open-compose]');if(trigger)trigger.click();});}</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
-<script src="js/kl-supabase.js"></script>
-<script src="js/kl-moderation.js"></script>
+<script src="js/kl-supabase.js?v=57"></script><script src="js/kl-media.js?v=57"></script>
+<script src="js/kl-moderation.js?v=57"></script>
 <script id="kabaloop-live-feed">
 (()=>{
 if(!window.kl)return;
 const feed=$('#feed');let me=null;let myProfile=null;const liked=new Set();
 const SEL='id,body,image_url,created_at,author_id,author:profiles!posts_author_id_fkey(display_name,first_name,last_name,avatar_url,department,is_verified),post_likes(count),comments(count)';
+const PAGE=10;
+function addLoadMore(oldest){
+ const b=document.createElement('button');b.type='button';b.id='klLoadMore';b.className='small-btn';b.textContent='Load more posts';b.style.cssText='display:block;margin:16px auto;padding:11px 18px';
+ feed.after(b);
+ b.onclick=async()=>{b.disabled=true;
+  const {data,error}=await kl.from('posts').select(SEL).lt('created_at',oldest).order('created_at',{ascending:false}).limit(PAGE);
+  b.disabled=false;if(error)return showToast('Could not load more posts.');
+  let last=[...feed.querySelectorAll('[data-live]')].pop();
+  data.filter(p=>!feed.querySelector('[data-live="'+p.id+'"]')).forEach(p=>{const c=card(p);if(last)last.after(c);else feed.append(c);last=c});
+  if(data.length)oldest=data[data.length-1].created_at;if(data.length<PAGE)b.remove();
+  syncSamplePosts();refreshIcons();
+  const tab=document.querySelector('.feed-tab.active');if(tab)tab.click();
+ };
+}
 const ago=t=>{const s=(Date.now()-new Date(t))/1000;if(s<60)return 'Just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';if(s<604800)return Math.floor(s/86400)+' d ago';return new Date(t).toLocaleDateString()};
-function avatarEl(p){const a=document.createElement('div');a.className='post-avatar';if(p&&p.avatar_url){const i=document.createElement('img');i.src=p.avatar_url;i.alt='';i.style.cssText='width:100%;height:100%;border-radius:50%;object-fit:cover';a.append(i)}else{a.style.cssText='background:linear-gradient(135deg,#9b5cff,#ff4fa3);color:white';a.textContent=kl.initials(kl.displayName(p))}return a}
+function avatarEl(p){const a=document.createElement('div');a.className='post-avatar';if(p&&p.avatar_url){const i=document.createElement('img');i.loading='lazy';i.decoding='async';i.src=p.avatar_url;i.alt='';i.style.cssText='width:100%;height:100%;border-radius:50%;object-fit:cover';a.append(i)}else{a.style.cssText='background:linear-gradient(135deg,#9b5cff,#ff4fa3);color:white';a.textContent=kl.initials(kl.displayName(p))}return a}
 function needLogin(msg){showToast(msg||'Log in to join the conversation.');setTimeout(()=>location.href='auth.html?next=index.html',1100)}
 function paintLike(b,on){b.classList.toggle('liked',on);b.innerHTML=on?'<i data-lucide="heart" fill="currentColor"></i> Liked':'<i data-lucide="heart"></i> Like';refreshIcons()}
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
@@ -658,7 +672,7 @@ function card(post){
  c.dataset.authorId=post.author_id;
  c.append(head);
  if(post.body){const p=document.createElement('p');p.className='post-copy';p.textContent=post.body;c.append(p)}
- if(post.image_url){if(kl.isVideoUrl&&kl.isVideoUrl(post.image_url)){const v=document.createElement('video');v.className='post-media';v.src=post.image_url;v.controls=true;v.playsInline=true;v.preload='metadata';v.style.cssText='width:100%;max-height:460px;background:#000;border-radius:14px';c.append(v)}else{const i=document.createElement('img');i.className='post-media';i.src=post.image_url;i.alt='Image attached to the post';i.loading='lazy';i.style.cursor='zoom-in';i.title='Click to view or download';i.onclick=()=>{if(kl.openImageLightbox)kl.openImageLightbox(post.image_url)};c.append(i)}}
+ if(post.image_url){if(kl.isVideoUrl&&kl.isVideoUrl(post.image_url)){c.append(kl.mediaButton('video',post.image_url))}else{const i=document.createElement('img');i.className='post-media';i.loading='lazy';i.decoding='async';i.src=post.image_url;i.alt='Image attached to the post';i.style.cursor='zoom-in';i.title='Click to view or download';i.onclick=()=>{if(kl.openImageLightbox)kl.openImageLightbox(post.image_url)};c.append(i)}}
  const likes=post.post_likes?.[0]?.count||0,comments=post.comments?.[0]?.count||0;
  const stats=document.createElement('div');stats.className='post-stats';stats.innerHTML='<span><i data-lucide="heart"></i> <b class="like-count"></b> reactions</span><span class="comment-count"></span>';
  stats.querySelector('.like-count').textContent=likes;stats.querySelector('.comment-count').textContent=plural(comments,'comment');
@@ -755,8 +769,9 @@ btn.addEventListener('click',async()=>{
 (async()=>{
  me=await kl.user();
  if(me){myProfile=await kl.getMyProfile();const {data}=await kl.from('post_likes').select('post_id').eq('user_id',me.id);(data||[]).forEach(r=>liked.add(r.post_id));if(myProfile&&myProfile.is_suspended){showToast('Your account is currently suspended. Posting, commenting and messaging are paused.')}}
- const {data,error}=await kl.from('posts').select(SEL).order('created_at',{ascending:false}).limit(50);
+ const {data,error}=await kl.from('posts').select(SEL).order('created_at',{ascending:false}).limit(PAGE);
  if(error){console.warn('KabaLoop feed:',error.message);document.getElementById('klFeedState').textContent='Could not load posts. Check your connection and refresh.';return}
+ if(data.length===PAGE)addLoadMore(data[data.length-1].created_at);
  data.slice().reverse().forEach(p=>feed.prepend(card(p)));document.getElementById('klFeedState').textContent='No posts yet. Be the first to share something!';
  const want=new URLSearchParams(location.search).get('post');
  if(want){let p=data.find(x=>x.id===want);if(!p){p=(await kl.from('posts').select(SEL).eq('id',want).maybeSingle()).data;if(p)feed.prepend(card(p))}
