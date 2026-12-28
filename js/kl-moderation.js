@@ -164,7 +164,7 @@
 
   kl.openImageLightbox = function (url) {
     if (!url) return;
-    var safe = typeof kl.safeUrl === 'function' ? kl.safeUrl(url, true) : url;
+    var safe = /^blob:/.test(url) ? url : (typeof kl.safeUrl === 'function' ? kl.safeUrl(url, true) : url);
     if (!safe) return;
     var lb = document.getElementById('klLightbox');
     if (!lb) {

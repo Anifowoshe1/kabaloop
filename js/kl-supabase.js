@@ -36,7 +36,11 @@
       else throw new Error('Unsupported file type. Use JPG, PNG, WebP, GIF, MP4, WebM, or MOV.');
     }
     var path = u.id + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
-    var up = await kl.storage.from(bucket).upload(path, file, { contentType: type || (ext === 'mp4' ? 'video/mp4' : undefined), upsert: false });
+    if (type.indexOf('image/') === 0 && kl.shrinkImage) {
+      var small = await kl.shrinkImage(file, bucket);
+      if (small !== file) { file = small; type = small.type; path = path.replace(/\.\w+$/, '.' + type.split('/')[1].replace('jpeg', 'jpg')); }
+    }
+    var up = await kl.storage.from(bucket).upload(path, file, { contentType: type || (ext === 'mp4' ? 'video/mp4' : undefined), cacheControl: '31536000', upsert: false });
     if (up.error) throw up.error;
     return kl.storage.from(bucket).getPublicUrl(path).data.publicUrl;
   };
@@ -45,10 +49,11 @@
     if (!u) throw new Error('Please log in first.');
     var blob = fileOrDataUrl;
     if (typeof blob === 'string') blob = await (await fetch(blob)).blob();
+    if (kl.shrinkImage) blob = await kl.shrinkImage(blob, bucket);
     var type = blob.type || 'image/jpeg';
     var ext = (type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
     var path = u.id + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
-    var res = await kl.storage.from(bucket).upload(path, blob, { contentType: type, upsert: false });
+    var res = await kl.storage.from(bucket).upload(path, blob, { contentType: type, cacheControl: '31536000', upsert: false });
     if (res.error) throw res.error;
     return kl.storage.from(bucket).getPublicUrl(path).data.publicUrl;
   };
@@ -462,154 +467,54 @@
     startLiveNotificationPopups();
   }
 
-  
-  /* === KabaLoop V56: Global Avatar Circle Lock, Live Pop-Up Banners & User Sticker Creator === */
-  (function injectV56GlobalPolish() {
-    if (document.getElementById('kl-v56-global-css')) return;
-    var st = document.createElement('style');
-    st.id = 'kl-v56-global-css';
-    st.textContent = [
-      '.avatar,.conversation .avatar,.chat-head .avatar,.kl-avatar{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;max-width:46px!important;max-height:46px!important;aspect-ratio:1/1!important;border-radius:50%!important;overflow:hidden!important;flex:none!important;display:grid!important;place-items:center!important}',
-      '.chat-head .avatar{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;max-width:40px!important;max-height:40px!important}',
-      '.avatar img,.conversation .avatar img,.chat-head .avatar img,.profile-avatar img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center top!important;border-radius:50%!important;display:block!important}',
-      '#kl-live-toast-stack{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(94vw,420px);z-index:99999;display:flex;flex-direction:column;gap:8px;pointer-events:none}',
-      '.kl-live-toast-card{pointer-events:auto;display:flex;align-items:center;gap:11px;background:#1f2c34;color:#e9edef;border:1px solid rgba(255,255,255,.12);border-left:4px solid #00a884;border-radius:14px;padding:11px 14px;box-shadow:0 14px 32px rgba(0,0,0,.42);cursor:pointer;animation:klToastDrop .24s ease-out}',
-      '.kl-live-toast-card .kl-t-av{width:40px;height:40px;min-width:40px;border-radius:50%;background:#00a884;color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;overflow:hidden}',
-      '.kl-live-toast-card .kl-t-av img{width:100%;height:100%;object-fit:cover}',
-      '.kl-live-toast-card .kl-t-body{flex:1;min-width:0}',
-      '.kl-live-toast-card .kl-t-title{font-size:13px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-      '.kl-live-toast-card .kl-t-msg{font-size:12px;color:#aebac1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}',
-      '@keyframes klToastDrop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}'
-    ].join('\n');
-    document.head.appendChild(st);
-  })();
-
-  kl.createUserSticker = async function (file) {
-    var u = await kl.user();
-    if (!u) throw new Error('Please log in first.');
-    if (!file || !file.type || !file.type.startsWith('image/')) throw new Error('Choose an image file.');
-    return new Promise(function (resolve, reject) {
-      var img = new Image();
-      var objUrl = URL.createObjectURL(file);
-      img.onload = function () {
-        URL.revokeObjectURL(objUrl);
-        var size = 512;
-        var canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        var ctx = canvas.getContext('2d');
-        var side = Math.min(img.width, img.height);
-        var sx = (img.width - side) / 2;
-        var sy = (img.height - side) / 2;
-        ctx.clearRect(0, 0, size, size);
-        ctx.save();
-        ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(0, 0, size, size, 64);
-        else ctx.rect(0, 0, size, size);
-        ctx.clip();
-        ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
-        ctx.restore();
-        canvas.toBlob(async function (blob) {
-          if (!blob) return reject(new Error('Could not process sticker.'));
-          var path = u.id + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 6) + '.webp';
-          var up = await kl.storage.from('user-stickers').upload(path, blob, { contentType: 'image/webp', upsert: false });
-          if (up.error) return reject(up.error);
-          resolve(kl.storage.from('user-stickers').getPublicUrl(path).data.publicUrl);
-        }, 'image/webp', 0.9);
-      };
-      img.onerror = function () { URL.revokeObjectURL(objUrl); reject(new Error('Could not read image.')); };
-      img.src = objUrl;
-    });
-  };
-
-  function playV56Chime() {
-    try {
-      var Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      var ctx = new Ctx();
-      var osc = ctx.createOscillator();
-      var gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(660, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.08);
-      gain.gain.setValueAtTime(0.07, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.15);
-    } catch (_) {}
-  }
-
-  function showInAppBanner(title, text, avatarUrl, href) {
-    var stack = document.getElementById('kl-live-toast-stack');
-    if (!stack) {
-      stack = document.createElement('div');
-      stack.id = 'kl-live-toast-stack';
-      document.body.appendChild(stack);
-    }
-    var card = document.createElement('div');
-    card.className = 'kl-live-toast-card';
-    var av = avatarUrl
-      ? '<img src="' + avatarUrl.replace(/"/g, '&quot;') + '" alt="">'
-      : (title || 'K').charAt(0).toUpperCase();
-    card.innerHTML = '<div class="kl-t-av">' + av + '</div><div class="kl-t-body"><div class="kl-t-title"></div><div class="kl-t-msg"></div></div>';
-    card.querySelector('.kl-t-title').textContent = title || 'KabaLoop';
-    card.querySelector('.kl-t-msg').textContent = text || 'New activity';
-    card.onclick = function () { location.href = href || 'notifications.html'; };
-    stack.appendChild(card);
-    setTimeout(function () { if (card.parentNode) card.remove(); }, 5000);
-  }
-
-  // Upgrade startLiveNotificationPopups so it ALWAYS shows an in-app WhatsApp-style pop-up banner
-  // AND triggers native OS Notification when granted
-  kl.auth.getSession().then(function (r) {
-    var s = r && r.data && r.data.session;
-    if (!s || !s.user) return;
-    var uid = s.user.id;
-    kl.channel('kl-v56-live-popups-' + uid)
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications', filter: 'user_id=eq.' + uid }, async function (payload) {
-        var n = payload.new || {};
-        // Skip if currently looking at this exact conversation in messages.html
-        if (!document.hidden && /messages\.html/i.test(location.pathname) && n.type === 'message' && window.__KL_ACTIVE_CHAT_ID__ === n.conversation_id) {
-          return;
-        }
-        var actor = null;
-        if (n.actor_id) {
-          var pr = await kl.from('profiles').select('display_name,first_name,last_name,avatar_url').eq('id', n.actor_id).maybeSingle();
-          actor = pr && pr.data;
-        }
-        var actorName = actor ? kl.displayName(actor) : 'KabaLoop';
-        var title = actorName;
-        var body = n.detail || 'New notification on KabaLoop';
-        var href = 'notifications.html';
-        if (n.type === 'message') {
-          title = actorName;
-          body = n.detail || 'Sent you a message';
-          href = n.conversation_id ? ('messages.html?chat=' + encodeURIComponent(n.conversation_id)) : 'messages.html';
-        } else if (n.type === 'comment') {
-          title = actorName + ' commented';
-          href = 'index.html';
-        } else if (n.type === 'like') {
-          title = actorName + ' liked your post';
-          href = 'index.html';
-        } else if (n.type === 'follow') {
-          title = actorName + ' followed you';
-          href = n.actor_id ? ('profile.html?id=' + encodeURIComponent(n.actor_id)) : 'people.html';
-        }
-        playV56Chime();
-        showInAppBanner(title, body, actor && actor.avatar_url, href);
-        if (('Notification' in window) && Notification.permission === 'granted') {
-          try {
-            var sys = new Notification(title, { body: body, icon: (actor && actor.avatar_url) || 'assets/kabaloop-logo.png' });
-            sys.onclick = function () { window.focus(); location.href = href; };
-          } catch (_) {}
-        }
-      })
-      .subscribe();
-  }).catch(function () {});
-
   window.klSignOut = function () {
     return kl.auth.signOut().then(function () { location.href = 'auth.html'; });
   };
 })();
+
+;/* v56: one video at a time; avatars fit their circles */
+document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO')document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true);
+document.head.insertAdjacentHTML('beforeend','<style>[class*="avatar"]>img{width:100%;height:100%;object-fit:cover;border-radius:50%}[class*="avatar"]:has(>img:only-child){overflow:hidden}</style>');
+
+;/* v56: gold founder tick beside admin names in posts and comments */
+(async()=>{
+ const kl=window.kl;if(!kl)return;
+ const {data}=await kl.from('profiles').select('id').eq('is_admin',true);if(!data||!data.length)return;
+ const admins=new Set(data.map(x=>x.id)),me=(await kl.user())?.id;
+ document.head.insertAdjacentHTML('beforeend','<style>.kl-tick{display:inline-block;margin-left:4px;vertical-align:-3px;line-height:0}.kl-has-tick :is(.verified,.lucide-badge-check,[data-lucide="badge-check"]){display:none!important}</style>');
+ const paint=()=>document.querySelectorAll('a.post-name,.kl-cm-main a').forEach(n=>{
+  const href=n.getAttribute('href')||'',id=href==='profile.html'?me:new URLSearchParams(href.split('?')[1]).get('id');
+  if(!admins.has(id)||n.querySelector('.kl-tick'))return;
+  const t=document.createElement('span');t.className='kl-tick';t.title='KabaLoop Founder';t.setAttribute('role','img');t.setAttribute('aria-label','KabaLoop Founder');t.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><g fill="#f4b400"><circle cx="19.00" cy="12.00" r="4"/><circle cx="16.95" cy="16.95" r="4"/><circle cx="12.00" cy="19.00" r="4"/><circle cx="7.05" cy="16.95" r="4"/><circle cx="5.00" cy="12.00" r="4"/><circle cx="7.05" cy="7.05" r="4"/><circle cx="12.00" cy="5.00" r="4"/><circle cx="16.95" cy="7.05" r="4"/><circle cx="12" cy="12" r="8"/></g><path d="M7.5 12.2l3 3 6-6.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  n.classList.add('kl-has-tick');n.append(t);
+ });
+ const start=()=>{paint();new MutationObserver(paint).observe(document.body,{childList:true,subtree:true})};
+ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start();
+})();
+
+;window.klTick='<span class="kl-tick" role="img" aria-label="KabaLoop Founder" title="KabaLoop Founder" style="display:inline-block;margin-left:4px;vertical-align:-3px;line-height:0"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><g fill="#f4b400"><circle cx="19.00" cy="12.00" r="4"/><circle cx="16.95" cy="16.95" r="4"/><circle cx="12.00" cy="19.00" r="4"/><circle cx="7.05" cy="16.95" r="4"/><circle cx="5.00" cy="12.00" r="4"/><circle cx="7.05" cy="7.05" r="4"/><circle cx="12.00" cy="5.00" r="4"/><circle cx="16.95" cy="7.05" r="4"/><circle cx="12" cy="12" r="8"/></g><path d="M7.5 12.2l3 3 6-6.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+
+;/* v56: one X-style look for home and profile posts and comments */
+document.addEventListener('DOMContentLoaded',()=>document.head.insertAdjacentHTML('beforeend',`<style>
+.post-card,.kl-profile-post{border:0!important;border-bottom:1px solid rgba(128,128,128,.28)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:14px 4px!important;margin:0!important}
+.post-head,.kl-ph{display:flex;align-items:center;gap:10px}
+.post-avatar,.kl-ph>span{width:42px!important;height:42px!important;border-radius:50%!important;flex:none}
+.post-name,.kl-ph strong{font-size:15px!important;font-weight:800}
+.post-meta,.kl-profile-post-head{font-size:13px!important;opacity:.7}
+.post-card p,.kl-profile-post-body{font-size:15px!important;line-height:1.45!important;white-space:pre-wrap;overflow-wrap:anywhere}
+.post-card .post-media,.post-card>img,.kl-profile-post>img{border-radius:16px!important;border:1px solid rgba(128,128,128,.28);max-width:100%}
+.post-actions,.kl-profile-post-foot{display:flex!important;justify-content:space-between!important;align-items:center;gap:4px!important;border:0!important;padding:4px 0 0!important}
+.post-action,.kl-profile-post-foot button{background:transparent!important;border:0!important;box-shadow:none!important;color:#8b98a5;font-size:13px!important;padding:8px 4px!important;display:inline-flex;align-items:center;gap:6px}
+.post-action.liked,.kl-profile-post-foot button.liked{color:#f91880!important}
+.post-action svg,.kl-profile-post-foot svg{width:18px;height:18px}
+.kl-cm:has(+.kl-reply){border-bottom:0!important}.kl-reply{border-left:2px solid rgba(128,128,128,.4);padding-left:12px!important;margin-left:18px!important}
+</style>`));
+
+;/* v56: grouped, collapsible side menu */
+(()=>{const groups=[['Campus life',/(polls|confessions|events|marketplace|lost-found)\.html/],['Study & work',/(questions|study-hub|study-planner|opportunities)\.html/]];
+const tidy=()=>{const first=document.querySelector('.kl-dw-label:not([data-t])');if(!first)return;const nav=first.parentElement;if(nav.dataset.klTidy)return;nav.dataset.klTidy=1;
+const fold=(title,els,before)=>{if(!els.length)return;const d=document.createElement('details'),s=document.createElement('summary');d.className='kl-fold';s.textContent=title;d.append(s,...els);d.open=els.some(a=>a.pathname===location.pathname);nav.insertBefore(d,before)};
+const labels=[...nav.querySelectorAll(':scope>.kl-dw-label')],rest=labels[1]||null;
+for(const [t,re] of groups)fold(t,[...nav.querySelectorAll(':scope>a')].filter(a=>re.test(a.getAttribute('href'))),rest);
+for(const l of labels.slice(1)){const els=[];for(let n=l.nextElementSibling;n&&!n.matches('.kl-dw-label,details');n=n.nextElementSibling)els.push(n);const t=l.textContent;l.dataset.t=1;if(els.length){fold(t,els,l);l.remove()}}};
+document.addEventListener('DOMContentLoaded',()=>{document.head.insertAdjacentHTML('beforeend','<style>.kl-fold>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;padding:12px 16px;margin-top:6px;font-weight:800;border-top:1px solid rgba(128,128,128,.25)}.kl-fold>summary::after{content:"+";opacity:.7}.kl-fold[open]>summary::after{content:"−"}</style>');tidy();new MutationObserver(tidy).observe(document.body,{childList:true,subtree:true})})})();
